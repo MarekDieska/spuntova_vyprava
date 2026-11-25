@@ -1,12 +1,18 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SectionTransition : MonoBehaviour
 {
+    public static readonly List<SectionTransition> All = new List<SectionTransition>();
     [SerializeField] CameraController2D cameraController;
     [SerializeField] BoxCollider2D nextSectionBounds;
     [SerializeField] float duration = 0.7f;
     [SerializeField] Transform nextRoomRespawnPoint;
     [SerializeField] bool teleportToRespawn = false;
+
+    [Header("Save Point")]
+    [SerializeField] private bool isSavePoint = false;
+    [SerializeField, Min(0)] private int savePointId;
 
     bool was_used = false;
 
@@ -16,7 +22,18 @@ public class SectionTransition : MonoBehaviour
         {
             SetNextDeathZonesEnabled(false);
         }
+        All.Add(this);
     }
+
+    public bool IsSavePoint => isSavePoint;
+    public int SavePointId => savePointId;
+    public Vector2 RespawnPosition => nextRoomRespawnPoint.position;
+    public BoxCollider2D NextSectionBounds => nextSectionBounds;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]  // AI suggestion
+    private static void ResetStatics() => All.Clear();
+
+    private void OnDestroy() => All.Remove(this);
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -50,7 +67,7 @@ public class SectionTransition : MonoBehaviour
                 other.attachedRigidbody.linearVelocity = Vector2.zero;
             }
         }
-
+        TrySave();
         cameraController.ChangeSection(nextSectionBounds, duration);
         gameObject.SetActive(false);
     }
@@ -67,6 +84,20 @@ public class SectionTransition : MonoBehaviour
         for (int i = 0; i < zones.Length; i++)
         {
             zones[i].enabled = state;
+        }
+    }
+
+    private void TrySave()
+    {
+        if (!isSavePoint) return;
+
+        AbilityType abilites = PlayerAbilityManager.Instance != null 
+            ? PlayerAbilityManager.Instance.GetUnlockedAbilities()
+            : AbilityType.None;
+
+        if (SaveSystem.TrySaveAtPoint(savePointId, abilites))
+        {
+            Debug.Log($"[SectionTransition] Saved at point {savePointId}");
         }
     }
 }
