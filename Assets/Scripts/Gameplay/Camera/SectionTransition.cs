@@ -24,7 +24,6 @@ public class SectionTransition : MonoBehaviour
     [Header("Save Point")]
     [SerializeField] private bool isSavePoint = false;
     [SerializeField, Min(0)] private int savePointId;
-
     public bool IsSavePoint => isSavePoint;
     public int SavePointId => savePointId;
     public Vector2 RespawnPosition => nextRoomRespawnPoint.position;
