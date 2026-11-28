@@ -104,9 +104,11 @@ public class PlayerMovement : MonoBehaviour
 
     public bool GrappleJump { get; set; } = false;
 
+    public bool IsFrozen => (rb.constraints & RigidbodyConstraints2D.FreezePositionX) != 0;
+
     public bool IsWalking =>
         isActiveAndEnabled && isGrounded && moveInput != 0f && State == PlayerState.Normal &&
-        (rb.constraints & RigidbodyConstraints2D.FreezePositionX) == 0 &&
+        !IsFrozen &&
         Mathf.Abs(rb.linearVelocity.x - carriedVelocity.x) > WalkSpeedThreshold;
 
     int MaxAirJumps => PlayerAbilityManager.Instance.IsUnlocked(AbilityType.DoubleJump) ? airJumps : 0;

@@ -28,6 +28,10 @@ public class DeathZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!enabled)
+        {
+            return;
+        }
         if (other.TryGetComponent(out IDamageable damageable))
         {
             if (damageSound != null)

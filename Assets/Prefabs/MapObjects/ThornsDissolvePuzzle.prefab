@@ -5008,7 +5008,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 2
+  timeToCharge: 1.5
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:

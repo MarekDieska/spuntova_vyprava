@@ -13,6 +13,7 @@ public class ParallaxManager : MonoBehaviour
         public float y = 0f;
         public float z = 0f;
         public float scale = 1f;
+        public bool mirror = false;
         public string sortingLayer = "Default";
         public int sortingOrder = -10;
         public bool followDeathZone = false;
@@ -137,6 +138,10 @@ public class ParallaxManager : MonoBehaviour
             float parallaxX = (cameraX - startCameraX) * layer.follow;
             float parallaxY = (cameraY - startCameraY) * layer.followY;
             float anchorX = startCameraX + parallaxX;
+            if (layer.mirror)
+            {
+                anchorX -= layer.tileWidth * 0.5f;
+            }
             float relativeLeft = cameraX - halfWidth - anchorX;
             int firstTile = Mathf.FloorToInt(relativeLeft / layer.tileWidth) - 1;
             float y = layer.y + parallaxY;
@@ -155,8 +160,15 @@ public class ParallaxManager : MonoBehaviour
 
             for (int i = 0; i < layer.renderers.Count; i++)
             {
+                int tile = firstTile + i;
+                bool flip = layer.mirror && tile % 2 != 0;
                 float pivotOffset = layer.sprite.pivot.x / layer.sprite.rect.width;
-                float x = anchorX + (firstTile + i + pivotOffset) * layer.tileWidth;
+                if (flip)
+                {
+                    pivotOffset = 1f - pivotOffset;
+                }
+                float x = anchorX + (tile + pivotOffset) * layer.tileWidth;
+                layer.renderers[i].flipX = flip;
                 layer.renderers[i].transform.position = new Vector3(x, y, layer.z);
             }
         }

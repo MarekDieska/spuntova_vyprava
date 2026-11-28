@@ -61,7 +61,7 @@ public class PlayerAnimator : MonoBehaviour
         bool isMoving = false;
         if (playerMovement != null)
         {
-            isMoving = Mathf.Abs(playerMovement.MoveInput) > 0.01f && playerMovement.IsGrounded;
+            isMoving = Mathf.Abs(playerMovement.MoveInput) > 0.01f && playerMovement.IsGrounded && !playerMovement.IsFrozen;
         }
 
         bool isLightActive = false;
@@ -76,7 +76,7 @@ public class PlayerAnimator : MonoBehaviour
     }
     private void HandleVisualFlipping()
     {
-        float facingInput = playerMovement.MoveInput;
+        float facingInput = playerMovement.IsFrozen ? 0f : playerMovement.MoveInput;
         if (coneLight != null && coneLight.IsShining)
         {
             facingInput = coneLight.AimDirection.normalized.x;
