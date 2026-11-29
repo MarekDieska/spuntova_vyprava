@@ -340,8 +340,11 @@ MonoBehaviour:
   maxEnergy: 100
   depleteRate: 20
   rechargeRate: 15
-  minimumEnergyToRestart: 20
-  useUnlimitedEnergy: 1
+  minimumEnergyToRestart: 100
+  useUnlimitedEnergy: 0
+  lowEnergyThreshold: 0.25
+  minFlickerIntensityMultiplier: 0.2
+  flickerSpeed: 20
   rotationOffset: -90
   stickDeadzone: 0.25
 --- !u!114 &128626697567198180
@@ -381,8 +384,11 @@ MonoBehaviour:
   maxEnergy: 100
   depleteRate: 20
   rechargeRate: 15
-  minimumEnergyToRestart: 20
+  minimumEnergyToRestart: 100
   useUnlimitedEnergy: 0
+  lowEnergyThreshold: 0.25
+  minFlickerIntensityMultiplier: 0.35
+  flickerSpeed: 28
   lightRadius: 5
 --- !u!114 &3760443089484540961
 MonoBehaviour:

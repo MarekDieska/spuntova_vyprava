@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 [RequireComponent(typeof(PlayerInput))]
 public abstract class BaseLightAbility : MonoBehaviour
 {
+    public event Action<float, float, float, bool> OnEnergyChangedAction; //<currentEnergy, maxEnergy, lowEnergyThreshold, IsOverheated>
     [Header("Light Component")]
     [SerializeField] protected Light2D abilityLight;
     [SerializeField] protected Collider2D lightCollider;
@@ -11,14 +13,21 @@ public abstract class BaseLightAbility : MonoBehaviour
     [SerializeField] protected float maxEnergy = 100f;
     [SerializeField] protected float depleteRate = 20f;
     [SerializeField] protected float rechargeRate = 15f;
-    [SerializeField] protected float minimumEnergyToRestart = 20f;
+    [SerializeField] protected float minimumEnergyToRestart = 100f;
     [SerializeField] private bool useUnlimitedEnergy = false;
+    [Header("Low Light Flicker")]
+    [SerializeField] private float lowEnergyThreshold = 0.25f;
+    [SerializeField] private float minFlickerIntensityMultiplier = 0.2f;
+    [SerializeField] private float flickerSpeed = 20f;
 
     protected PlayerInput input;
     protected Camera mainCamera;
     protected float currentEnergy;
     protected bool isLightActive;
     protected bool isOverheated;
+
+    private float baseLightIntensity = 1f;
+    private float flickerRandomValue;
 
     public bool IsShining => isActiveAndEnabled && abilityLight != null && abilityLight.isActiveAndEnabled;
     public Vector2 AimDirection { get; protected set; }
@@ -28,13 +37,28 @@ public abstract class BaseLightAbility : MonoBehaviour
         input = GetComponent<PlayerInput>();
         mainCamera = Camera.main;
         currentEnergy = maxEnergy;
+        flickerRandomValue = UnityEngine.Random.Range(0f, 100f);
 
         if (abilityLight != null)
+        {
+            baseLightIntensity = abilityLight.intensity;
             abilityLight.enabled = false;
+        }
         if (lightCollider != null)
             lightCollider.enabled = false;
     }
 
+    protected virtual void OnEnable()
+    {
+        OnEnergyChangedAction?.Invoke(currentEnergy, maxEnergy, lowEnergyThreshold, isOverheated);
+    }
+    protected virtual void OnDisable()
+    {
+        if (isLightActive)
+        {
+            TurnOffLight();
+        }
+    }
     protected virtual void Update()
     {
         HandleInputAndEnergy();
@@ -43,11 +67,15 @@ public abstract class BaseLightAbility : MonoBehaviour
         {
             Vector3 mousePos = GetMouseWorldPosition();
             UpdateLightBehavior(mousePos);
+            UpdateLowEnergyFlicker();
         }
     }
 
     private void HandleInputAndEnergy()
     {
+        float previousEnergy = currentEnergy;
+        bool previousOverheated = isOverheated;
+
         if (useUnlimitedEnergy)
         {
             currentEnergy = maxEnergy;
@@ -89,11 +117,37 @@ public abstract class BaseLightAbility : MonoBehaviour
                 }
             }
         }
-    }
 
+
+        if (!Mathf.Approximately(currentEnergy, previousEnergy) || isOverheated != previousOverheated)
+        {
+            OnEnergyChangedAction?.Invoke(currentEnergy, maxEnergy, lowEnergyThreshold, isOverheated);
+        }
+    }
+    private void UpdateLowEnergyFlicker()
+    {
+        if (abilityLight == null) return;
+
+        float energyRatio = GetEnergyPercentage();
+        if (energyRatio <= lowEnergyThreshold && !useUnlimitedEnergy)
+        {
+            float noise = Mathf.PerlinNoise(flickerRandomValue, Time.time * flickerSpeed);
+            float urgency = 1f - (energyRatio / lowEnergyThreshold);
+            float minMult = Mathf.Lerp(0.75f, minFlickerIntensityMultiplier, urgency);
+            float intensityMult = Mathf.Lerp(minMult, 1f, noise);
+
+            abilityLight.intensity = baseLightIntensity * intensityMult;
+        }
+        else if (!Mathf.Approximately(abilityLight.intensity, baseLightIntensity))
+        {
+            abilityLight.intensity = baseLightIntensity;
+        }
+    }
     private void TurnOffLight()
     {
         isLightActive = false;
+        if (abilityLight != null)
+            abilityLight.intensity = baseLightIntensity;
         ToggleLightVisuals(false);
     }
     protected virtual void ToggleLightVisuals(bool isActive)
@@ -123,4 +177,6 @@ public abstract class BaseLightAbility : MonoBehaviour
 
     public float GetCurrentEnergy() => currentEnergy;
     public float GetEnergyPercentage() => maxEnergy > 0f ? currentEnergy / maxEnergy : 0f;
+    public float GetLowEnergyThreshold() => lowEnergyThreshold;
+    public bool IsOverheated() => isOverheated;
 }
