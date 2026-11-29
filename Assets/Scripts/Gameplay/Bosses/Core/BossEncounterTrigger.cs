@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
 public class BossEncounterTrigger : MonoBehaviour
 {
+    public event Action OnEncounterStarted;
+    public event Action OnEncounterEnded;
     [Header("Boss References")]
     [SerializeField] private BossBase boss;
     [SerializeField] private BossHazardGroup hazardGroup;
@@ -64,6 +67,7 @@ public class BossEncounterTrigger : MonoBehaviour
         {
             trackedPlayerHealth.OnDeathAction += HandlePlayerDeath;
         }
+        OnEncounterStarted?.Invoke();
 
         if (startCoroutine != null) StopCoroutine(startCoroutine);
         startCoroutine = StartCoroutine(DelayedStartRoutine());
@@ -107,6 +111,7 @@ public class BossEncounterTrigger : MonoBehaviour
 
         if (entranceGate != null) entranceGate.SetActive(false);
         triggerCollider.enabled = true;
+        OnEncounterEnded?.Invoke();
     }
 
     private void HandleBossDefeated()
@@ -122,6 +127,7 @@ public class BossEncounterTrigger : MonoBehaviour
 
         if (entranceGate != null) entranceGate.SetActive(false);
         if (exitGate != null) exitGate.SetActive(false);
+        OnEncounterEnded?.Invoke();
     }
 
     private void UnsubscribePlayerDeath()

@@ -5,7 +5,7 @@ using System;
 public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
 {
     public event Action<int, int> OnHealthChanged; // <currentHp, maxHp>
-    public event Action<bool> OnAgitationChanged;
+    public event Action<float, float, bool> OnAgitationChanged;
     public event Action OnBossDefeated;
 
     [Header("Base Boss Stats")]
@@ -20,14 +20,15 @@ public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
     public BossStateMachine StateMachine { get; private set; }
     public Transform Target => target;
 
-    public bool IsAgitated { get; private set; }
     public bool IsDead { get; private set; }
     public bool IsFacingRight { get; private set; } = true;
     public bool IsEncounterActive { get; private set; }
     public BossDormantState DormantState { get; protected set; }
     public BossHitState HitState { get; protected set; }
     public int CurrentHp => currentHp;
-    public float AgitationProgress => Mathf.Clamp01(currentLightExposureTime / maxLightExposureTime);
+    public bool IsAgitated { get; private set; }
+    public float CurrentAgitation => currentLightExposureTime;
+    public float MaxAgitation => maxLightExposureTime;
 
     protected int currentHp;
     protected bool isVulnerable = false;
@@ -60,9 +61,13 @@ public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
             float drainSpeed = maxLightExposureTime / agitationDrainDuration;
 
             currentLightExposureTime = Mathf.Max(0f, currentLightExposureTime - drainSpeed * Time.deltaTime);
-            if (currentLightExposureTime <= 0f)
+            if (currentLightExposureTime <= 0f && IsAgitated)
             {
                 UpdateAgitationState(false);
+            }
+            else
+            {
+                OnAgitationChanged?.Invoke(currentLightExposureTime, maxLightExposureTime, IsAgitated);
             }
         }
         StateMachine.Tick();
@@ -82,10 +87,15 @@ public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
     {
         if (!IsEncounterActive) return;
         lastLitTime = Time.time;
+        float previousExposure = currentLightExposureTime;
         currentLightExposureTime = Mathf.Min(maxLightExposureTime, currentLightExposureTime + deltaTime);
         if (currentLightExposureTime >= maxLightExposureTime)
         {
             UpdateAgitationState(true);
+        }
+        else if (!Mathf.Approximately(currentLightExposureTime, previousExposure))
+        {
+            OnAgitationChanged?.Invoke(currentLightExposureTime, maxLightExposureTime, IsAgitated);
         }
     }
     public virtual void OnLightExit() { }
@@ -93,7 +103,7 @@ public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
     {
         if (IsAgitated == agitated) return;
         IsAgitated = agitated;
-        OnAgitationChanged?.Invoke(IsAgitated);
+        OnAgitationChanged?.Invoke(currentLightExposureTime, maxLightExposureTime, IsAgitated);
     }
     public void SetVulnerable(bool state)
     {
