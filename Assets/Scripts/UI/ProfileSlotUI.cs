@@ -27,8 +27,8 @@ public class ProfileSlotUI : MonoBehaviour
 
         if (!SaveSystem.SlotExists(slot))
         {
-            infoText.text = $"{title}/n Empty";
-            playButtonText.text = "New Game";
+            infoText.text = $"{title}";
+            playButtonText.text = "NEW GAME";
             playButton.gameObject.SetActive(true);
             deleteButton.gameObject.SetActive(false);
             return;
@@ -37,15 +37,14 @@ public class ProfileSlotUI : MonoBehaviour
         SaveData data = SaveSystem.ReadSlot(slot);
         if (data == null)
         {
-            infoText.text = $"{title}/nCorrupted save";
+            infoText.text = $"Corrupted save";
             playButton.gameObject.SetActive(false);
             deleteButton.gameObject.SetActive(true);
             return;
         }
 
-        string progress = data.savePointId < 0 ? "Just started" : $"Save point {data.savePointId}";
-        infoText.text = $"{title}/n{progress}/nAbilities: {(AbilityType)data.unlockedAbilities}";
-        playButtonText.text = "Continue";
+        infoText.text = $"{title}";
+        playButtonText.text = "CONTINUE";
         playButton.gameObject.SetActive(true);
         deleteButton.gameObject.SetActive(true);
     }
