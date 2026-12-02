@@ -89,25 +89,25 @@ public class AbilityUnlockUI : MonoBehaviour
 
         if ((abilities & AbilityType.DoubleJump) == AbilityType.DoubleJump)
         {
-            names.Add("Double Jump");
+            names.Add(AbilitiesNames.DOUBLE_JUMP);
             descriptions.Add("• <b>Double Jump:</b> Press Jump again while mid-air to reach higher ledges.");
         }
 
         if ((abilities & AbilityType.Dash) == AbilityType.Dash)
         {
-            names.Add("Dash");
+            names.Add(AbilitiesNames.DASH);
             descriptions.Add("• <b>Dash:</b> Press Dash to burst horizontally across gaps or away from walls.");
         }
 
         if ((abilities & AbilityType.GrapplingHook) == AbilityType.GrapplingHook)
         {
-            names.Add("Grappling Hook");
+            names.Add(AbilitiesNames.GRAPPLING_HOOK);
             descriptions.Add("• <b>Grappling Hook:</b> Latch onto anchor points to swing across chasms.");
         }
 
         if ((abilities & AbilityType.Glide) == AbilityType.Glide)
         {
-            names.Add("Glide");
+            names.Add(AbilitiesNames.GLIDE);
             descriptions.Add("• <b>Glide:</b> Hold Jump in mid-air to slow your descent and ride updrafts.");
         }
 

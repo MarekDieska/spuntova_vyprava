@@ -57,7 +57,7 @@ public class BreakablePlatform : MonoBehaviour
         boxCollider.enabled = false;
         if (animator != null)
         {
-            animator.SetBool("LeafUsed", true);
+            animator.SetBool(Anims.LEAF_USED, true);
         }
 
         if (!respawn)
@@ -69,7 +69,7 @@ public class BreakablePlatform : MonoBehaviour
 
         if (animator != null)
         {
-            animator.SetBool("LeafUsed", false);
+            animator.SetBool(Anims.LEAF_USED, false);
         }
 
         yield return new WaitForSeconds(animationDelay);
@@ -88,7 +88,7 @@ public class BreakablePlatform : MonoBehaviour
 
         if (animator != null)
         {
-            animator.SetBool("LeafUsed", false);
+            animator.SetBool(Anims.LEAF_USED, false);
         }
     }
 }

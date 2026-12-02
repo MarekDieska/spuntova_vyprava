@@ -115,7 +115,7 @@ public class PlayerMovement : MonoBehaviour
     public int GetMaxAirJumps => MaxAirJumps;
     float Gravity => 2f * jumpHeight / (timeToApex * timeToApex);
 
-    void Reset() => groundLayer = LayerMask.GetMask("Ground");
+    void Reset() => groundLayer = LayerMask.GetMask(Layers.GROUND);
 
     void Awake()
     {

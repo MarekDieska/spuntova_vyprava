@@ -40,7 +40,7 @@ public class MovingPlatform : MonoBehaviour
         }
 
         RaycastHit2D[] hits = Physics2D.BoxCastAll(col.bounds.center, col.bounds.size,
-            0f, Vector2.left, Mathf.Infinity, LayerMask.GetMask("Ground"));
+            0f, Vector2.left, Mathf.Infinity, LayerMask.GetMask(Layers.GROUND));
         float nearestWall = Mathf.Infinity;
         foreach (RaycastHit2D hit in hits)
         {

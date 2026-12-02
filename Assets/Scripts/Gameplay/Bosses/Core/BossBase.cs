@@ -48,7 +48,7 @@ public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
 
     protected virtual void Start()
     {
-        GameObject playerObj = GameObject.FindWithTag("Player");
+        GameObject playerObj = GameObject.FindWithTag(Tags.PLAYER);
         if (playerObj != null) target = playerObj.transform;
         OnHealthChanged?.Invoke(currentHp, maxHp);
     }

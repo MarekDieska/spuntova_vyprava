@@ -7,7 +7,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] GameObject mainPanel;
     [SerializeField] GameObject settingsPanel;
     [SerializeField] GameObject audioPanel;
-    [SerializeField] string menuScene = "MainMenu";
+    [SerializeField] string menuScene = Scenes.MENU_SCENE;
     [SerializeField] GameObject background;
 
     bool paused = false;

@@ -17,7 +17,7 @@ public class PlayerLightUI : MonoBehaviour
     {
         if (player == null)
         {
-            player = GameObject.FindWithTag("Player");
+            player = GameObject.FindWithTag(Tags.PLAYER);
         }
         if ((lightAbilities == null || lightAbilities.Length == 0) && player != null)
         {
