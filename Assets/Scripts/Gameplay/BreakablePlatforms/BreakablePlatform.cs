@@ -1,21 +1,25 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D), typeof(SpriteRenderer))]
 public class BreakablePlatform : MonoBehaviour
 {
     [SerializeField] private float breakDelay = 1f;
     [SerializeField] private float minTopNormal = 0.5f;
     [SerializeField] private bool respawn = true;
     [SerializeField] private float respawnDelay = 3f;
+    [SerializeField] private float animationDelay = 0.5f;
 
     private bool isBreaking;
-    private Collider2D[] colliders;
-    private Renderer[] renderers;
+    private BoxCollider2D boxCollider;
+    private SpriteRenderer spriteRenderer;
+    private Animator animator;
 
     private void Awake()
     {
-        colliders = GetComponentsInChildren<Collider2D>();
-        renderers = GetComponentsInChildren<Renderer>();
+        boxCollider = GetComponent<BoxCollider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -50,38 +54,41 @@ public class BreakablePlatform : MonoBehaviour
     {
         yield return new WaitForSeconds(breakDelay);
 
+        boxCollider.enabled = false;
+        if (animator != null)
+        {
+            animator.SetBool("LeafUsed", true);
+        }
+
         if (!respawn)
         {
-            gameObject.SetActive(false);
             yield break;
         }
 
-        SetPlatformVisible(false);
         yield return new WaitForSeconds(respawnDelay);
-        SetPlatformVisible(true);
+
+        if (animator != null)
+        {
+            animator.SetBool("LeafUsed", false);
+        }
+
+        yield return new WaitForSeconds(animationDelay);
+
+        boxCollider.enabled = true;
         isBreaking = false;
-    }
-
-    private void SetPlatformVisible(bool visible)
-    {
-        foreach (Collider2D col in colliders)
-        {
-            col.enabled = visible;
-        }
-
-        foreach (Renderer rend in renderers)
-        {
-            rend.enabled = visible;
-        }
     }
 
     public void ResetPlatform()
     {
-        if (!isBreaking) return;
-
         StopAllCoroutines();
         isBreaking = false;
         gameObject.SetActive(true);
-        SetPlatformVisible(true);
+        spriteRenderer.enabled = true;
+        boxCollider.enabled = true;
+
+        if (animator != null)
+        {
+            animator.SetBool("LeafUsed", false);
+        }
     }
 }
