@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public static class Tags
 {
     public const string PLAYER = "Player";
@@ -9,7 +11,10 @@ public static class Layers
 
 public static class Anims
 {
-    public const string LEAF_USED = "LeafUsed";
+    public static readonly int LEAF_USED = Animator.StringToHash("LeafUsed");
+    public static readonly int IS_MOVING = Animator.StringToHash("IsMoving");
+    public static readonly int IS_LIGHT = Animator.StringToHash("IsLight");
+    public static readonly int DEATH = Animator.StringToHash("Death");
 }
 
 public static class Scenes

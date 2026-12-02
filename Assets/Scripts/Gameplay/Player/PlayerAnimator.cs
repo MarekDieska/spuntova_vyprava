@@ -11,8 +11,6 @@ public class PlayerAnimator : MonoBehaviour
     private PlayerHealth playerHealth;
     private ConeLightAbility coneLight;
     private MovableLightAbility movableLight;
-    private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
-    private static readonly int IsLightHash = Animator.StringToHash("IsLight");
     private float currentFacingDirection = 1f;
     private void Awake()
     {
@@ -34,7 +32,7 @@ public class PlayerAnimator : MonoBehaviour
     }
     private void TriggerDeath()
     {
-        animator.SetTrigger("Death");
+        animator.SetTrigger(Anims.DEATH);
     }
 
     private void Update()
@@ -71,8 +69,8 @@ public class PlayerAnimator : MonoBehaviour
 
         }
 
-        animator.SetBool(IsMovingHash, isMoving);
-        animator.SetBool(IsLightHash, isLightActive);
+        animator.SetBool(Anims.IS_MOVING, isMoving);
+        animator.SetBool(Anims.IS_LIGHT, isLightActive);
     }
     private void HandleVisualFlipping()
     {
