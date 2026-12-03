@@ -50,7 +50,7 @@ public class SectionTransition : MonoBehaviour
             ? PlayerAbilityManager.Instance.GetUnlockedAbilities()
             : AbilityType.None;
 
-        if (SaveSystem.TrySaveAtPoint(savePointId, abilites))
+        if (SaveSystem.TrySaveAtPoint(gameObject.scene.name, savePointId, abilites))
         {
             Debug.Log($"[SectionTransition] Saved at point {savePointId}");
         }
