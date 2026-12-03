@@ -502,6 +502,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 1901430188}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1023023628}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &55322677
@@ -661,6 +662,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 943155343}
   duration: 1
   nextRoomRespawnPoint: {fileID: 866573952}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &102463996
@@ -1566,6 +1568,7 @@ MonoBehaviour:
   minTopNormal: 0.5
   respawn: 1
   respawnDelay: 3
+  animationDelay: 0.5
 --- !u!19719996 &189727563
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -3872,6 +3875,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 1185923435}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1972786305}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &614543350
@@ -4056,6 +4060,7 @@ MonoBehaviour:
   minTopNormal: 0.5
   respawn: 1
   respawnDelay: 3
+  animationDelay: 0.5
 --- !u!19719996 &619927831
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -7233,6 +7238,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 151244987}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1319040221}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &980828485
@@ -7847,6 +7853,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 482950146}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1931948564}
+  teleportToRespawn: 0
   isSavePoint: 1
   savePointId: 0
 --- !u!61 &1085201139
@@ -9279,6 +9286,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 1136132488}
   duration: 1
   nextRoomRespawnPoint: {fileID: 175361166}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &1174685686
@@ -9376,6 +9384,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 764334282}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1709919653}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &1180867881
@@ -11963,6 +11972,7 @@ MonoBehaviour:
   minTopNormal: 0.5
   respawn: 1
   respawnDelay: 3
+  animationDelay: 0.5
 --- !u!19719996 &1238402483
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -13429,6 +13439,7 @@ MonoBehaviour:
   minTopNormal: 0.5
   respawn: 1
   respawnDelay: 3
+  animationDelay: 0.5
 --- !u!19719996 &1333313945
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -15612,7 +15623,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 500, y: 515}
+  m_AnchoredPosition: {x: 500, y: 500}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1532595716
@@ -17184,6 +17195,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 1644074642}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1867099366}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &1597675295
@@ -17284,6 +17296,7 @@ MonoBehaviour:
   minTopNormal: 0.5
   respawn: 1
   respawnDelay: 3
+  animationDelay: 0.5
 --- !u!19719996 &1598407061
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -116614,6 +116627,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 1644074642}
   duration: 1
   nextRoomRespawnPoint: {fileID: 0}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 0
 --- !u!61 &1751932552
@@ -117221,6 +117235,7 @@ MonoBehaviour:
   nextSectionBounds: {fileID: 960625617}
   duration: 1
   nextRoomRespawnPoint: {fileID: 1933476562}
+  teleportToRespawn: 0
   isSavePoint: 0
   savePointId: 1
 --- !u!61 &1870758319
@@ -117834,6 +117849,7 @@ MonoBehaviour:
   minTopNormal: 0.5
   respawn: 1
   respawnDelay: 3
+  animationDelay: 0.5
 --- !u!19719996 &1925612773
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -119510,6 +119526,7 @@ MonoBehaviour:
     y: -1.2
     z: 0
     scale: 0.5
+    mirror: 0
     sortingLayer: Default
     sortingOrder: -90
     followDeathZone: 0
@@ -119523,6 +119540,7 @@ MonoBehaviour:
     y: -1.3
     z: 0
     scale: 0.75
+    mirror: 0
     sortingLayer: Default
     sortingOrder: -80
     followDeathZone: 0
@@ -119536,6 +119554,7 @@ MonoBehaviour:
     y: 0
     z: 0
     scale: 0.6
+    mirror: 0
     sortingLayer: Default
     sortingOrder: -75
     followDeathZone: 0
@@ -119549,6 +119568,7 @@ MonoBehaviour:
     y: -1.7
     z: 0
     scale: 0.75
+    mirror: 0
     sortingLayer: Default
     sortingOrder: -65
     followDeathZone: 0
@@ -119562,6 +119582,7 @@ MonoBehaviour:
     y: -1
     z: 0
     scale: 0.6
+    mirror: 0
     sortingLayer: Default
     sortingOrder: -64
     followDeathZone: 0
@@ -119575,6 +119596,7 @@ MonoBehaviour:
     y: -4
     z: 0
     scale: 1.3
+    mirror: 0
     sortingLayer: Player
     sortingOrder: 10
     followDeathZone: 1

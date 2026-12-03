@@ -3760,7 +3760,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProfileSlotUI
   slot: 0
-  gameSceneName: Stage_1_save
+  gameSceneName: Stage_1
   infoText: {fileID: 1079086240}
   playButton: {fileID: 1911171573418201815}
   playButtonText: {fileID: 8449071579699791663}
