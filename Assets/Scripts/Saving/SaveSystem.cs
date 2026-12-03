@@ -14,6 +14,7 @@ public static class SaveSystem
     static string FilePath(int slot) => Path.Combine(Folder, $"profile_{slot}.json");
     static string BackupPath(int slot) => FilePath(slot) + ".bak";
     static string TempPath(int slot) => FilePath(slot) + ".tmp";
+    public static event Action Saved;
 
     // Static fields can survive between Play session with certain EnterPlayMode options so this function resets them manually
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -21,6 +22,7 @@ public static class SaveSystem
     {
         ActiveSlot = -1;
         Current = null;
+        Saved = null;
     }
 
     public static bool IsValidSlot(int slot) => slot >= 0 && slot < slotCount;
@@ -34,11 +36,11 @@ public static class SaveSystem
         return TryRead(FilePath(slot)) ?? TryRead(BackupPath(slot));  // Try loading the save file, if it's null, try the backup
     }
 
-    public static bool StartNewGame(int slot)
+    public static bool StartNewGame(int slot, string sceneName)
     {
         if (!IsValidSlot(slot)) return false;
 
-        SaveData data = new SaveData();
+        SaveData data = new SaveData{ sceneName = sceneName };
         if (!Write(slot, data)) return false;
 
         ActiveSlot = slot;
@@ -56,7 +58,7 @@ public static class SaveSystem
         return true;
     }
 
-    public static bool TrySaveAtPoint(int savePointId, AbilityType abilities)
+    public static bool TrySaveAtPoint(string sceneName, int savePointId, AbilityType abilities)
     {
         if (Current == null) return false;                     // No active profile
         if (savePointId <= Current.savePointId) return false;  // Only save on newly discovered save points
@@ -64,10 +66,15 @@ public static class SaveSystem
         int oldId = Current.savePointId;
         int oldAbilities = Current.unlockedAbilities;
 
+        Current.sceneName = sceneName;
         Current.savePointId = savePointId;
         Current.unlockedAbilities = (int)abilities;
 
-        if (Write(ActiveSlot, Current)) return true;
+        if (Write(ActiveSlot, Current)) 
+        {
+            Saved?.Invoke();
+            return true;
+        }
 
         // Writing failed so return to the old save
         Current.savePointId = oldId;

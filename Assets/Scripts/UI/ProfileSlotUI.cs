@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -53,7 +54,7 @@ public class ProfileSlotUI : MonoBehaviour
     {
         bool ready = SaveSystem.SlotExists(slot)
             ? SaveSystem.LoadSlot(slot)
-            : SaveSystem.StartNewGame(slot);
+            : SaveSystem.StartNewGame(slot, gameSceneName);
 
         if (!ready)
         {
@@ -61,7 +62,14 @@ public class ProfileSlotUI : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(gameSceneName);
+        string sceneToLoad = SaveSystem.Current.sceneName;
+        if (string.IsNullOrEmpty(sceneToLoad) || !Application.CanStreamedLevelBeLoaded(sceneToLoad))
+        {
+            Debug.LogWarning($"[ProfileSlotUI] Scene '{sceneToLoad}' can't be loaded.");
+            sceneToLoad = gameSceneName;
+        }
+
+        SceneManager.LoadScene(sceneToLoad);
     }
 
     private void OnDeleteClicked()
