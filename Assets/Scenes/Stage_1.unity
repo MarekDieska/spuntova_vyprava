@@ -2518,7 +2518,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35db961c89897bd41b842d5e994c3af0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 3.5
+  horizontalSpeed: 3.5
+  horizontalDistance: -5
+  verticalSpeed: 0
+  verticalDistance: 0
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 9
 --- !u!61 &216613122160170156
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61282,11 +61288,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1280186423190432237}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36dc292cd251b6f4a814bc08f82d8359, type: 3}
+  m_Script: {fileID: 11500000, guid: 35db961c89897bd41b842d5e994c3af0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 3.5
-  distance: 4.5
+  horizontalSpeed: 0
+  horizontalDistance: 0
+  verticalSpeed: 3.5
+  verticalDistance: 4.5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 9
 --- !u!19719996 &4034453830033825887
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -85014,9 +85025,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1493499101330054793, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4729375600981333781, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4729375600981333781, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5628656703077058150, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7385085162287916157, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7990389061568334570, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -114189,11 +114220,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 4514239125307928132}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36dc292cd251b6f4a814bc08f82d8359, type: 3}
+  m_Script: {fileID: 11500000, guid: 35db961c89897bd41b842d5e994c3af0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 5
-  distance: 7.5
+  horizontalSpeed: 0
+  horizontalDistance: 0
+  verticalSpeed: 5
+  verticalDistance: 7.5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 9
 --- !u!114 &7217667702971563990
 MonoBehaviour:
   m_ObjectHideFlags: 0

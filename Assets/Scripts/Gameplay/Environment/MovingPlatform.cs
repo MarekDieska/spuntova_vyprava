@@ -1,73 +1,85 @@
-
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class MovingPlatform : MonoBehaviour
 {
-    public float speed = 4f;
+    private const float Skin = 0.05f;
+
+    public float horizontalSpeed;
+    public float horizontalDistance;
+    public float verticalSpeed;
+    public float verticalDistance;
+    public LayerMask wallLayers = 1 << 0 | 1 << 3;
 
     public Vector2 Velocity { get; private set; }
 
+    private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
     private Rigidbody2D body;
-    private float startX;
-    private float leftX;
-    private int direction = -1;
+    private BoxCollider2D col;
+    private ContactFilter2D wallFilter;
+    private Vector2 startPosition;
+    private bool movingOutX = true;
+    private bool movingOutY = true;
 
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
-        if (body == null)
-            body = gameObject.AddComponent<Rigidbody2D>();
-
+        col = GetComponent<BoxCollider2D>();
         body.bodyType = RigidbodyType2D.Kinematic;
         body.gravityScale = 0f;
         body.interpolation = RigidbodyInterpolation2D.Interpolate;
         body.freezeRotation = true;
-    }
-
-    void Start()
-    {
-        startX = body.position.x;
-        leftX = startX;
-
-        Collider2D col = GetComponent<Collider2D>();
-        if (col == null)
-        {
-            Debug.LogError("MovingPlatform requires a Collider2D.", this);
-            enabled = false;
-            return;
-        }
-
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(col.bounds.center, col.bounds.size,
-            0f, Vector2.left, Mathf.Infinity, LayerMask.GetMask(Layers.GROUND));
-        float nearestWall = Mathf.Infinity;
-        foreach (RaycastHit2D hit in hits)
-        {
-            if (hit.collider.isTrigger || hit.collider.attachedRigidbody == body ||
-                hit.collider.transform.IsChildOf(transform) || hit.normal.x < 0.5f)
-                continue;
-
-            nearestWall = Mathf.Min(nearestWall, hit.distance);
-        }
-
-        if (!float.IsPositiveInfinity(nearestWall))
-            leftX = startX - nearestWall;
+        startPosition = body.position;
+        wallFilter.SetLayerMask(wallLayers);
+        wallFilter.useTriggers = false;
     }
 
     void FixedUpdate()
     {
-        float targetX = direction < 0 ? leftX : startX;
-
         Vector2 position = body.position;
-        position.x = Mathf.MoveTowards(position.x, targetX, Mathf.Max(0f, speed) * Time.fixedDeltaTime);
+        position.x = MoveAxis(position.x, startPosition.x, horizontalDistance, horizontalSpeed, Vector2.right, ref movingOutX);
+        position.y = MoveAxis(position.y, startPosition.y, verticalDistance, verticalSpeed, Vector2.up, ref movingOutY);
         Velocity = (position - body.position) / Time.fixedDeltaTime;
         body.MovePosition(position);
+    }
 
-        if (position.x == targetX)
+    float MoveAxis(float current, float start, float distance, float speed, Vector2 axis, ref bool movingOut)
+    {
+        if (distance == 0f || speed <= 0f)
+            return current;
+
+        float target = movingOut ? start + distance : start;
+        float next = Mathf.MoveTowards(current, target, speed * Time.fixedDeltaTime);
+        float step = next - current;
+
+        if (step != 0f && FreeDistance(axis * Mathf.Sign(step), Mathf.Abs(step), out float free))
         {
-            direction = -direction;
+            movingOut = !movingOut;
+            return current + Mathf.Sign(step) * free;
         }
+
+        if (next == target)
+            movingOut = !movingOut;
+        return next;
+    }
+
+    bool FreeDistance(Vector2 direction, float distance, out float free)
+    {
+        free = distance;
+        Vector2 size = col.bounds.size - Vector3.one * (Skin * 2f);
+        int count = Physics2D.BoxCast(col.bounds.center, size, 0f, direction, wallFilter, hits, distance + Skin);
+        bool blocked = false;
+
+        for (int i = 0; i < count; i++)
+        {
+            if (hits[i].collider.attachedRigidbody == body || hits[i].distance <= 0f)
+                continue;
+
+            free = Mathf.Min(free, Mathf.Max(0f, hits[i].distance - Skin));
+            blocked = true;
+        }
+        return blocked;
     }
 
     void OnDisable()

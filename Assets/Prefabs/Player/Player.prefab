@@ -337,10 +337,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConeLightAbility
   abilityLight: {fileID: 561570116461924269}
   lightCollider: {fileID: 8458649572242230430}
-  maxEnergy: 100
+  maxEnergy: 150
   depleteRate: 20
   rechargeRate: 15
-  minimumEnergyToRestart: 100
+  minimumEnergyToRestart: 110
   useUnlimitedEnergy: 0
   lowEnergyThreshold: 0.25
   minFlickerIntensityMultiplier: 0.2
