@@ -62,6 +62,19 @@ public class PlayerMovement : MonoBehaviour
     readonly List<Collider2D> overlapHits = new List<Collider2D>();
     readonly List<Collider2D> droppedPlatforms = new List<Collider2D>();
     readonly ContactFilter2D solidFilter = new ContactFilter2D { useTriggers = false };
+    readonly Dictionary<object, float> speedModifiers = new Dictionary<object, float>();
+    float CurrentSpeedMultiplier
+    {
+        get
+        {
+            float multiplier = 1f;
+            foreach (float value in speedModifiers.Values)
+            {
+                multiplier = Mathf.Min(multiplier, value);
+            }
+            return multiplier;
+        }
+    }
 
     Rigidbody2D rb;
     BoxCollider2D col;
@@ -332,15 +345,16 @@ public class PlayerMovement : MonoBehaviour
             rate *= sinceWallJump / wallJumpControlTime;
 
         float step = rate * Time.fixedDeltaTime;
+        float currentMaxSpeed = maxSpeed * CurrentSpeedMultiplier;
         if (isGrounded)
         {
             Vector2 along = new Vector2(groundNormal.y, -groundNormal.x);
-            float speed = Mathf.MoveTowards(Vector2.Dot(velocity, along), moveInput * maxSpeed, step);
+            float speed = Mathf.MoveTowards(Vector2.Dot(velocity, along), moveInput * currentMaxSpeed, step);
             velocity = along * speed;
         }
         else
         {
-            velocity.x = Mathf.MoveTowards(velocity.x, moveInput * maxSpeed, step);
+            velocity.x = Mathf.MoveTowards(velocity.x, moveInput * currentMaxSpeed, step);
         }
     }
 
@@ -586,5 +600,13 @@ public class PlayerMovement : MonoBehaviour
             float airJumpTop = jumpTop + airJumpHeight;
             Gizmos.DrawLine(new Vector3(left, airJumpTop), new Vector3(right, airJumpTop));
         }
+    }
+    public void SetSpeedModifier(object source, float multiplier)
+    {
+        speedModifiers[source] = multiplier;
+    }
+    public void RemoveSpeedModifier(object source)
+    {
+        speedModifiers.Remove(source);
     }
 }
