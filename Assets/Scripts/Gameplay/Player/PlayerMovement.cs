@@ -244,9 +244,11 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         velocity = rb.linearVelocity - carriedVelocity;
+        dashEndTime = float.NegativeInfinity;
         Jump(height);
         canCutJump = false;
         AirJumpsLeft = airJumps;
+        canAirDash = true;
         carriedVelocity = Vector2.zero;
         rb.linearVelocity = velocity;
     }
@@ -564,8 +566,7 @@ public class PlayerMovement : MonoBehaviour
 
         return (groundLayer.value & (1 << candidate.gameObject.layer)) != 0 ||
             IsOneWay(candidate) ||
-            candidate.GetComponentInParent<MovingPlatform>() != null ||
-            candidate.GetComponentInParent<VerticalPlatform>() != null;
+            candidate.GetComponentInParent<MovingPlatform>() != null;
     }
 
     static bool IsOneWay(Collider2D candidate) =>
@@ -573,10 +574,6 @@ public class PlayerMovement : MonoBehaviour
 
     static Vector2 PlatformVelocity(Collider2D platform)
     {
-        VerticalPlatform vertical = platform.GetComponentInParent<VerticalPlatform>();
-        if (vertical != null && vertical.isActiveAndEnabled)
-            return vertical.Velocity;
-
         MovingPlatform moving = platform.GetComponentInParent<MovingPlatform>();
         if (moving != null && moving.isActiveAndEnabled)
             return moving.Velocity;
