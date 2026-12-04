@@ -7,6 +7,7 @@ using UnityEngine.Events;
 public class BossHazard : MonoBehaviour
 {
     public event Action OnBossHit;
+    public event Action OnHazardExpended;
     public event Action OnHazardReformed;
 
     [Header("Hazard Settings")]
@@ -77,11 +78,29 @@ public class BossHazard : MonoBehaviour
             lightCharger.ResetCharger();
             hazardCollider.enabled = false;
             OnBossHit?.Invoke();
+            OnHazardExpended?.Invoke();
             OnHazardAvailableLevelEvent?.Invoke(false);
             if (autoReform)
             {
                 StartCoroutine(AutoReformRoutine());
             }
+        }
+    }
+    public void SpendWithoutHit()
+    {
+        if (IsSpent) return;
+
+        IsActive = false;
+        IsSpent = true;
+        if (lightCharger != null) lightCharger.ResetCharger();
+        hazardCollider.enabled = false;
+
+        OnHazardExpended?.Invoke();
+        OnHazardAvailableLevelEvent?.Invoke(false);
+
+        if (autoReform)
+        {
+            StartCoroutine(AutoReformRoutine());
         }
     }
     private IEnumerator AutoReformRoutine()

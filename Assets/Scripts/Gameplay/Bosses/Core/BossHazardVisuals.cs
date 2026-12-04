@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(BossHazard), typeof(TemporalLightCharger))]
-public class MantisThornVisuals : MonoBehaviour
+public class BossHazardVisuals : MonoBehaviour
 {
     [Header("Dissolve & Reform Timing")]
     [SerializeField] private float dissolveSpeed = 1.25f;
@@ -14,6 +14,9 @@ public class MantisThornVisuals : MonoBehaviour
     [SerializeField] private Color inactiveEdgeColor = Color.black;
     [ColorUsage(true, true)]
     [SerializeField] private Color activeEdgeColor = new Color(2.5f, 1.8f, 0.4f, 1f);
+
+    [Header("Optional Impact Burst")]
+    [SerializeField] private ParticleSystem impactBurstParticles;
 
     private static readonly int DissolveAmountID = Shader.PropertyToID("_DissolveAmount");
     private static readonly int DissolveColorID = Shader.PropertyToID("_DissolveColor");
@@ -41,14 +44,14 @@ public class MantisThornVisuals : MonoBehaviour
 
     private void OnEnable()
     {
-        hazard.OnBossHit += HandleBossHit;
+        hazard.OnHazardExpended += HandleHazardExpended;
         hazard.OnHazardReformed += HandleHazardReformed;
         charger.OnChargeProgressAction += HandleChargeProgress;
     }
 
     private void OnDisable()
     {
-        hazard.OnBossHit -= HandleBossHit;
+        hazard.OnHazardExpended -= HandleHazardExpended;
         hazard.OnHazardReformed -= HandleHazardReformed;
         charger.OnChargeProgressAction -= HandleChargeProgress;
     }
@@ -62,19 +65,27 @@ public class MantisThornVisuals : MonoBehaviour
         ApplyProperties(currentDissolve, currentEdgeColor);
     }
 
-    public void HandleBossHit()
+    public void HandleHazardExpended()
     {
         if (transitionRoutine != null) StopCoroutine(transitionRoutine);
         transitionRoutine = StartCoroutine(DissolveRoutine());
     }
+
     public void HandleHazardReformed()
     {
         if (transitionRoutine != null) StopCoroutine(transitionRoutine);
         transitionRoutine = StartCoroutine(ReformRoutine());
     }
+
     private IEnumerator DissolveRoutine()
     {
         isDissolvedState = true;
+
+        if (impactBurstParticles != null)
+        {
+            impactBurstParticles.transform.position = transform.position;
+            impactBurstParticles.Play();
+        }
 
         while (currentDissolve < 1f)
         {
@@ -85,6 +96,7 @@ public class MantisThornVisuals : MonoBehaviour
 
         transitionRoutine = null;
     }
+
     private IEnumerator ReformRoutine()
     {
         isDissolvedState = true;
