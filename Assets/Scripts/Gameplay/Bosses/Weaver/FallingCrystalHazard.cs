@@ -1,10 +1,12 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(BossHazard), typeof(TemporalLightCharger))]
 public class FallingCrystalHazard : MonoBehaviour
 {
-    [Header("Fall Settings")]
+    [Header("Crystal Settings")]
     [SerializeField] private float fallGravityScale = 3.5f;
+    [SerializeField] private float groundLingerDuration = 2f;
 
     private Rigidbody2D rb;
     private BossHazard hazard;
@@ -13,7 +15,9 @@ public class FallingCrystalHazard : MonoBehaviour
     private Vector3 originPosition;
     private Quaternion originRotation;
     private bool hasDropped = false;
+    private bool isLodgedInGround = false;
     private int groundLayerIndex;
+    private Coroutine groundLingerRoutine;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -55,6 +59,7 @@ public class FallingCrystalHazard : MonoBehaviour
         if (!isCharged || hasDropped || hazard.IsSpent) return;
 
         hasDropped = true;
+        hazard.SetActive(true);
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = fallGravityScale;
     }
@@ -66,21 +71,43 @@ public class FallingCrystalHazard : MonoBehaviour
         // If it hits the cave floor/ground before hitting the boss, shatter and start auto-reform
         if (other.gameObject.layer == groundLayerIndex)
         {
+            isLodgedInGround = true;
             StopFallingMotion();
-            hazard.SpendWithoutHit();
+            groundLingerRoutine = StartCoroutine(GroundLingerRoutine());
         }
     }
 
+    private IEnumerator GroundLingerRoutine()
+    {
+        yield return new WaitForSeconds(groundLingerDuration);
+        groundLingerRoutine = null;
+
+        if (!hazard.IsSpent)
+        {
+            hazard.SpendWithoutHit();
+        }
+    }
     private void HandleHazardExpended()
     {
+        StopLingerRoutine();
         StopFallingMotion();
     }
 
     private void HandleHazardReformed()
     {
+        StopLingerRoutine();
         hasDropped = false;
+        isLodgedInGround = false;
         transform.SetPositionAndRotation(originPosition, originRotation);
         FreezeAtCeiling();
+    }
+    private void StopLingerRoutine()
+    {
+        if (groundLingerRoutine != null)
+        {
+            StopCoroutine(groundLingerRoutine);
+            groundLingerRoutine = null;
+        }
     }
 
     private void FreezeAtCeiling()

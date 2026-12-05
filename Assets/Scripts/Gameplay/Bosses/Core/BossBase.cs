@@ -175,6 +175,7 @@ public abstract class BossBase : MonoBehaviour, IDamageable, ILightReactable
     public virtual void StartEncounter()
     {
         IsEncounterActive = true;
+        Debug.Log("encounter start");
     }
     public virtual void ResetBoss()
     {
