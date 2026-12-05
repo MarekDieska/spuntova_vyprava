@@ -5124,6 +5124,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingCrystalHazard
   fallGravityScale: 3.5
+  groundLingerDuration: 1
 --- !u!114 &5358190198113438104
 MonoBehaviour:
   m_ObjectHideFlags: 0
