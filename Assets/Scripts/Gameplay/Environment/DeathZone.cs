@@ -18,7 +18,12 @@ public class DeathZone : MonoBehaviour
         damageAudio = gameObject.AddComponent<AudioSource>();
         damageAudio.playOnAwake = false;
         damageAudio.spatialBlend = 0f;
+        damageAudio.volume = 0.65f;
         damageAudio.priority = 0;
+        if (damageSound == null && shouldRespawn)
+        {
+            damageSound = Resources.Load<AudioClip>("Audio/damage");
+        }
         damageAudio.clip = damageSound;
         if (damageSound != null)
         {

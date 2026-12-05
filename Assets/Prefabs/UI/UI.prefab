@@ -465,9 +465,9 @@ MonoBehaviour:
   player: {fileID: 0}
   lightAbilities: []
   fillImage: {fileID: 7190157263915937346}
-  normalColor: {r: 0.9544051, g: 1, b: 0.6084906, a: 1}
-  lowEnergyColor: {r: 1, g: 0.5948128, b: 0.015686274, a: 1}
-  overheatedColor: {r: 0.5471698, g: 0, b: 0, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  lowEnergyColor: {r: 1, g: 1, b: 1, a: 1}
+  overheatedColor: {r: 1, g: 0.76, b: 0.76, a: 1}
 --- !u!114 &7519006800684378641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3657,7 +3657,7 @@ GameObject:
   - component: {fileID: 7283661868769001827}
   - component: {fileID: 7944672163976051178}
   m_Layer: 5
-  m_Name: Background
+  m_Name: DragonLightFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3677,10 +3677,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3060414802847506926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 247, y: 43}
-  m_SizeDelta: {x: 391.994, y: 44.13}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 118, y: -113}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7283661868769001827
 CanvasRenderer:
@@ -3703,15 +3703,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1843197933104017171, guid: 4cb977f32b7195a43932985501765381, type: 3}
-  m_Type: 3
+  m_Sprite: {fileID: 21300000, guid: 0d6ea8e4d4c24c08b3f943ae9c766ea3, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -5054,14 +5054,14 @@ RectTransform:
   m_GameObject: {fileID: 5297871278516377783}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2256630699167606970}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 179, y: -88}
+  m_AnchoredPosition: {x: 339, y: -116.6683}
   m_SizeDelta: {x: 303.82397, y: 102.341}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1267576981043873577
@@ -5197,10 +5197,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3060414802847506926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 247, y: 43}
-  m_SizeDelta: {x: 391.994, y: 44.13}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 114.8102, y: -116.6683}
+  m_SizeDelta: {x: 118.9793, y: 114.5136}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8748712271303752504
 CanvasRenderer:
@@ -5230,11 +5230,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1843197933104017171, guid: 4cb977f32b7195a43932985501765381, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3fd743f741d04cdfb40e3835f6fcde88, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 0
+  m_FillMethod: 1
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
@@ -5405,8 +5405,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2538800447617399254}
   - {fileID: 8983376788023188801}
+  - {fileID: 2538800447617399254}
   m_Father: {fileID: 2256630699167606970}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

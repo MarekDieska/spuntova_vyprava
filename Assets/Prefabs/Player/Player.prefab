@@ -336,6 +336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeLightAbility
   abilityLight: {fileID: 561570116461924269}
+  turnOnSound: {fileID: 8300000, guid: 2ef270f58ae040c9897e73840ad78872, type: 3}
   lightCollider: {fileID: 8458649572242230430}
   maxEnergy: 150
   depleteRate: 20

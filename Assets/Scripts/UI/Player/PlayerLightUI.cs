@@ -26,6 +26,7 @@ public class PlayerLightUI : MonoBehaviour
     }
     private void OnEnable()
     {
+        fillImage.transform.parent.gameObject.SetActive(true);
         for (int i = 0; i < lightAbilities.Length; i++)
         {
             BaseLightAbility ability = lightAbilities[i];

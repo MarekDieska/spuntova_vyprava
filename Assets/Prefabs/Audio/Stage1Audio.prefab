@@ -48,7 +48,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 0.2
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -139,10 +139,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1153879416269863887}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fe3488abb9acd5438624adcfe5db352, type: 3}
+  m_Script: {fileID: 11500000, guid: 2987c53d52454161aab0bcacd1cbb21e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundChannelVolume
-  channel: 3
+  m_EditorClassIdentifier: Assembly-CSharp::EncounterMusic
+  battleClip: {fileID: 8300000, guid: 5fb0f9ab6c234b9b94559e88bc924859, type: 3}
 --- !u!1 &3583530267584648018
 GameObject:
   m_ObjectHideFlags: 0

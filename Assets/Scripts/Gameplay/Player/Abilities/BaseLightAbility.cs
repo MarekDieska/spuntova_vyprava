@@ -81,7 +81,7 @@ public abstract class BaseLightAbility : MonoBehaviour
             currentEnergy = maxEnergy;
             isOverheated = false;
         }
-        bool wantsToUseLight = input.LightHeld && !isOverheated;
+        bool wantsToUseLight = input.isActiveAndEnabled && input.LightHeld && !isOverheated;
 
         if (wantsToUseLight && currentEnergy > 0f)
         {
@@ -109,7 +109,8 @@ public abstract class BaseLightAbility : MonoBehaviour
 
             if (!useUnlimitedEnergy && currentEnergy < maxEnergy)
             {
-                currentEnergy = Mathf.Min(currentEnergy + rechargeRate * Time.deltaTime, maxEnergy);
+                float rate = isOverheated ? rechargeRate * 1.1f : rechargeRate;
+                currentEnergy = Mathf.Min(currentEnergy + rate * Time.deltaTime, maxEnergy);
 
                 if (isOverheated && currentEnergy >= minimumEnergyToRestart)
                 {
@@ -174,6 +175,14 @@ public abstract class BaseLightAbility : MonoBehaviour
     }
 
     protected abstract void UpdateLightBehavior(Vector3 mouseWorldPos);
+
+    public void RefillEnergy()
+    {
+        currentEnergy = maxEnergy;
+        isOverheated = false;
+        if (isActiveAndEnabled)
+            OnEnergyChangedAction?.Invoke(currentEnergy, maxEnergy, lowEnergyThreshold, isOverheated);
+    }
 
     public float GetCurrentEnergy() => currentEnergy;
     public float GetEnergyPercentage() => maxEnergy > 0f ? currentEnergy / maxEnergy : 0f;

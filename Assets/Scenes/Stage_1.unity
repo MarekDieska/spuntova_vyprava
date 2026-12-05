@@ -323,6 +323,185 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e0a43c03c8922e4bac21eb3aa13d1c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &722183151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 722183152}
+  - component: {fileID: 722183156}
+  - component: {fileID: 722183155}
+  - component: {fileID: 722183154}
+  - component: {fileID: 722183153}
+  m_Layer: 3
+  m_Name: Leaf (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &722183152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722183151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.62, y: 7.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1251738108}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &722183153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722183151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68913a43843d8704189db0b87dbb8f8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakablePlatform
+  breakDelay: 1
+  minTopNormal: 0.5
+  respawn: 1
+  respawnDelay: 3
+  animationDelay: 0.33
+--- !u!61 &722183154
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722183151}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.9862087, y: 3.0773087}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 7.2, y: 8.95}
+    newSize: {x: 7.2, y: 8.95}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 5.0995507, y: 0.4902153}
+  m_EdgeRadius: 0
+--- !u!95 &722183155
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722183151}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 17ecb1f7e2d90431e97df7a8cc3b94c9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!212 &722183156
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722183151}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -5068977057061219767, guid: 35cb459871574418f9b418b6c9aef16c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 7.2, y: 8.95}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1001 &834360257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -755,7 +934,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8153919082822313603, guid: deb1dd99038b94f1d9e1545645359d36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 722183152}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: deb1dd99038b94f1d9e1545645359d36, type: 3}
 --- !u!4 &1251738108 stripped
@@ -1807,6 +1989,7 @@ GameObject:
   - component: {fileID: 7505668220257669266}
   - component: {fileID: 7288442257683077441}
   - component: {fileID: 7984308134870254500}
+  - component: {fileID: 9021687154128570011}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -2063,6 +2246,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &92900773818784386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2260,6 +2446,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!95 &157602649252439113
 Animator:
   serializedVersion: 7
@@ -2296,6 +2485,7 @@ GameObject:
   - component: {fileID: 7641671660285361597}
   - component: {fileID: 7422047667112031342}
   - component: {fileID: 7847561296033345163}
+  - component: {fileID: 9021687154128570012}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -2349,6 +2539,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!199 &179957053478174683
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -2519,7 +2712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   horizontalSpeed: 3.5
-  horizontalDistance: -5
+  horizontalDistance: -13
   verticalSpeed: 0
   verticalDistance: 0
   wallLayers:
@@ -7575,6 +7768,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &343126539490259832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7591,6 +7787,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &350867144285110228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7607,6 +7806,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &361483170613245135
 Transform:
   m_ObjectHideFlags: 0
@@ -7938,6 +8140,7 @@ GameObject:
   - component: {fileID: 7929982999325607501}
   - component: {fileID: 7133762700394385310}
   - component: {fileID: 7559429469595833723}
+  - component: {fileID: 9021687154128570010}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -7992,6 +8195,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!198 &480371953926839203
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -17717,6 +17923,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &565554858645789943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28904,8 +29113,8 @@ Transform:
   m_GameObject: {fileID: 8999879038132747156}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.625, y: -4.312, z: 0}
-  m_LocalScale: {x: 14.016431, y: 3.1883597, z: 1}
+  m_LocalPosition: {x: -5.692, y: -4.481, z: 0}
+  m_LocalScale: {x: 14.156442, y: 2.8503935, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3380487539524284296}
@@ -33944,6 +34153,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &1166741443083124713
 Transform:
   m_ObjectHideFlags: 0
@@ -34179,6 +34391,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &1229048666932365266
 Transform:
   m_ObjectHideFlags: 0
@@ -34210,6 +34425,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &1242306236199325173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34367,6 +34585,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &1266393961455485209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34557,6 +34778,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &1317121740480096532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35474,6 +35698,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &1556966274474107845
 SpriteRenderer:
   serializedVersion: 2
@@ -35911,6 +36138,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &1723331565693022905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35923,7 +36153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 0.8
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -36149,6 +36379,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &1783954202638193827
 Transform:
   m_ObjectHideFlags: 0
@@ -36466,6 +36699,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5814424957765232419, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5948414880427858427, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -36647,6 +36884,7 @@ GameObject:
   - component: {fileID: 8198076597228798236}
   - component: {fileID: 8991904902137825487}
   - component: {fileID: 8584392719212057130}
+  - component: {fileID: 9021687154128570013}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -36909,6 +37147,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &1960131716537013339
 GameObject:
   m_ObjectHideFlags: 0
@@ -36941,6 +37182,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &1971199254029676830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37979,7 +38223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -42781,6 +43025,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &2250176438804712908
 Transform:
   m_ObjectHideFlags: 0
@@ -43048,6 +43295,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &2335469074645776845
 Transform:
   m_ObjectHideFlags: 0
@@ -43155,6 +43405,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &2397589477786762794
 SpriteRenderer:
   serializedVersion: 2
@@ -48390,9 +48643,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4287128707692082048}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 2419724394563459821}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -53611,7 +53864,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -53951,6 +54204,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &2656469630467279740
 Transform:
   m_ObjectHideFlags: 0
@@ -54111,6 +54367,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &2695648142413411299
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -54194,6 +54453,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &2712570209281795841
 Transform:
   m_ObjectHideFlags: 0
@@ -54225,6 +54487,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &2716765173606043001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54255,6 +54520,7 @@ GameObject:
   - component: {fileID: 5586577733953612815}
   - component: {fileID: 4650881672255481308}
   - component: {fileID: 5432196920497471289}
+  - component: {fileID: 9021687154128570005}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -55898,6 +56164,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &2861859519438193571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55914,6 +56183,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &2863164158470929896
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -56221,7 +56493,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -56302,6 +56574,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &2938269020544144663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56318,6 +56593,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &2939847246192032087
 Transform:
   m_ObjectHideFlags: 0
@@ -56354,9 +56632,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3514054896018626409}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 3039375678206737924}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -56382,6 +56660,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &2978844623839644592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56489,6 +56770,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &3028836948745897589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56521,6 +56805,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &3037631341369947845
 GameObject:
   m_ObjectHideFlags: 0
@@ -56658,6 +56945,7 @@ GameObject:
   - component: {fileID: 4793521635175518279}
   - component: {fileID: 5731605009339619732}
   - component: {fileID: 4927652740493525873}
+  - component: {fileID: 9021687154128570006}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -56783,6 +57071,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &3108223513583937670
 Transform:
   m_ObjectHideFlags: 0
@@ -56980,7 +57271,7 @@ Transform:
   m_GameObject: {fileID: 4490275853806025140}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -15.070007, y: 10.99, z: 0}
+  m_LocalPosition: {x: -15.070007, y: 11.34, z: 0}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -57010,8 +57301,8 @@ Transform:
   m_GameObject: {fileID: 6434238614769370889}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.191, y: -6.208, z: 0}
-  m_LocalScale: {x: 3.7127671, y: 17.64981, z: 1}
+  m_LocalPosition: {x: 5.191, y: -8.13, z: 0}
+  m_LocalScale: {x: 3.7127671, y: 22.102682, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 812644795980075797}
@@ -57692,6 +57983,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &3301018413751544214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58205,6 +58499,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &3410055439781045140
 SpriteRenderer:
   serializedVersion: 2
@@ -58352,6 +58649,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!58 &3436936940121413766
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -58404,6 +58704,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &3448333906064154924
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -58698,8 +59001,8 @@ Transform:
   m_GameObject: {fileID: 4772972167290317813}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.6, y: 25.63, z: 0}
-  m_LocalScale: {x: 4.7860055, y: 46.50158, z: 1}
+  m_LocalPosition: {x: 17.6, y: 25.509, z: 0}
+  m_LocalScale: {x: 4.7860055, y: 46.734085, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1166741443083124713}
@@ -59037,6 +59340,7 @@ GameObject:
   - component: {fileID: 6500610962172100644}
   - component: {fileID: 6285351479868361207}
   - component: {fileID: 6688487229063877394}
+  - component: {fileID: 9021687154128570007}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -59284,7 +59588,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -59454,6 +59758,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &3648649738706870231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59486,6 +59793,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &3675600010311794062
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -59864,6 +60174,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &3762004799663049736
 GameObject:
   m_ObjectHideFlags: 0
@@ -60132,6 +60445,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &3804040808887177776
 GameObject:
   m_ObjectHideFlags: 0
@@ -60179,6 +60495,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &3810747786469168087
 SpriteRenderer:
   serializedVersion: 2
@@ -60205,7 +60524,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -60359,6 +60678,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &3840646913549432782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60375,6 +60697,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &3840672370913398071
 SpriteRenderer:
   serializedVersion: 2
@@ -60511,9 +60836,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3188629788580359583}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 3939013301016413426}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -66384,6 +66709,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &4105816855589516031
 SpriteRenderer:
   serializedVersion: 2
@@ -66743,6 +67071,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!198 &4227408769675636680
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -71580,6 +71911,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &4251658942439126364
 GameObject:
   m_ObjectHideFlags: 0
@@ -71834,6 +72168,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &4330146209028072293
 GameObject:
   m_ObjectHideFlags: 0
@@ -71848,6 +72185,7 @@ GameObject:
   - component: {fileID: 6064421413825553657}
   - component: {fileID: 6423793064801266986}
   - component: {fileID: 5966618242138617807}
+  - component: {fileID: 9021687154128570008}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -77009,6 +77347,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &4444184959777150118
 SpriteRenderer:
   serializedVersion: 2
@@ -77211,7 +77552,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -77314,6 +77655,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &4496917179590596015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77430,6 +77774,7 @@ GameObject:
   - component: {fileID: 6264933496178671859}
   - component: {fileID: 6628525929099282720}
   - component: {fileID: 5770530981798515653}
+  - component: {fileID: 9021687154128570009}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -77590,9 +77935,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2782817839735541598}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 4356362139739252275}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -77941,9 +78286,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6434238614769370889}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 4873290286689611364}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -78004,6 +78349,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &4684643724050428318
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -78246,7 +78594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -78285,7 +78633,7 @@ Transform:
   m_GameObject: {fileID: 6096623779460256464}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20.048996, y: 6.819999, z: 0}
+  m_LocalPosition: {x: -20.048996, y: 5.84, z: 0}
   m_LocalScale: {x: 0.1090909, y: 0.15, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -78392,7 +78740,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -79275,6 +79623,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &4957564242355279309
 GameObject:
   m_ObjectHideFlags: 0
@@ -79360,6 +79711,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &4966177292863554828
 SpriteRenderer:
   serializedVersion: 2
@@ -79480,6 +79834,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &4995047459717417856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79743,6 +80100,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &5067766942191325689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79755,7 +80115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -80225,6 +80585,7 @@ GameObject:
   - component: {fileID: 3436936940121413766}
   - component: {fileID: 2503633104306573653}
   - component: {fileID: 2978844623839644592}
+  - component: {fileID: 9021687154128570001}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -80981,9 +81342,9 @@ CompositeCollider2D:
       - X: 1740000000
         Y: 214687504
       - X: 1740000000
-        Y: 165000000
+        Y: 155000000
       - X: 1704999936
-        Y: 165000000
+        Y: 155000000
       - X: 1704999936
         Y: 219687504
       - X: 1704687488
@@ -81208,22 +81569,6 @@ CompositeCollider2D:
         Y: 15000000
       - X: 1640000000
         Y: 15000000
-    - - X: 1444999936
-        Y: 140312496
-      - X: 1444999936
-        Y: 149687504
-      - X: 1444687488
-        Y: 150000000
-      - X: 1420312448
-        Y: 150000000
-      - X: 1420000000
-        Y: 149687504
-      - X: 1420000000
-        Y: 140312496
-      - X: 1420312448
-        Y: 140000000
-      - X: 1444687488
-        Y: 140000000
     - - X: 1530000000
         Y: 140312496
       - X: 1530000000
@@ -81239,6 +81584,22 @@ CompositeCollider2D:
       - X: 1505312512
         Y: 140000000
       - X: 1529687552
+        Y: 140000000
+    - - X: 1444999936
+        Y: 140312496
+      - X: 1444999936
+        Y: 149687504
+      - X: 1444687488
+        Y: 150000000
+      - X: 1420312448
+        Y: 150000000
+      - X: 1420000000
+        Y: 149687504
+      - X: 1420000000
+        Y: 140312496
+      - X: 1420312448
+        Y: 140000000
+      - X: 1444687488
         Y: 140000000
     - - X: 935000000
         Y: 144687504
@@ -81380,22 +81741,6 @@ CompositeCollider2D:
         Y: 40000000
       - X: 529687488
         Y: 40000000
-    - - X: 675000000
-        Y: 65312500
-      - X: 675000000
-        Y: 84687504
-      - X: 674687488
-        Y: 85000000
-      - X: 665312512
-        Y: 85000000
-      - X: 665000000
-        Y: 84687504
-      - X: 665000000
-        Y: 65312500
-      - X: 665312512
-        Y: 65000000
-      - X: 674687488
-        Y: 65000000
     - - X: 740000000
         Y: 65312500
       - X: 740000000
@@ -81411,6 +81756,22 @@ CompositeCollider2D:
       - X: 730312512
         Y: 65000000
       - X: 739687488
+        Y: 65000000
+    - - X: 675000000
+        Y: 65312500
+      - X: 675000000
+        Y: 84687504
+      - X: 674687488
+        Y: 85000000
+      - X: 665312512
+        Y: 85000000
+      - X: 665000000
+        Y: 84687504
+      - X: 665000000
+        Y: 65312500
+      - X: 665312512
+        Y: 65000000
+      - X: 674687488
         Y: 65000000
     - - X: 865000000
         Y: 64687500
@@ -81728,8 +82089,8 @@ CompositeCollider2D:
       - {x: 176.46875, y: 21.5}
       - {x: 174.03125, y: 21.5}
       - {x: 174, y: 21.46875}
-      - {x: 174, y: 16.5}
-      - {x: 170.5, y: 16.5}
+      - {x: 174, y: 15.5}
+      - {x: 170.5, y: 15.5}
       - {x: 170.5, y: 21.96875}
       - {x: 170.46875, y: 22}
       - {x: 166.53125, y: 22}
@@ -81842,14 +82203,6 @@ CompositeCollider2D:
       - {x: 159, y: 14.968751}
       - {x: 159, y: 1.5}
       - {x: 164, y: 1.5}
-    - - {x: 144.5, y: 14.03125}
-      - {x: 144.5, y: 14.968751}
-      - {x: 144.46875, y: 15}
-      - {x: 142.03125, y: 15}
-      - {x: 142, y: 14.968751}
-      - {x: 142, y: 14.03125}
-      - {x: 142.03125, y: 14}
-      - {x: 144.46875, y: 14}
     - - {x: 153, y: 14.03125}
       - {x: 153, y: 14.968751}
       - {x: 152.96875, y: 15}
@@ -81858,6 +82211,14 @@ CompositeCollider2D:
       - {x: 150.5, y: 14.03125}
       - {x: 150.53125, y: 14}
       - {x: 152.96875, y: 14}
+    - - {x: 144.5, y: 14.03125}
+      - {x: 144.5, y: 14.968751}
+      - {x: 144.46875, y: 15}
+      - {x: 142.03125, y: 15}
+      - {x: 142, y: 14.968751}
+      - {x: 142, y: 14.03125}
+      - {x: 142.03125, y: 14}
+      - {x: 144.46875, y: 14}
     - - {x: 93.5, y: 14.468751}
       - {x: 93.46875, y: 14.5}
       - {x: 91.53125, y: 14.5}
@@ -81928,14 +82289,6 @@ CompositeCollider2D:
       - {x: 52, y: 4.03125}
       - {x: 52.03125, y: 4}
       - {x: 52.96875, y: 4}
-    - - {x: 67.5, y: 6.53125}
-      - {x: 67.5, y: 8.468751}
-      - {x: 67.46875, y: 8.5}
-      - {x: 66.53125, y: 8.5}
-      - {x: 66.5, y: 8.468751}
-      - {x: 66.5, y: 6.53125}
-      - {x: 66.53125, y: 6.5}
-      - {x: 67.46875, y: 6.5}
     - - {x: 74, y: 6.53125}
       - {x: 74, y: 8.468751}
       - {x: 73.96875, y: 8.5}
@@ -81944,6 +82297,14 @@ CompositeCollider2D:
       - {x: 73, y: 6.53125}
       - {x: 73.03125, y: 6.5}
       - {x: 73.96875, y: 6.5}
+    - - {x: 67.5, y: 6.53125}
+      - {x: 67.5, y: 8.468751}
+      - {x: 67.46875, y: 8.5}
+      - {x: 66.53125, y: 8.5}
+      - {x: 66.5, y: 8.468751}
+      - {x: 66.5, y: 6.53125}
+      - {x: 66.53125, y: 6.5}
+      - {x: 67.46875, y: 6.5}
     - - {x: 86.5, y: 6.46875}
       - {x: 86.46875, y: 6.5}
       - {x: 78.53125, y: 6.5}
@@ -82049,7 +82410,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -82306,8 +82667,8 @@ Transform:
   m_GameObject: {fileID: 4287128707692082048}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.051, y: -3.531, z: 0}
-  m_LocalScale: {x: 13.830627, y: 4.956, z: 1}
+  m_LocalPosition: {x: 6.012, y: -3.531, z: 0}
+  m_LocalScale: {x: 13.913611, y: 4.956, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7598391795613296540}
@@ -82484,6 +82845,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &5396445949530381588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82836,6 +83200,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &5461847313058630328
 GameObject:
   m_ObjectHideFlags: 0
@@ -83153,6 +83520,7 @@ GameObject:
   - component: {fileID: 2596586288076225647}
   - component: {fileID: 2955539602794755516}
   - component: {fileID: 2516498373985398617}
+  - component: {fileID: 9021687154128570002}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -83176,6 +83544,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &5519707567723961195
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -83336,7 +83707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -83458,6 +83829,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &5577065631957454083
 SpriteRenderer:
   serializedVersion: 2
@@ -83918,6 +84292,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &5633272940912137384
 GameObject:
   m_ObjectHideFlags: 0
@@ -84151,7 +84528,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -84347,6 +84724,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &5710939063903574734
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -84409,6 +84789,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &5717775405774179274
 Transform:
   m_ObjectHideFlags: 0
@@ -84442,9 +84825,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6217924829137222465}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 5521668144371782188}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -84970,6 +85353,7 @@ GameObject:
   - component: {fileID: 4074854764201428633}
   - component: {fileID: 3855090306278494026}
   - component: {fileID: 4496917179590596015}
+  - component: {fileID: 9021687154128570003}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -90257,6 +90641,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &5925311210215395371
 Transform:
   m_ObjectHideFlags: 0
@@ -90787,6 +91174,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &6055550020916952931
 Transform:
   m_ObjectHideFlags: 0
@@ -91167,6 +91557,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6163829393098423849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91183,6 +91576,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6165921060548444137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91359,7 +91755,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96444,9 +96840,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5690944701885066018}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 6057388029420552783}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -96493,6 +96889,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &6344956726833058226
 SpriteRenderer:
   serializedVersion: 2
@@ -96578,7 +96977,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96663,6 +97062,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &6412609499341113804
 GameObject:
   m_ObjectHideFlags: 0
@@ -96723,9 +97125,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4676324188202422271}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 6489619230949877394}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -101967,6 +102369,7 @@ GameObject:
   - component: {fileID: 3625975095220626520}
   - component: {fileID: 4566315528394190219}
   - component: {fileID: 3798370307926423406}
+  - component: {fileID: 9021687154128570004}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -102000,7 +102403,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -102152,6 +102555,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &6615521365022575278
 Transform:
   m_ObjectHideFlags: 0
@@ -102213,6 +102619,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6628449168263844163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102229,6 +102638,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6628525929099282720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102247,9 +102659,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4772972167290317813}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 6401698344015135384}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -107233,6 +107645,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!95 &6654334614607560147
 Animator:
   serializedVersion: 7
@@ -107441,6 +107856,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &6723410723486235537
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -107875,6 +108293,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6806926878363802904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107891,6 +108312,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6809821919282047533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107969,6 +108393,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &6834042404511423906
 Transform:
   m_ObjectHideFlags: 0
@@ -108425,6 +108852,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!95 &6924878095403552960
 Animator:
   serializedVersion: 7
@@ -108524,6 +108954,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &6972677856432607017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108540,6 +108973,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!198 &6976557105449753346
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -113425,6 +113861,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &7008380523879815257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113509,6 +113948,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &7051771616935610845
 SpriteRenderer:
   serializedVersion: 2
@@ -113748,7 +114190,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -113815,6 +114257,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &7118070618669564789
 Transform:
   m_ObjectHideFlags: 0
@@ -113980,9 +114425,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8845200176688131403}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 6929369592437867558}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -114070,6 +114515,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &7184250799921877256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114226,7 +114674,7 @@ MonoBehaviour:
   horizontalSpeed: 0
   horizontalDistance: 0
   verticalSpeed: 5
-  verticalDistance: 7.5
+  verticalDistance: 8.4
   wallLayers:
     serializedVersion: 2
     m_Bits: 9
@@ -114271,7 +114719,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -114520,9 +114968,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8999879038132747156}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 7354263917204476665}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -114564,6 +115012,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &7311993189890147393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114625,6 +115076,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &7348758816973752420
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -114827,7 +115281,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -114941,9 +115395,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9133344938635630267}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 7217667702971563990}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -115276,6 +115730,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &7489511744845332972
 GameObject:
   m_ObjectHideFlags: 0
@@ -115427,6 +115884,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &7509442468895560359
 SpriteRenderer:
   serializedVersion: 2
@@ -115823,6 +116283,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &7584681988562192376
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -121197,6 +121660,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!4 &7744350796443742885
 Transform:
   m_ObjectHideFlags: 0
@@ -126006,6 +126472,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &7793634241644390073
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -126279,6 +126748,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &7847299682620451534
 GameObject:
   m_ObjectHideFlags: 0
@@ -126401,6 +126873,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &7864040744382114381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126417,6 +126892,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &7870091605156983275
 GameObject:
   m_ObjectHideFlags: 0
@@ -126666,6 +127144,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!198 &7926760045264560899
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -132411,6 +132892,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &8243717477260530248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132427,6 +132911,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!61 &8250382038633149242
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -196669,8 +197156,8 @@ Tilemap:
   - first: {x: 341, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -196679,8 +197166,8 @@ Tilemap:
   - first: {x: 342, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -196689,8 +197176,8 @@ Tilemap:
   - first: {x: 343, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -196699,8 +197186,8 @@ Tilemap:
   - first: {x: 344, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -196709,8 +197196,8 @@ Tilemap:
   - first: {x: 345, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -196719,8 +197206,8 @@ Tilemap:
   - first: {x: 346, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -196729,8 +197216,8 @@ Tilemap:
   - first: {x: 347, y: 30, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -197499,78 +197986,8 @@ Tilemap:
   - first: {x: 340, y: 31, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 341, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 342, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 343, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 344, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 345, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 346, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 347, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 3
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -197579,8 +197996,8 @@ Tilemap:
   - first: {x: 348, y: 31, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 8
+      m_TileIndex: 2
+      m_TileSpriteIndex: 2
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -198339,78 +198756,8 @@ Tilemap:
   - first: {x: 340, y: 32, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 12
-      m_TileSpriteIndex: 18
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 341, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 342, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 343, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 344, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 345, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 346, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 347, y: 32, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 11
-      m_TileSpriteIndex: 11
+      m_TileIndex: 3
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -198419,8 +198766,8 @@ Tilemap:
   - first: {x: 348, y: 32, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 18
-      m_TileSpriteIndex: 17
+      m_TileIndex: 2
+      m_TileSpriteIndex: 2
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -237832,9 +238179,9 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 6874c2e02813fa84183683472d30ffcb, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: 21ec1b8da5bd49d4c83d875622e9450a, type: 2}
-  - m_RefCount: 498
+  - m_RefCount: 500
     m_Data: {fileID: 11400000, guid: b2b9eb630e38d3346ba9a044b9145a11, type: 2}
-  - m_RefCount: 447
+  - m_RefCount: 449
     m_Data: {fileID: 11400000, guid: 883d471d72415494d8099a0cdb5f4d87, type: 2}
   - m_RefCount: 19
     m_Data: {fileID: 11400000, guid: e30a02ff16bb22b4d9b46c23dbbdddcf, type: 2}
@@ -237844,7 +238191,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 835349c3ca16fc94090118dd0e6bfbd2, type: 2}
   - m_RefCount: 38
     m_Data: {fileID: 11400000, guid: 6908446fa4537594284a30218cc08266, type: 2}
-  - m_RefCount: 8701
+  - m_RefCount: 8685
     m_Data: {fileID: 11400000, guid: 01fa5aaa79e8bbd49a6dc193d68c6445, type: 2}
   - m_RefCount: 28
     m_Data: {fileID: 11400000, guid: d1f1811db7e010440a8a331b2f476b7a, type: 2}
@@ -237852,7 +238199,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 1afc3917ffc28204ebc88a5b2bdf992d, type: 2}
   - m_RefCount: 463
     m_Data: {fileID: 11400000, guid: e10037638af0243438d7a7bb3eeab5bc, type: 2}
-  - m_RefCount: 6
+  - m_RefCount: 5
     m_Data: {fileID: 11400000, guid: cdd1233315c6dd046a3e8e6e7c3adbb9, type: 2}
   - m_RefCount: 19
     m_Data: {fileID: 11400000, guid: bab68b0f8941df04c8bc890f99a601cf, type: 2}
@@ -237864,7 +238211,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: e3ea37140445850499243da4a26bf067, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: e22e3dfd409d5de4f915c1b844721349, type: 2}
-  - m_RefCount: 15
+  - m_RefCount: 14
     m_Data: {fileID: 11400000, guid: 8dc98398d34479d4e972dc1807deb79e, type: 2}
   - m_RefCount: 36
     m_Data: {fileID: 11400000, guid: d843279ad6afbf24cb3805a4225ca80b, type: 2}
@@ -237875,9 +238222,9 @@ Tilemap:
     m_Data: {fileID: -575098791, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 1668887167, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
-  - m_RefCount: 498
+  - m_RefCount: 500
     m_Data: {fileID: 292539115, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
-  - m_RefCount: 447
+  - m_RefCount: 449
     m_Data: {fileID: 1571947388, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 19
     m_Data: {fileID: -1363093833, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
@@ -237887,7 +238234,7 @@ Tilemap:
     m_Data: {fileID: 1786308204, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 23
     m_Data: {fileID: 1392575429, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
-  - m_RefCount: 8701
+  - m_RefCount: 8685
     m_Data: {fileID: 1771077557, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 28
     m_Data: {fileID: 191714705, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
@@ -237905,16 +238252,16 @@ Tilemap:
     m_Data: {fileID: 69626384, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 18
     m_Data: {fileID: 446702488, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
-  - m_RefCount: 15
+  - m_RefCount: 14
     m_Data: {fileID: 1355745332, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
-  - m_RefCount: 6
+  - m_RefCount: 5
     m_Data: {fileID: -1753217839, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -1446431306, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   - m_RefCount: 40
     m_Data: {fileID: 1553816774, guid: 50adba8a11fed6e43bdadb71614c5c39, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 10492
+  - m_RefCount: 10478
     m_Data:
       e00: 1
       e01: 0
@@ -237951,7 +238298,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 10492
+  - m_RefCount: 10478
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -243266,6 +243613,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &8588416141396096389
 GameObject:
   m_ObjectHideFlags: 0
@@ -243615,6 +243965,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &8678552486542139538
 SpriteRenderer:
   serializedVersion: 2
@@ -244316,7 +244669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -244544,6 +244897,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!95 &8893513033484991548
 Animator:
   serializedVersion: 7
@@ -244582,6 +244938,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!114 &8915159120066672615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244720,9 +245079,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7280605416701258266}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 9215365742891074423}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -244748,6 +245107,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!199 &8998458958000476495
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -249588,6 +249950,253 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!114 &9021687154128570001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5155655936557031194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 2584160006291836360}
+--- !u!114 &9021687154128570002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5491593653852421107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 2911112351962884385}
+--- !u!114 &9021687154128570003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5814755133133652229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 3810747786469168087}
+--- !u!114 &9021687154128570004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515845606836970436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 4484662846744490262}
+--- !u!114 &9021687154128570005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2718310452318579603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 4749387634801408321}
+--- !u!114 &9021687154128570006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3078457367970322395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 5685995455798330633}
+--- !u!114 &9021687154128570007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3605181081378097080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 6221858125441815914}
+--- !u!114 &9021687154128570008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330146209028072293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 6361214761342415287}
+--- !u!114 &9021687154128570009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4525943900538029935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 6529999455284630973}
+--- !u!114 &9021687154128570010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446445324332417489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 7089301054229156611}
+--- !u!114 &9021687154128570011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6649120938972942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 7225965406554719708}
+--- !u!114 &9021687154128570012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158270088653126177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 7377494157124397299}
+--- !u!114 &9021687154128570013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872240802089092736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 9055576670036366418}
 --- !u!1 &9025060205841807363
 GameObject:
   m_ObjectHideFlags: 0
@@ -249846,7 +250455,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -250335,6 +250944,9 @@ MonoBehaviour:
   finishDissolveSpeed: 1
   reformSpeed: 0.8
   edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!212 &9070527725967777720
 SpriteRenderer:
   serializedVersion: 2
@@ -250569,7 +251181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1.5
+  timeToCharge: 1.2
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:

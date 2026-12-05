@@ -4868,6 +4868,7 @@ GameObject:
   - component: {fileID: 5466545240149307888}
   - component: {fileID: 5103091892740126755}
   - component: {fileID: 5564647478929793734}
+  - component: {fileID: 9021687154128570001}
   m_Layer: 3
   m_Name: FlowerObject
   m_TagString: Untagged
@@ -5025,9 +5026,9 @@ MonoBehaviour:
   OnChargeStateChangedLevelEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6850417970333932278}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 5042893061527712667}
+        m_TargetAssemblyTypeName: RemovableWall, Assembly-CSharp
+        m_MethodName: SetBlocking
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5037,6 +5038,25 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &9021687154128570001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2586178630127515244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d043e49e9596c84e9989120e1af062b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TemporalLightDissolveVisuals
+  dissolveAtFullCharge: 0.65
+  finishDissolveSpeed: 1
+  reformSpeed: 0.8
+  edgeColor: {r: 3.3376963, g: 3.3376963, b: 3.3376963, a: 1}
+  playDissolveSound: 1
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 5166655530514687166}
 --- !u!114 &5564647478929793734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5146,7 +5166,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ef91b896f090f734d8dd1502db0e4bb0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

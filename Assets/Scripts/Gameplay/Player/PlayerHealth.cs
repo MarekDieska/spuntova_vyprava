@@ -14,6 +14,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private PlayerInput playerInput;
     private PlayerMovement playerMovement;
     private Rigidbody2D rb;
+    private AudioSource damageAudio;
+    private BaseLightAbility[] lightAbilities;
 
     private void Awake()
     {
@@ -25,6 +27,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         playerInput = GetComponent<PlayerInput>();
         playerMovement = GetComponent<PlayerMovement>();
         rb = GetComponent<Rigidbody2D>();
+        damageAudio = gameObject.AddComponent<AudioSource>();
+        damageAudio.playOnAwake = false;
+        damageAudio.spatialBlend = 0f;
+        damageAudio.clip = Resources.Load<AudioClip>("Audio/DoubleHit");
+        lightAbilities = GetComponents<BaseLightAbility>();
     }
     private void Start()
     {
@@ -36,6 +43,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (isInvincible || currentHp <= 0) return;
 
         currentHp = Mathf.Max(0, currentHp - amount);
+        if (amount > 0 && damageAudio.clip != null)
+            damageAudio.PlayOneShot(damageAudio.clip, 1.2f * SoundSettings.GetVolume(SoundChannel.Player));
 
         OnHealthChangedAction?.Invoke(currentHp, maxHp, amount);
         if (currentHp == 0)
@@ -47,6 +56,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private void HandleDeath()
     {
         SetPlayerControlEnabled(false);
+        RefillLightEnergy();
         OnDeathAction?.Invoke();
     }
     private void SetPlayerControlEnabled(bool enabled)
@@ -92,6 +102,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void ResetRespawnObjects()
     {
+        RefillLightEnergy();
+
         foreach (var charger in FindObjectsByType<TemporalLightCharger>(
             FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
@@ -103,6 +115,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         {
             platform.ResetPlatform();
         }
+    }
+
+    private void RefillLightEnergy()
+    {
+        foreach (var ability in lightAbilities)
+            ability.RefillEnergy();
     }
 
     [SerializeField] private int hpAdjust = 1;

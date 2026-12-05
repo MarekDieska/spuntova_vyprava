@@ -181,6 +181,7 @@ MonoBehaviour:
   finishDissolveSpeed: 2
   reformSpeed: 1.25
   edgeColor: {r: 2.9960787, g: 2.9960787, b: 2.9960787, a: 1}
+  playDissolveSound: 0
 --- !u!1 &6134775984122022953
 GameObject:
   m_ObjectHideFlags: 0

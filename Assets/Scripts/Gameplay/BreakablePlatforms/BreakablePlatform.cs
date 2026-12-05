@@ -14,12 +14,16 @@ public class BreakablePlatform : MonoBehaviour
     private BoxCollider2D boxCollider;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
+    private AudioSource slipAudio;
 
     private void Awake()
     {
         boxCollider = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        slipAudio = gameObject.AddComponent<AudioSource>();
+        slipAudio.playOnAwake = false;
+        slipAudio.clip = Resources.Load<AudioClip>("Audio/LeafSlip");
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -55,6 +59,8 @@ public class BreakablePlatform : MonoBehaviour
         yield return new WaitForSeconds(breakDelay);
 
         boxCollider.enabled = false;
+        slipAudio.volume = SoundSettings.GetVolume(SoundChannel.Player);
+        slipAudio.Play();
         if (animator != null)
         {
             animator.SetBool(Anims.LEAF_USED, true);

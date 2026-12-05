@@ -12,12 +12,25 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
     [ColorUsage(true, true)]
     [SerializeField] private Color edgeColor = new Color(2.5f, 1.8f, 0.4f, 1f);
 
+    [Header("Dissolve Sound")]
+    [SerializeField] private bool playDissolveSound = true;
+    [SerializeField, Range(0f, 1f)] private float dissolveVolume = 0.5f;
+    [SerializeField] private SpriteRenderer dissolveRenderer;
+
+    private const string DissolveSoundPath = "Audio/ThornsChime";
+    private const float DissolveSoundCooldown = 0.35f;
+    private static readonly float[] DissolvePitches = { 1f, 1.1225f, 1.3348f, 1.4983f };
+
     private static readonly int DissolveAmountID = Shader.PropertyToID("_DissolveAmount");
     private static readonly int DissolveColorID = Shader.PropertyToID("_DissolveColor");
+
+    private static AudioClip dissolveSound;
+    private static float lastDissolveSoundTime = float.NegativeInfinity;
 
     private SpriteRenderer sr;
     private TemporalLightCharger charger;
     private MaterialPropertyBlock propBlock;
+    private AudioSource dissolveAudio;
 
     private bool isFullyCharged = false;
     private bool isReforming = false;
@@ -25,11 +38,22 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
 
     private void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
+        sr = dissolveRenderer != null ? dissolveRenderer : GetComponent<SpriteRenderer>();
         charger = GetComponent<TemporalLightCharger>();
         propBlock = new MaterialPropertyBlock();
 
         ApplyProperties(0f);
+
+        if (playDissolveSound)
+        {
+            if (dissolveSound == null)
+            {
+                dissolveSound = Resources.Load<AudioClip>(DissolveSoundPath);
+            }
+            dissolveAudio = gameObject.AddComponent<AudioSource>();
+            dissolveAudio.playOnAwake = false;
+            dissolveAudio.spatialBlend = 0f;
+        }
     }
 
     private void OnEnable()
@@ -63,8 +87,22 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
 
     private void HandleChargeStateChanged(bool charged)
     {
+        if (charged && !isFullyCharged)
+        {
+            PlayDissolveSound();
+        }
         isFullyCharged = charged;
         isReforming = !charged;
+    }
+
+    private void PlayDissolveSound()
+    {
+        if (dissolveAudio == null || dissolveSound == null) return;
+        if (Time.time - lastDissolveSoundTime < DissolveSoundCooldown) return;
+
+        lastDissolveSoundTime = Time.time;
+        dissolveAudio.pitch = DissolvePitches[Random.Range(0, DissolvePitches.Length)];
+        dissolveAudio.PlayOneShot(dissolveSound, dissolveVolume * SoundSettings.GetVolume(SoundChannel.Player));
     }
 
     private void UpdateVisuals(float progressPercentage)

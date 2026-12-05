@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,8 +12,20 @@ public class PlayerHealthUI : MonoBehaviour
     [SerializeField] private Sprite emptyHeart;
     private List<Image> spawnedHearts = new();
 
+    private const float PunchScale = 0.4f;
+    private const float ShakeAngle = 15f;
+    private const float ShakeSpeed = 50f;
+    private const float LoseAnimDuration = 0.35f;
+
     private void OnEnable() => targetHealth.OnHealthChangedAction += UpdateHearts;
-    private void OnDisable() => targetHealth.OnHealthChangedAction -= UpdateHearts;
+    private void OnDisable()
+    {
+        targetHealth.OnHealthChangedAction -= UpdateHearts;
+        for (int i = 0; i < spawnedHearts.Count; i++)
+        {
+            ResetHeart(spawnedHearts[i]);
+        }
+    }
 
     private void UpdateHearts(int currentHp, int maxHp, int delta)
     {
@@ -34,5 +47,38 @@ public class PlayerHealthUI : MonoBehaviour
         {
             spawnedHearts[i].sprite = i < currentHp ? fullHeart : emptyHeart;
         }
+        for (int i = currentHp; i < currentHp + delta && i < spawnedHearts.Count; i++)
+        {
+            StartCoroutine(LoseHeartRoutine(spawnedHearts[i]));
+        }
+    }
+
+    private IEnumerator LoseHeartRoutine(Image heart)
+    {
+        for (float time = 0f; time < LoseAnimDuration; time += Time.unscaledDeltaTime)
+        {
+            if (heart == null)
+            {
+                yield break;
+            }
+
+            float wave = Mathf.Sin(time / LoseAnimDuration * Mathf.PI);
+            heart.transform.localScale = Vector3.one * (1f + PunchScale * wave);
+            heart.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(time * ShakeSpeed) * ShakeAngle * wave);
+            yield return null;
+        }
+
+        ResetHeart(heart);
+    }
+
+    private void ResetHeart(Image heart)
+    {
+        if (heart == null)
+        {
+            return;
+        }
+
+        heart.transform.localScale = Vector3.one;
+        heart.transform.localRotation = Quaternion.identity;
     }
 }

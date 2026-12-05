@@ -35,8 +35,10 @@ public class CameraController2D : MonoBehaviour
     const float FallBlendTime = 0.5f;
     const float CatchUpStart = 0.5f;
     const float CatchUpStrength = 0.6f;
+    const string SwooshSoundPath = "Audio/SectionSwoosh";
 
     Camera cam;
+    AudioSource swooshAudio;
     Rigidbody2D body;
     float anchorY;
     float peakY;
@@ -67,6 +69,9 @@ public class CameraController2D : MonoBehaviour
         cam = GetComponent<Camera>();
         if (levelBounds != null)
             levelBounds.isTrigger = true;
+        swooshAudio = gameObject.AddComponent<AudioSource>();
+        swooshAudio.playOnAwake = false;
+        swooshAudio.clip = Resources.Load<AudioClip>(SwooshSoundPath);
     }
 
     void Start()
@@ -111,6 +116,11 @@ public class CameraController2D : MonoBehaviour
 
     public void ChangeSection(BoxCollider2D newBounds, float duration)
     {
+        if (newBounds != levelBounds && duration > 0f)
+        {
+            swooshAudio.volume = SoundSettings.GetVolume(SoundChannel.Player);
+            swooshAudio.Play();
+        }
         levelBounds = newBounds;
         transitionStart = transform.position - shakeOffset;
         transitionTime = 0f;

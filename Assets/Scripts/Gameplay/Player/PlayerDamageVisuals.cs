@@ -82,7 +82,7 @@ public class PlayerDamageVisuals : MonoBehaviour
                 cameraController.Shake();
             }
         }
-        if (amount < 0)
+        if (amount > 0 && currentHp > 0)
         {
             StartCoroutine(InvincibilityRoutine());
         }

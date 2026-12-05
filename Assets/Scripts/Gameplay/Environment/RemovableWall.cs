@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Put on a RemovableWall object with a SpriteRenderer and a Collider2D
-// that a flower toggles via GameObject.SetActive.
+// that a flower toggles when it is charged.
 // If the wall turns back on while the player is inside it, it either stays
 // non-solid (ghost) until the player leaves, or damages and respawns the player.
 [RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
@@ -19,6 +19,7 @@ public class RemovableWall : MonoBehaviour
     private PlayerHealth player;
     private BoxCollider2D playerCollider;
     private bool waitingForPlayer;
+    private bool dissolved;
 
     private void Awake()
     {
@@ -28,6 +29,28 @@ public class RemovableWall : MonoBehaviour
     }
 
     private void OnEnable()
+    {
+        RestoreCollision();
+    }
+
+    public void SetBlocking(bool blocking)
+    {
+        if (dissolved == !blocking) return;
+
+        dissolved = !blocking;
+        if (blocking)
+        {
+            SetSolid(true);
+            RestoreCollision();
+        }
+        else
+        {
+            waitingForPlayer = false;
+            wallCollider.enabled = false;
+        }
+    }
+
+    private void RestoreCollision()
     {
         if (!PlayerInside()) return;
 
