@@ -171,7 +171,7 @@ GameObject:
   - component: {fileID: 6663173445588478787}
   - component: {fileID: 6582419003672511297}
   - component: {fileID: 8218851541499151135}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -336,7 +336,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeLightAbility
   abilityLight: {fileID: 561570116461924269}
-  turnOnSound: {fileID: 8300000, guid: 2ef270f58ae040c9897e73840ad78872, type: 3}
   lightCollider: {fileID: 8458649572242230430}
   maxEnergy: 150
   depleteRate: 20
@@ -348,6 +347,7 @@ MonoBehaviour:
   flickerSpeed: 20
   rotationOffset: -90
   stickDeadzone: 0.25
+  turnOnSound: {fileID: 8300000, guid: 2ef270f58ae040c9897e73840ad78872, type: 3}
 --- !u!114 &128626697567198180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -605,7 +605,7 @@ GameObject:
   - component: {fileID: 2453083617267944476}
   - component: {fileID: 3085431147180401528}
   - component: {fileID: 628411389088992051}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -733,7 +733,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1715070614533412617}
   - component: {fileID: 1852344671730387181}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

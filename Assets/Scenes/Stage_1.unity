@@ -85371,11 +85371,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 391222936939097112, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -31.41
+      value: 268.98
       objectReference: {fileID: 0}
     - target: {fileID: 391222936939097112, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.73
+      value: 40.03
       objectReference: {fileID: 0}
     - target: {fileID: 391222936939097112, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
       propertyPath: m_LocalPosition.z
@@ -85409,29 +85409,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1493499101330054793, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 4729375600981333781, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 4729375600981333781, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5628656703077058150, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7385085162287916157, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7990389061568334570, guid: 398eded6a75f49f4c9878e2214d7e415, type: 3}
-      propertyPath: m_Layer
-      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
