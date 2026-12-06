@@ -16,6 +16,8 @@ public class WeaverSwipeState : BossState
     public override void Enter()
     {
         weaver.FaceTargetOnSurface();
+        weaver.AimSwipeAtTarget();
+
         isCharging = true;
         hitboxActive = false;
         swipesRemaining = weaver.SwipeCount;
@@ -77,6 +79,8 @@ public class WeaverSwipeState : BossState
 
     private void TriggerSingleSwipe()
     {
+        weaver.AimSwipeAtTarget();
+
         hitboxActive = true;
         timer = weaver.TimeBetweenSwipes;
         weaver.SetPrototypeColor(Color.white);

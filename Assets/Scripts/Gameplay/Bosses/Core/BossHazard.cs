@@ -13,6 +13,7 @@ public class BossHazard : MonoBehaviour
     [Header("Hazard Settings")]
     [SerializeField] private int damageAmount = 1;
     [SerializeField] private bool autoReform = false;
+    [SerializeField] private bool reformOnMiss = false;
     [SerializeField] private float reformDelay = 5f;
     [SerializeField] private UnityEvent<bool> OnHazardAvailableLevelEvent;
 
@@ -98,7 +99,7 @@ public class BossHazard : MonoBehaviour
         OnHazardExpended?.Invoke();
         OnHazardAvailableLevelEvent?.Invoke(false);
 
-        if (autoReform)
+        if (autoReform || reformOnMiss)
         {
             StartCoroutine(AutoReformRoutine());
         }

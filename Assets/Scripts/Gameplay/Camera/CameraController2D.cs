@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Camera))]
 public class CameraController2D : MonoBehaviour
@@ -56,6 +57,7 @@ public class CameraController2D : MonoBehaviour
     bool wasHorizontalFrozen;
     float shakeTime;
     Vector3 shakeOffset;
+    float defaultSize;
 
     public BoxCollider2D LevelBounds => levelBounds;
     public float SectionChangeProgress => transitionDuration > 0f
@@ -72,6 +74,7 @@ public class CameraController2D : MonoBehaviour
         swooshAudio = gameObject.AddComponent<AudioSource>();
         swooshAudio.playOnAwake = false;
         swooshAudio.clip = Resources.Load<AudioClip>(SwooshSoundPath);
+        defaultSize = size;
     }
 
     void Start()
@@ -330,4 +333,12 @@ public class CameraController2D : MonoBehaviour
 
     static float ClampAxis(float value, float min, float max) =>
         min > max ? (min + max) * 0.5f : Mathf.Clamp(value, min, max);
+    public void SetBaseSize(float newSize)
+    {
+        size = Mathf.Max(0.1f, newSize);
+    }
+    public void ResetBaseSize()
+    {
+        size = defaultSize;
+    }
 }

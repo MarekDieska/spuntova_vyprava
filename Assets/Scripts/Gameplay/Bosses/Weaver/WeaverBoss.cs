@@ -4,7 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(ArenaPerimeterCrawler))]
 public class WeaverBoss : BossBase
 {
-    [Header("Movement & Frenzy")]
+    [Header("Camera")]
+    [SerializeField] private float bossCameraSize = 6.5f;
+    [Header("Movement")]
     [SerializeField] private float baseCrawlSpeed = 5.5f;
     [SerializeField] private float agitatedSpeedMultiplier = 1.55f;
     [SerializeField] private Vector2 crawlSegmentDurationRange = new Vector2(2.5f, 4.5f);
@@ -20,6 +22,7 @@ public class WeaverBoss : BossBase
     [SerializeField] private int swipeCount = 3;
     [SerializeField] private float swipeCooldown = 1.2f;
     [SerializeField] private GameObject swipeHitbox;
+    [SerializeField] private Transform swipePivot;
 
     [Header("Passive Web Drops")]
     [SerializeField] private StickyWeb stickyWebPrefab;
@@ -60,6 +63,7 @@ public class WeaverBoss : BossBase
     public int SwipeCount => swipeCount;
     public GameObject SwipeHitbox => swipeHitbox;
     public bool CanSwipe => Time.time >= nextAllowedSwipeTime;
+    public new bool IsAgitated => isPermanentlyAgitated || base.IsAgitated;
 
     public int ActiveWebCount
     {
@@ -84,6 +88,9 @@ public class WeaverBoss : BossBase
     private readonly List<StickyWeb> spawnedWebs = new List<StickyWeb>();
     private SpriteRenderer spriteRenderer;
     private float nextAllowedSwipeTime;
+    private CameraController2D cameraController;
+    private bool isBossZoomActive;
+    private bool isPermanentlyAgitated;
 
     protected override void Awake()
     {
@@ -107,6 +114,7 @@ public class WeaverBoss : BossBase
 
     protected override void Start()
     {
+        cameraController = Camera.main.GetComponent<CameraController2D>();
         base.Start();
         SetPrototypeColor(new Color(0.35f, 0.15f, 0.55f));
         StateMachine.Initialize(DormantState);
@@ -114,11 +122,16 @@ public class WeaverBoss : BossBase
 
     protected override void UpdateAgitationState(bool agitated)
     {
-        base.UpdateAgitationState(agitated);
+        base.UpdateAgitationState(agitated || isPermanentlyAgitated);
         if (!IsDead && StateMachine.CurrentState != DormantState)
         {
             RestoreDefaultColor();
         }
+    }
+    public void SetPermanentAgitation(bool permanent)
+    {
+        isPermanentlyAgitated = permanent;
+        UpdateAgitationState(IsAgitated);
     }
 
     public void StartSwipeCooldown()
@@ -184,6 +197,25 @@ public class WeaverBoss : BossBase
                 spawnedWebs.RemoveAt(i);
         }
     }
+    public void AimSwipeAtTarget()
+    {
+        Transform pivot = swipePivot != null ? swipePivot : (swipeHitbox != null ? swipeHitbox.transform : null);
+        if (pivot == null) return;
+
+        Vector2 aimDir = Target != null
+            ? (Vector2)Target.position - (Vector2)pivot.position
+            : (Vector2)(transform.right * (IsFacingRight ? 1f : -1f));
+
+        if (aimDir.sqrMagnitude < 0.0001f) return;
+
+        float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
+        if (pivot.lossyScale.x < 0f)
+        {
+            angle += 180f;
+        }
+
+        pivot.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
 
     public void SetPrototypeColor(Color color)
     {
@@ -207,9 +239,29 @@ public class WeaverBoss : BossBase
         RestoreDefaultColor();
     }
 
+    public void EnableBossCameraZoom()
+    {
+        if (isBossZoomActive) return;
+        isBossZoomActive = true;
+
+        if (cameraController != null)
+            cameraController.SetBaseSize(bossCameraSize);
+    }
+
+    public void DisableBossCameraZoom()
+    {
+        if (!isBossZoomActive) return;
+        isBossZoomActive = false;
+
+        if (cameraController != null)
+            cameraController.ResetBaseSize();
+    }
+
     public override void ResetBoss()
     {
+        isPermanentlyAgitated = false;
         base.ResetBoss();
+        DisableBossCameraZoom();
         SetVulnerable(true);
         nextAllowedSwipeTime = 0f;
 
@@ -224,6 +276,7 @@ public class WeaverBoss : BossBase
     protected override void Die()
     {
         base.Die();
+        DisableBossCameraZoom();
         if (swipeHitbox != null) swipeHitbox.SetActive(false);
         ClearAllSpawnedWebs();
         SetPrototypeColor(Color.gray);

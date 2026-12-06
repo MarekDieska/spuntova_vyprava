@@ -14,6 +14,7 @@ public class WeaverCrawlState : BossState
 
     public override void Enter()
     {
+        weaver.EnableBossCameraZoom();
         weaver.RestoreDefaultColor();
         ResetTurnTimer();
         ResetWebDropTimer();
@@ -31,8 +32,7 @@ public class WeaverCrawlState : BossState
         turnCheckTimer -= Time.deltaTime;
         if (turnCheckTimer <= 0f)
         {
-            bool onFloor = weaver.Crawler.CurrentSurface == ArenaPerimeterCrawler.SurfaceType.Floor;
-            if (!onFloor && Random.value < weaver.DirectionFlipChance)
+            if (Random.value < weaver.DirectionFlipChance)
             {
                 weaver.Crawler.ReverseDirection();
             }

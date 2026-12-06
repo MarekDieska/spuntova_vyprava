@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BossHazardGroup : MonoBehaviour
@@ -7,6 +8,7 @@ public class BossHazardGroup : MonoBehaviour
     [Serializable]
     public class HazardStage
     {
+        public bool includePreviousStage = true;
         public BossHazard[] hazards;
     }
 
@@ -17,6 +19,7 @@ public class BossHazardGroup : MonoBehaviour
     [Header("Stage Transition")]
     [SerializeField] private float stageTransitionDelay = 1.25f;
 
+    private readonly HashSet<BossHazard> uniqueHazards = new HashSet<BossHazard>();
     private int currentStageIndex = 0;
     private int spentInCurrentStage = 0;
     private int activeHazardsInCurrentStage = 0;
@@ -29,9 +32,10 @@ public class BossHazardGroup : MonoBehaviour
             BossHazard[] stageHazards = stages[s].hazards;
             for (int h = 0; h < stageHazards.Length; h++)
             {
-                if (stageHazards[h] != null)
+                BossHazard hazard = stageHazards[h];
+                if (hazard != null && uniqueHazards.Add(hazard))
                 {
-                    stageHazards[h].OnBossHit += HandleHazardUsed;
+                    hazard.OnBossHit += HandleHazardUsed;
                 }
             }
         }
@@ -44,15 +48,11 @@ public class BossHazardGroup : MonoBehaviour
 
     private void OnDestroy()
     {
-        for (int s = 0; s < stages.Length; s++)
+        foreach (BossHazard hazard in uniqueHazards)
         {
-            BossHazard[] stageHazards = stages[s].hazards;
-            for (int h = 0; h < stageHazards.Length; h++)
+            if (hazard != null)
             {
-                if (stageHazards[h] != null)
-                {
-                    stageHazards[h].OnBossHit -= HandleHazardUsed;
-                }
+                hazard.OnBossHit -= HandleHazardUsed;
             }
         }
     }
@@ -95,20 +95,43 @@ public class BossHazardGroup : MonoBehaviour
         spentInCurrentStage = 0;
         activeHazardsInCurrentStage = 0;
 
-        for (int s = 0; s < stages.Length; s++)
+        if (boss is WeaverBoss weaver)
         {
-            bool shouldBeActive = (s <= stageIndex);
-            BossHazard[] stageHazards = stages[s].hazards;
+            weaver.SetPermanentAgitation(stageIndex >= 2);
+        }
 
+        int startStage = stageIndex;
+        while (startStage > 0 && stages[startStage].includePreviousStage)
+        {
+            startStage--;
+        }
+
+        HashSet<BossHazard> processedHazards = new HashSet<BossHazard>();
+
+        for (int s = startStage; s <= stageIndex && s < stages.Length; s++)
+        {
+            BossHazard[] stageHazards = stages[s].hazards;
             for (int h = 0; h < stageHazards.Length; h++)
             {
                 BossHazard hazard = stageHazards[h];
+                if (hazard == null || !processedHazards.Add(hazard)) continue;
 
-                hazard.gameObject.SetActive(shouldBeActive);
-                if (shouldBeActive)
+                hazard.gameObject.SetActive(true);
+                hazard.Reform();
+                activeHazardsInCurrentStage++;
+            }
+        }
+
+        // Disable any hazard from earlier or later stages that isn't in the active set
+        for (int s = 0; s < stages.Length; s++)
+        {
+            BossHazard[] stageHazards = stages[s].hazards;
+            for (int h = 0; h < stageHazards.Length; h++)
+            {
+                BossHazard hazard = stageHazards[h];
+                if (hazard != null && !processedHazards.Contains(hazard))
                 {
-                    hazard.Reform();
-                    activeHazardsInCurrentStage++;
+                    hazard.gameObject.SetActive(false);
                 }
             }
         }

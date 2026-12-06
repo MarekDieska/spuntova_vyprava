@@ -84,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bad5cce62bfa4babae27b9234e4bf2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporalLightCharger
-  timeToCharge: 1
+  timeToCharge: 0.5
   activeDuration: 5
   dropRate: 1
   OnChargeStateChangedLevelEvent:
@@ -182,6 +182,8 @@ MonoBehaviour:
   reformSpeed: 1.25
   edgeColor: {r: 2.9960787, g: 2.9960787, b: 2.9960787, a: 1}
   playDissolveSound: 0
+  dissolveVolume: 0.5
+  dissolveRenderer: {fileID: 0}
 --- !u!1 &6134775984122022953
 GameObject:
   m_ObjectHideFlags: 0
