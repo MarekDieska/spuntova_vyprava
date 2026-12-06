@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -28,7 +27,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
         rb.gravityScale = 0f;
         rb.useFullKinematicContacts = true;
 
-        loopPoints = BuildSortedPerimeterPoints();
+        loopPoints = BuildPerimeterPoints();
         if (HasValidLoop)
         {
             SnapToNearestSegment();
@@ -101,7 +100,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
         transform.rotation = GetTargetSurfaceRotation();
     }
 
-    private Vector2[] BuildSortedPerimeterPoints()
+    private Vector2[] BuildPerimeterPoints()
     {
         if (waypoints == null || waypoints.Length < 3)
         {
@@ -110,8 +109,6 @@ public class ArenaPerimeterCrawler : MonoBehaviour
         }
 
         Vector2[] points = new Vector2[waypoints.Length];
-        Vector2 center = Vector2.zero;
-
         for (int i = 0; i < waypoints.Length; i++)
         {
             if (waypoints[i] == null)
@@ -120,17 +117,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
                 return null;
             }
             points[i] = waypoints[i].position;
-            center += points[i];
         }
-
-        center /= points.Length;
-
-        Array.Sort(points, (a, b) =>
-        {
-            float angleA = Mathf.Atan2(a.y - center.y, a.x - center.x);
-            float angleB = Mathf.Atan2(b.y - center.y, b.x - center.x);
-            return angleB.CompareTo(angleA);
-        });
 
         return points;
     }
@@ -193,7 +180,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Vector2[] preview = BuildSortedPerimeterPoints();
+        Vector2[] preview = BuildPerimeterPoints();
         if (preview == null || preview.Length < 3) return;
 
         Gizmos.color = Color.magenta;

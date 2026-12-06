@@ -45,7 +45,7 @@ public class WebProjectile : MonoBehaviour
             return;
         }
 
-        if (other.gameObject.layer == groundLayerIndex)
+        if (other.gameObject.layer == groundLayerIndex && !other.usedByEffector)
         {
             hasImpacted = true;
             Vector2 hitPoint = other.ClosestPoint(transform.position);
