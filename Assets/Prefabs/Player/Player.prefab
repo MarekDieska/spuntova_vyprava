@@ -339,8 +339,8 @@ MonoBehaviour:
   lightCollider: {fileID: 8458649572242230430}
   maxEnergy: 150
   depleteRate: 20
-  rechargeRate: 15
-  minimumEnergyToRestart: 110
+  rechargeRate: 16
+  minimumEnergyToRestart: 95
   useUnlimitedEnergy: 0
   lowEnergyThreshold: 0.25
   minFlickerIntensityMultiplier: 0.2

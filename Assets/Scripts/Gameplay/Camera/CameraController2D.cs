@@ -29,6 +29,9 @@ public class CameraController2D : MonoBehaviour
 
     [Header("Bounds")]
     [SerializeField] BoxCollider2D levelBounds = null;
+    [SerializeField] BoxCollider2D fallZone;
+    [SerializeField] BoxCollider2D caveTrigger;
+    [SerializeField] Sprite caveImage;
 
     const float MoveThreshold = 1f;
     const float TurnDelay = 0.15f;
@@ -58,6 +61,8 @@ public class CameraController2D : MonoBehaviour
     float shakeTime;
     Vector3 shakeOffset;
     float defaultSize;
+    SpriteRenderer caveBackground;
+    bool inCave;
 
     public BoxCollider2D LevelBounds => levelBounds;
     public float SectionChangeProgress => transitionDuration > 0f
@@ -75,6 +80,10 @@ public class CameraController2D : MonoBehaviour
         swooshAudio.playOnAwake = false;
         swooshAudio.clip = Resources.Load<AudioClip>(SwooshSoundPath);
         defaultSize = size;
+        if (fallZone != null)
+        {
+            CreateCaveBackground();
+        }
     }
 
     void Start()
@@ -194,6 +203,7 @@ public class CameraController2D : MonoBehaviour
         UpdateLookAhead(velocity.x, dt);
         UpdateFall(player, velocity.y, dt);
         UpdateZoom(player, velocity.x);
+        UpdateCave(player);
 
         if (transitionTime < transitionDuration)
         {
@@ -266,9 +276,66 @@ public class CameraController2D : MonoBehaviour
     {
         float moving = Mathf.InverseLerp(MoveThreshold, 8f, Mathf.Abs(velocityX)) * runZoomOut;
         float zoomOut = Mathf.Max(moving, fallWeight * fallZoomOut);
+        if (fallZone != null && fallZone.OverlapPoint(player))
+        {
+            zoomOut = Mathf.Max(zoomOut, 0.45f);
+        }
         float desired = Mathf.Min(BaseSize(player) * (1f + zoomOut), MaxSizeInBounds());
         float smoothTime = desired > cam.orthographicSize ? zoomOutTime : zoomInTime;
         cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, desired, ref sizeVelocity, smoothTime);
+    }
+
+    void CreateCaveBackground()
+    {
+        Texture2D texture = new Texture2D(1, 2);
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.SetPixel(0, 0, new Color(0.03f, 0.02f, 0.06f));
+        texture.SetPixel(0, 1, new Color(0.16f, 0.13f, 0.27f));
+        texture.Apply();
+
+        GameObject background = new GameObject("CaveBackground");
+        background.transform.SetParent(transform, false);
+        background.transform.localPosition = new Vector3(0f, 0f, 10f);
+        caveBackground = background.AddComponent<SpriteRenderer>();
+        caveBackground.sprite = Sprite.Create(texture, new Rect(0f, 0f, 1f, 2f), new Vector2(0.5f, 0.5f), 2f);
+        caveBackground.sortingOrder = -50;
+        caveBackground.color = Color.clear;
+    }
+
+    void UpdateCave(Vector2 player)
+    {
+        if (caveBackground == null)
+        {
+            return;
+        }
+
+        if (caveTrigger != null && caveTrigger.OverlapPoint(player))
+        {
+            inCave = true;
+        }
+
+        float alpha;
+        if (inCave)
+        {
+            alpha = 1f;
+        }
+        else
+        {
+            alpha = Mathf.InverseLerp(fallZone.bounds.max.y, fallZone.bounds.center.y, player.y);
+        }
+        caveBackground.color = new Color(1f, 1f, 1f, alpha);
+
+        float height = cam.orthographicSize * 2f + 1f;
+        if (inCave && caveImage != null)
+        {
+            caveBackground.sprite = caveImage;
+            float scale = Mathf.Max(height * cam.aspect / caveImage.bounds.size.x, height / caveImage.bounds.size.y);
+            caveBackground.transform.localScale = new Vector3(scale, scale, 1f);
+        }
+        else
+        {
+            caveBackground.transform.localScale = new Vector3(height * cam.aspect * 2f, height, 1f);
+        }
     }
 
     void Follow(Vector2 player)
@@ -301,6 +368,10 @@ public class CameraController2D : MonoBehaviour
     {
         float x = player.x + offset.x + lookAheadX;
         float y = anchorY + offset.y - fallWeight * fallLookAhead;
+        if (fallZone != null && fallZone.OverlapPoint(player))
+        {
+            y = player.y - 2.2f +Mathf.Min(0f, body.linearVelocity.y) * FallSmoothTime;
+        }
         return new Vector3(x, y, transform.position.z);
     }
 

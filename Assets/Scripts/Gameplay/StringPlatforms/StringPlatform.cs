@@ -5,6 +5,15 @@ public class StringPlatform : MonoBehaviour
     [SerializeField] private float bounceHeight = 6f;
     [SerializeField] private float minTopNormal = 0.5f;
 
+    private AudioSource bounceAudio;
+
+    private void Awake()
+    {
+        bounceAudio = gameObject.AddComponent<AudioSource>();
+        bounceAudio.playOnAwake = false;
+        bounceAudio.clip = Resources.Load<AudioClip>("Audio/Bounce");
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (!collision.collider.TryGetComponent(out PlayerMovement player))
@@ -17,6 +26,8 @@ public class StringPlatform : MonoBehaviour
             if (collision.GetContact(i).normal.y <= -minTopNormal)
             {
                 player.Bounce(bounceHeight);
+                if (player.State == PlayerMovement.PlayerState.Normal)
+                    bounceAudio.PlayOneShot(bounceAudio.clip, SoundSettings.GetVolume(SoundChannel.Player));
                 return;
             }
         }

@@ -109,7 +109,7 @@ public abstract class BaseLightAbility : MonoBehaviour
 
             if (!useUnlimitedEnergy && currentEnergy < maxEnergy)
             {
-                float rate = isOverheated ? rechargeRate * 1.1f : rechargeRate;
+                float rate = isOverheated ? rechargeRate * 1.125f : rechargeRate;
                 currentEnergy = Mathf.Min(currentEnergy + rate * Time.deltaTime, maxEnergy);
 
                 if (isOverheated && currentEnergy >= minimumEnergyToRestart)

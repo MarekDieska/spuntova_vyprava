@@ -288,21 +288,21 @@ MonoBehaviour:
   leapAttackChance: 0.6
   swipeAttackChance: 0.7
   decisionCooldown: 0.5
-  agitatedSpeedMultiplier: 1.6
+  agitatedSpeedMultiplier: 1.3
   maxSwipeHeightDifference: 1.5
   swipeTriggerRange: 4.5
-  swipeChargeTime: 0.25
+  swipeChargeTime: 0.45
   timeBetweenSwipes: 0.125
   swipeLungeSpeed: 6.5
   swipeCount: 4
   swipeHitbox: {fileID: 983604057185191560}
-  leapChargeTime: 0.35
+  leapChargeTime: 0.5
   leapHorizontalForce: 12
   leapVerticalForce: 14
   agitatedLeapMultiplier: 1.45
   dashLeapDistance: 5
   dashLeapSpeed: 16
-  leafChargeTime: 0.2
+  leafChargeTime: 0.4
   leafProjectilePrefab: {fileID: 7427917688422916044, guid: c1d8c0c7fc47f2d4fb9ec92871a4edf4, type: 3}
   firePoint: {fileID: 4365625240703427553}
   leafBurstCount: 3

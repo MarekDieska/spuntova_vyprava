@@ -47,6 +47,11 @@ public class PlayerInput : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         Vector2 move = moveAction.action.ReadValue<Vector2>();
         MoveInput = move.x;
         VerticalInput = move.y;

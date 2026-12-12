@@ -40,10 +40,15 @@ public class BossHazardVisuals : MonoBehaviour
 
         currentEdgeColor = inactiveEdgeColor;
         ApplyProperties(0f, currentEdgeColor);
+
+        AudioSource readyAudio = gameObject.AddComponent<AudioSource>();
+        readyAudio.playOnAwake = false;
+        readyAudio.clip = Resources.Load<AudioClip>("Audio/ThornReady");
     }
 
     private void OnEnable()
     {
+        charger.OnChargeStateChangedAction += HandleCharged;
         hazard.OnHazardExpended += HandleHazardExpended;
         hazard.OnHazardReformed += HandleHazardReformed;
         charger.OnChargeProgressAction += HandleChargeProgress;
@@ -51,6 +56,7 @@ public class BossHazardVisuals : MonoBehaviour
 
     private void OnDisable()
     {
+        charger.OnChargeStateChangedAction -= HandleCharged;
         hazard.OnHazardExpended -= HandleHazardExpended;
         hazard.OnHazardReformed -= HandleHazardReformed;
         charger.OnChargeProgressAction -= HandleChargeProgress;
@@ -63,6 +69,28 @@ public class BossHazardVisuals : MonoBehaviour
         currentDissolve = progress * chargedDissolveShimmer;
         currentEdgeColor = Color.Lerp(inactiveEdgeColor, activeEdgeColor, progress);
         ApplyProperties(currentDissolve, currentEdgeColor);
+    }
+
+    private void HandleCharged(bool charged)
+    {
+        if (!charged || isDissolvedState) return;
+
+        AudioSource readyAudio = GetComponent<AudioSource>();
+        readyAudio.PlayOneShot(readyAudio.clip, SoundSettings.GetVolume(SoundChannel.Player));
+
+        if (transitionRoutine != null) StopCoroutine(transitionRoutine);
+        transitionRoutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        for (float t = 0f; t < 1f; t += Time.deltaTime)
+        {
+            ApplyProperties(currentDissolve, activeEdgeColor * Mathf.Lerp(4f, 1f, t));
+            yield return null;
+        }
+
+        transitionRoutine = null;
     }
 
     public void HandleHazardExpended()

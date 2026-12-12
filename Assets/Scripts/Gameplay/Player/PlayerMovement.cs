@@ -85,7 +85,6 @@ public class PlayerMovement : MonoBehaviour
     Vector2 groundVelocity;
     Vector2 groundNormal = Vector2.up;
     float moveInput;
-    float facingDirection;
     float fallSpeed;
     bool jumpHeld;
     bool dropHeld;
@@ -105,6 +104,7 @@ public class PlayerMovement : MonoBehaviour
     float dashEndTime = float.NegativeInfinity;
     float lastDashTime = float.NegativeInfinity;
     float dashDirection;
+    AudioSource dashAudio;
 
     public event System.Action<float> Landed;
 
@@ -143,6 +143,10 @@ public class PlayerMovement : MonoBehaviour
         col.sharedMaterial = new PhysicsMaterial2D { friction = 0f };
 
         AirJumpsLeft = MaxAirJumps;
+
+        dashAudio = gameObject.AddComponent<AudioSource>();
+        dashAudio.playOnAwake = false;
+        dashAudio.clip = Resources.Load<AudioClip>("Audio/Dash");
     }
 
     void Update()
@@ -225,12 +229,12 @@ public class PlayerMovement : MonoBehaviour
         if (!grounded && !onWall)
             canAirDash = false;
 
-        dashDirection = onWall ? -wall : (moveInput != 0f ? moveInput : facingDirection);
-        facingDirection = dashDirection;
+        dashDirection = onWall ? -wall : (moveInput != 0f ? moveInput : Mathf.Sign(GetComponentInChildren<PlayerAnimator>().transform.localScale.x));
         isWallSliding = false;
         lastDashTime = Time.time;
         dashEndTime = Time.time + dashDuration;
         canCutJump = false;
+        dashAudio.PlayOneShot(dashAudio.clip, SoundSettings.GetVolume(SoundChannel.Player));
     }
     public void SetLeftBoundary(float x)
     {
