@@ -45,7 +45,7 @@ public class PlayerAnimator : MonoBehaviour
         if (wallSlideSprite != null && playerMovement.IsWallSliding)
         {
             spriteRenderer.sprite = wallSlideSprite;
-            SetFacingDirection(-Mathf.Sign(playerMovement.MoveInput));
+            SetFacingDirection(-playerMovement.SlideWall);
             return;
         }
 

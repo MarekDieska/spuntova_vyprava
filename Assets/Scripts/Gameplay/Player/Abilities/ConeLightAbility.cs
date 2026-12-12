@@ -50,6 +50,13 @@ public class ConeLightAbility : BaseLightAbility
             AimDirection = mouseWorldPos - transform.position;
 
         float angle = Mathf.Atan2(AimDirection.y, AimDirection.x) * Mathf.Rad2Deg;
-        abilityLight.transform.rotation = Quaternion.Euler(0, 0, angle + rotationOffset);
+        Transform lightTransform = abilityLight.transform;
+        if (lightTransform.lossyScale.x < 0f)
+        {
+            Vector3 scale = lightTransform.localScale;
+            scale.x = -scale.x;
+            lightTransform.localScale = scale;
+        }
+        lightTransform.rotation = Quaternion.Euler(0, 0, angle + rotationOffset);
     }
 }

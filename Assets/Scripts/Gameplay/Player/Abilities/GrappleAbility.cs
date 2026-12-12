@@ -44,6 +44,7 @@ public class GrappleAbility : MonoBehaviour
         joint.autoConfigureConnectedAnchor = false;
         joint.autoConfigureDistance = false;
         joint.maxDistanceOnly = true;
+        joint.enableCollision = true;
         line.positionCount = 2;
         line.enabled = false;
     }
@@ -120,10 +121,14 @@ public class GrappleAbility : MonoBehaviour
         rb.linearDamping = swingDamping;
 
         movement.State = PlayerMovement.PlayerState.Grappled;
+        movement.RefillDash();
     }
 
     private void Swing()
     {
+        rb.linearDamping = movement.IsGrounded ? normalDamping : swingDamping;
+        if (movement.IsGrounded) return;
+
         Vector2 toPlayer = rb.position - current.Position;
         Vector2 tangent = new Vector2(-toPlayer.y, toPlayer.x).normalized;
 

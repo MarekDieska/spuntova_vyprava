@@ -90,6 +90,7 @@ public class PlayerMovement : MonoBehaviour
     bool dropHeld;
     bool isGrounded;
     bool isWallSliding;
+    int slideWall;
     bool canCutJump;
     bool dashPressed;
     bool canAirDash;
@@ -112,6 +113,7 @@ public class PlayerMovement : MonoBehaviour
     public float MoveInput => moveInput;
     public bool IsGrounded => isGrounded;
     public bool IsWallSliding => isWallSliding;
+    public int SlideWall => slideWall;
     public bool IsDashing => Time.time < dashEndTime;
     public Vector2 Velocity => velocity;
 
@@ -184,6 +186,10 @@ public class PlayerMovement : MonoBehaviour
                 CorrectCorners();
             }
         }
+        else if (isGrounded)
+        {
+            Run();
+        }
 
         RestoreDroppedPlatforms();
         CheckSurroundings();
@@ -240,6 +246,11 @@ public class PlayerMovement : MonoBehaviour
     {
         leftBoundary = x;
         ApplyLeftBoundary();
+    }
+
+    public void RefillDash()
+    {
+        canAirDash = true;
     }
 
     public void Bounce(float height)
@@ -305,7 +316,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         int wall = isGrounded ? 0 : WallSide(ContactDistance);
-        isWallSliding = !IsDashing && wall != 0 && moveInput == wall && velocity.y <= 0f;
+        isWallSliding = !IsDashing && wall != 0 && velocity.y <= 0f
+            && (moveInput == wall || (isWallSliding && moveInput != -wall));
+        slideWall = wall;
 
         if (isGrounded || isWallSliding)
         {
