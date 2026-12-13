@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Melee attack. The Stalker runs at the player and swings the antlers in an arc.
 public class StalkerAntlerSweepState : BossState
 {
     private enum Phase { Approach, Charge, Sweep, Pause }
@@ -39,6 +40,7 @@ public class StalkerAntlerSweepState : BossState
                     timer = stalker.SweepChargeTime;
                     stalker.SetPrototypeColor(Color.yellow);
                 }
+                // The player got away, give up and choose another attack
                 else if (timer <= 0f)
                 {
                     stateMachine.ChangeState(stalker.ProwlState);
@@ -103,6 +105,7 @@ public class StalkerAntlerSweepState : BossState
     {
         SetHitboxActive(false);
         sweepsRemaining--;
+        // Every next swing goes from the opposite side
         sweepSide *= -1f;
 
         if (sweepsRemaining > 0)

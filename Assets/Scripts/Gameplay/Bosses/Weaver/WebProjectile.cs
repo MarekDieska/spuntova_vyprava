@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Web shot of the Weaver. Damages the player or leaves a sticky web where it hits the ground.
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class WebProjectile : MonoBehaviour
 {
@@ -45,6 +46,7 @@ public class WebProjectile : MonoBehaviour
             return;
         }
 
+        // Colliders with an effector are one-way platforms, the web flies through them
         if (other.gameObject.layer == groundLayerIndex && !other.usedByEffector)
         {
             hasImpacted = true;

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Default state. The Stalker roams the arena and picks the next attack.
 public class StalkerProwlState : BossState
 {
     private readonly StalkerBoss stalker;
@@ -14,7 +15,7 @@ public class StalkerProwlState : BossState
     public override void Enter()
     {
         stalker.RestoreDefaultColor();
-        destination = stalker.PickLurkPosition();
+        destination = stalker.PickRoamPosition();
         attackTimer = Random.Range(stalker.AttackIntervalRange.x, stalker.AttackIntervalRange.y);
     }
 
@@ -40,12 +41,13 @@ public class StalkerProwlState : BossState
     {
         if (stalker.MoveTowards(destination, stalker.ProwlSpeed))
         {
-            destination = stalker.PickLurkPosition();
+            destination = stalker.PickRoamPosition();
         }
     }
 
     private void ChooseNextAttack()
     {
+        // Nests and pods are the only way to hurt him, so they have to appear regularly
         if (stalker.MustSummonRoots)
         {
             stateMachine.ChangeState(stalker.RootSummonState);

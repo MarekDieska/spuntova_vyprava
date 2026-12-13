@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Third boss. Holds the settings and states of the Stalker and spawns everything used in the fight.
 public class StalkerBoss : BossBase
 {
     [Header("Arena")]
     [SerializeField] private BoxCollider2D arenaBounds;
-    [SerializeField] private Transform[] lurkPoints;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float bossCameraSize = 8f;
 
@@ -15,12 +15,15 @@ public class StalkerBoss : BossBase
     [SerializeField] private Vector2 attackIntervalRange = new Vector2(1.2f, 2.2f);
     [Range(0f, 1f)]
     [SerializeField] private float dashAttackChance = 0.55f;
+    [Tooltip("After this many attacks the Stalker has to summon roots.")]
     [SerializeField] private int maxAttacksBetweenRoots = 2;
 
     [Header("Shadow Dash")]
     [SerializeField] private float dashTelegraphTime = 0.55f;
+    [Tooltip("Seconds before the dash when the Stalker stops aiming, gives the player time to dodge.")]
     [SerializeField] private float dashAimLockTime = 0.25f;
     [SerializeField] private float dashSpeed = 22f;
+    [Tooltip("How far behind the player the dash ends.")]
     [SerializeField] private float dashOvershoot = 4f;
     [SerializeField] private float timeBetweenDashes = 0.3f;
     [SerializeField] private int dashCount = 1;
@@ -55,7 +58,9 @@ public class StalkerBoss : BossBase
     [SerializeField] private SporePod sporePodPrefab;
     [SerializeField] private int hazardsPerSummon = 2;
     [SerializeField] private float maxNestHeight = 7f;
+    [Tooltip("Horizontal distance of the first nest from the boss.")]
     [SerializeField] private float nestBossOffset = 0.5f;
+    [Tooltip("Horizontal distance of the first pod from the boss.")]
     [SerializeField] private float podBossOffset = 2f;
     [SerializeField] private float minHazardSpacing = 4f;
 
@@ -233,15 +238,9 @@ public class StalkerBoss : BossBase
             min.y < max.y ? Mathf.Clamp(position.y, min.y, max.y) : Arena.center.y);
     }
 
-    public Vector2 PickLurkPosition()
+    public Vector2 PickRoamPosition()
     {
-        if (lurkPoints != null && lurkPoints.Length > 0)
-        {
-            Transform point = lurkPoints[Random.Range(0, lurkPoints.Length)];
-            if (point != null) return point.position;
-        }
-
-        // Without lurk points he roams the middle band of the arena
+        // Random point in the middle height of the arena, so he stays off the floor and the ceiling
         return new Vector2(
             Random.Range(Arena.min.x, Arena.max.x),
             Random.Range(Arena.min.y + Arena.size.y * 0.25f, Arena.min.y + Arena.size.y * 0.6f));
@@ -348,9 +347,7 @@ public class StalkerBoss : BossBase
         float laneHeight = Arena.size.y / laneCount;
 
         // One lane stays free, always the player's own lane or the one next to it, so it can be reached in time
-        int playerLane = Target != null
-            ? Mathf.Clamp(Mathf.FloorToInt((Target.position.y - Arena.min.y) / laneHeight), 0, laneCount - 1)
-            : 0;
+        int playerLane = Mathf.Clamp(Mathf.FloorToInt((Target.position.y - Arena.min.y) / laneHeight), 0, laneCount - 1);
         int safeLane = Mathf.Clamp(playerLane + Random.Range(-1, 2), 0, laneCount - 1);
 
         float startX = fromLeft ? Arena.min.x : Arena.max.x;
@@ -499,7 +496,7 @@ public class StalkerBoss : BossBase
 
     public void RestoreDefaultColor()
     {
-        // Half transparent, he is hiding in the shadows
+        // Half transparent
         SetPrototypeColor(IsAgitated ? new Color(0.8f, 0.1f, 0.2f, 0.75f) : new Color(0.2f, 0.2f, 0.35f, 0.55f));
     }
 

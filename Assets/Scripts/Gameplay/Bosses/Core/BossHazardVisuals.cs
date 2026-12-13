@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Dissolve shader effects of a hazard: glow while charging, flash when ready, dissolve after use and reform.
 [RequireComponent(typeof(SpriteRenderer), typeof(BossHazard), typeof(TemporalLightCharger))]
 public class BossHazardVisuals : MonoBehaviour
 {
@@ -36,6 +37,7 @@ public class BossHazardVisuals : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         hazard = GetComponent<BossHazard>();
         charger = GetComponent<TemporalLightCharger>();
+        // Property block changes the shader values per object without creating a new material instance
         propBlock = new MaterialPropertyBlock();
 
         currentEdgeColor = inactiveEdgeColor;
@@ -66,6 +68,7 @@ public class BossHazardVisuals : MonoBehaviour
     {
         if (isDissolvedState) return;
 
+        // Only a slight dissolve while charging, the full one is played when the hazard is used
         currentDissolve = progress * chargedDissolveShimmer;
         currentEdgeColor = Color.Lerp(inactiveEdgeColor, activeEdgeColor, progress);
         ApplyProperties(currentDissolve, currentEdgeColor);

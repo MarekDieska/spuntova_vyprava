@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Default state. The Weaver crawls around the arena, drops webs and picks its next attack.
 public class WeaverCrawlState : BossState
 {
     private readonly WeaverBoss weaver;
@@ -61,6 +62,7 @@ public class WeaverCrawlState : BossState
 
     private void ChooseRangedAttack()
     {
+        // Prefers webs when there are only a few of them in the arena
         float webVolleyChance = weaver.ActiveWebCount < 4 ? 0.6f : 0.4f;
         if (Random.value < webVolleyChance)
         {

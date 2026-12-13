@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Moves the Weaver along the floor, walls and ceiling. The perimeter is a closed loop of waypoints and the body rotates to match the surface.
 [RequireComponent(typeof(Rigidbody2D))]
 public class ArenaPerimeterCrawler : MonoBehaviour
 {
@@ -42,6 +43,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
         float remainingStep = speed * fixedDeltaTime;
         int safetyGuard = 0;
 
+        // One step can pass over several waypoints, so the rest of the distance continues on the next segment
         while (remainingStep > 0.0001f && safetyGuard < loopPoints.Length)
         {
             safetyGuard++;
@@ -78,6 +80,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
         if (!HasValidLoop) return;
 
         LoopDirection *= -1;
+        // The end of the current segment becomes its start
         currentSegmentStartIndex = GetNextIndex(currentSegmentStartIndex, -LoopDirection);
 
         int nextIndex = GetNextIndex(currentSegmentStartIndex, LoopDirection);
@@ -129,6 +132,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
 
         MoveDirection = tangent;
 
+        // The normal has to point into the arena, its side depends on the direction around the loop
         Vector2 rightHandNormal = new Vector2(tangent.y, -tangent.x);
         Vector2 leftHandNormal = new Vector2(-tangent.y, tangent.x);
         SurfaceNormal = LoopDirection == 1 ? rightHandNormal : leftHandNormal;
@@ -146,6 +150,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
 
     private Quaternion GetTargetSurfaceRotation()
     {
+        // The sprite points up by default, while angle 0 points to the right
         float angle = Mathf.Atan2(SurfaceNormal.y, SurfaceNormal.x) * Mathf.Rad2Deg - 90f;
         return Quaternion.Euler(0f, 0f, angle);
     }
@@ -175,6 +180,7 @@ public class ArenaPerimeterCrawler : MonoBehaviour
     private int GetNextIndex(int index, int step)
     {
         int count = loopPoints.Length;
+        // Adding count keeps the index positive when going backwards
         return (index + step + count) % count;
     }
 

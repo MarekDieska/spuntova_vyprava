@@ -1,9 +1,11 @@
 using UnityEngine;
 
+// Summons roots together with nests or pods. The Stalker stays on the ground for a while after it, which gives the player time to hit him.
 public class StalkerRootSummonState : BossState
 {
     private enum Phase { Descend, Cast, Recover }
 
+    // Safety limit, the cast starts even if he cannot reach the ground
     private const float MaxDescendTime = 2f;
 
     private readonly StalkerBoss stalker;

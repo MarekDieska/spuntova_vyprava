@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
+// Shared base of the player's lights: energy, overheating, low energy flicker and aiming.
 [RequireComponent(typeof(PlayerInput))]
 public abstract class BaseLightAbility : MonoBehaviour
 {
@@ -37,6 +38,7 @@ public abstract class BaseLightAbility : MonoBehaviour
         input = GetComponent<PlayerInput>();
         mainCamera = Camera.main;
         currentEnergy = maxEnergy;
+        // Random position in the noise, so the lights do not flicker in the same way
         flickerRandomValue = UnityEngine.Random.Range(0f, 100f);
 
         if (abilityLight != null)
@@ -98,6 +100,7 @@ public abstract class BaseLightAbility : MonoBehaviour
                 if (currentEnergy <= 0f)
                 {
                     currentEnergy = 0f;
+                    // The light cannot be used again until the energy recharges to minimumEnergyToRestart
                     isOverheated = true;
                     TurnOffLight();
                 }
@@ -132,7 +135,9 @@ public abstract class BaseLightAbility : MonoBehaviour
         float energyRatio = GetEnergyPercentage();
         if (energyRatio <= lowEnergyThreshold && !useUnlimitedEnergy)
         {
+            // Perlin noise changes smoothly, so it looks like a dying light and not like random blinking
             float noise = Mathf.PerlinNoise(flickerRandomValue, Time.time * flickerSpeed);
+            // The less energy is left, the deeper the light drops
             float urgency = 1f - (energyRatio / lowEnergyThreshold);
             float minMult = Mathf.Lerp(0.75f, minFlickerIntensityMultiplier, urgency);
             float intensityMult = Mathf.Lerp(minMult, 1f, noise);
@@ -164,6 +169,7 @@ public abstract class BaseLightAbility : MonoBehaviour
         if (mainCamera == null) return Vector3.zero;
 
         Vector2 mouseScreenPosition = input.MouseScreenPosition;
+        // ScreenToWorldPoint needs the distance from the camera to the game plane
         float cameraDistance = Mathf.Abs(mainCamera.transform.position.z);
 
         Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(

@@ -1,6 +1,6 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
+// Shows the charge progress with a color and a bloom animation.
 [RequireComponent(typeof(SpriteRenderer), typeof(TemporalLightCharger))]
 public class TemporalLightChargerVisuals : MonoBehaviour
 {
@@ -19,6 +19,7 @@ public class TemporalLightChargerVisuals : MonoBehaviour
         animator = GetComponent<Animator>();
         if (animator != null)
         {
+            // The animation does not play on its own, its frame is set by the charge progress
             animator.speed = 0f;
         }
         sr.color = emptyColor;
@@ -37,6 +38,7 @@ public class TemporalLightChargerVisuals : MonoBehaviour
     private void UpdateVisuals(float progressPercentage)
     {
         sr.color = Color.Lerp(emptyColor, chargedColor, progressPercentage);
+        // A value of 1 would jump back to the first frame of a looping animation
         float normalizedTime = Mathf.Clamp(progressPercentage, 0f, 0.999f);
         if (animator != null)
         {

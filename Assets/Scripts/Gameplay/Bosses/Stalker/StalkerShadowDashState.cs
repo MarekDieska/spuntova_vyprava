@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Quick dash through the player, repeated several times when the Stalker is agitated.
 public class StalkerShadowDashState : BossState
 {
     private enum Phase { Telegraph, Dash, Pause }
@@ -33,6 +34,7 @@ public class StalkerShadowDashState : BossState
             return;
         }
 
+        // The aim is locked shortly before the dash, so the player has time to dodge
         if (timer > stalker.DashAimLockTime)
         {
             AimAtTarget();
@@ -82,6 +84,7 @@ public class StalkerShadowDashState : BossState
 
         Vector2 origin = stalker.Rb.position;
         Vector2 toTarget = stalker.Target != null ? (Vector2)stalker.Target.position - origin : Vector2.right;
+        // The dash ends behind the player, not right on him
         dashDestination = origin + toTarget.normalized * (toTarget.magnitude + stalker.DashOvershoot);
     }
 }

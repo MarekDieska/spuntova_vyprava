@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Leap attack. The Mantis jumps at the player and passes through one-way platforms on the way. It is vulnerable while in this state.
 public class MantisLeapState : BossState
 {
     private MantisBoss mantis;
@@ -14,6 +15,7 @@ public class MantisLeapState : BossState
     private float stationaryTimer;
     private float targetFeetY;
 
+    // Safety limit, the state ends even if the landing is not detected
     private const float MaxAirTime = 2.5f;
 
     public MantisLeapState(MantisBoss boss, BossStateMachine stateMachine) : base(boss, stateMachine)
@@ -54,6 +56,7 @@ public class MantisLeapState : BossState
 
         airTime += Time.deltaTime;
 
+        // Make the platforms solid again when falling near the player's feet, so the Mantis lands on his level
         if (ignoredPlatforms.Count > 0 && airTime > 0.12f && mantis.Rb.linearVelocity.y <= 0f)
         {
             float bossFeetY = bossCollider.bounds.min.y;
@@ -63,6 +66,7 @@ public class MantisLeapState : BossState
             }
         }
 
+        // Detects a Mantis that got stuck and is not falling anymore
         if (Mathf.Abs(mantis.Rb.linearVelocity.y) < 0.05f)
         {
             stationaryTimer += Time.deltaTime;
@@ -112,6 +116,7 @@ public class MantisLeapState : BossState
 
             Vector2 toTarget = targetPos - startPos;
             float distance = Mathf.Max(0.1f, toTarget.magnitude);
+            // Distant player: projectile motion equations give the velocity that lands exactly on him
             float flightTime = distance / mantis.DashLeapSpeed;
 
             float vx = dx / flightTime;
@@ -159,6 +164,7 @@ public class MantisLeapState : BossState
             {
                 ignoredPlatforms.RemoveAt(i);
             }
+            // Enabling the collision while still inside the platform would push the Mantis out of it
             else if (!bossCollider.Distance(col).isOverlapped)
             {
                 Physics2D.IgnoreCollision(bossCollider, col, false);
@@ -181,6 +187,7 @@ public class MantisLeapState : BossState
         }
         ignoredPlatforms.Clear();
 
+        // Agitation keeps the Mantis vulnerable even on the ground
         if (!mantis.IsAgitated)
         {
             mantis.SetVulnerable(false);

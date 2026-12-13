@@ -1,6 +1,6 @@
-using System.ComponentModel;
 using UnityEngine;
 
+// Ranged attack, throws a burst of leaves and aims each one at the player again.
 public class MantisLeafThrowState : BossState
 {
     private MantisBoss mantis;

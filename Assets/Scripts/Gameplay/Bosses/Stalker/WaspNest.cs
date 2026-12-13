@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Nest hanging above the arena. It falls when pulled and explodes when it hits the boss or the ground.
 [RequireComponent(typeof(Rigidbody2D))]
 public class WaspNest : StalkerHazard
 {
@@ -37,6 +38,7 @@ public class WaspNest : StalkerHazard
         if (!IsTriggered || HasExploded || other.isTrigger) return;
 
         bool hitBoss = other.GetComponentInParent<BossBase>() != null;
+        // Colliders with an effector are one-way platforms, the nest falls through them
         bool hitGround = other.gameObject.layer == groundLayerIndex && !other.usedByEffector;
         if (hitBoss || hitGround)
         {
@@ -53,6 +55,7 @@ public class WaspNest : StalkerHazard
         Explode();
     }
 
+    // Safety limit for a nest that did not hit anything
     private IEnumerator FallTimeoutRoutine()
     {
         yield return new WaitForSeconds(maxFallTime);

@@ -1,4 +1,5 @@
 using UnityEngine;
+// Short pause between attacks in which the Mantis picks the next one.
 public class MantisIdleState : BossState
 {
     private MantisBoss mantis;
@@ -32,6 +33,7 @@ public class MantisIdleState : BossState
         float distance = mantis.DistanceToTarget();
         float heightDifference = Mathf.Abs(mantis.Target.position.y - mantis.transform.position.y);
 
+        // The player is on a different platform, only a leap can reach him
         if (heightDifference > mantis.MaxSwipeHeightDifference)
         {
             stateMachine.ChangeState(mantis.LeapState);

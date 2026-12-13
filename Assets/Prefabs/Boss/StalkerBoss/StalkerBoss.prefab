@@ -407,7 +407,6 @@ MonoBehaviour:
   rewardAbilities: 8
   bossHitbox: {fileID: 6369698134758220590}
   arenaBounds: {fileID: 0}
-  lurkPoints: []
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

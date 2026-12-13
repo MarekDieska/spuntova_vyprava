@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// First boss. Holds the settings and states of the Mantis. Agitation makes all of its attacks faster.
 public class MantisBoss : BossBase
 {
     [Header("Default Variables")]
@@ -8,6 +9,7 @@ public class MantisBoss : BossBase
     [SerializeField] private float decisionCooldown = 0.5f;
     [SerializeField] private float agitatedSpeedMultiplier = 1.6f;
     [Header("Swipe State")]
+    [Tooltip("If the player is higher or lower than this, the Mantis does not swipe.")]
     [SerializeField] private float maxSwipeHeightDifference = 1.5f;
     [SerializeField] private float swipeTriggerRange = 4.5f;
     [SerializeField] private float swipeChargeTime = 0.25f;
@@ -20,6 +22,7 @@ public class MantisBoss : BossBase
     [SerializeField] private float leapHorizontalForce = 12f;
     [SerializeField] private float leapVerticalForce = 14f;
     [SerializeField] private float agitatedLeapMultiplier = 1.45f;
+    [Tooltip("If the player is horizontally farther than this, the leap is aimed to land on the player.")]
     [SerializeField] private float dashLeapDistance = 8.5f;
     [SerializeField] private float dashLeapSpeed = 19f;
     [Header("Leaf Throw State")]
@@ -38,6 +41,7 @@ public class MantisBoss : BossBase
     public MantisLeapState LeapState { get; private set; }
     public MantisLeafThrowState LeafThrowState { get; private set; }
 
+    // Speeds are multiplied and waiting times divided by this, so agitation speeds up everything at once
     public float SpeedMultiplier => IsAgitated ? agitatedSpeedMultiplier : 1f;
     public float LeapAttackChance => leapAttackChance;
     public float SwipeAttackChance => swipeAttackChance;

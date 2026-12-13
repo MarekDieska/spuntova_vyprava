@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Effects after the player takes damage: red corners, camera shake and blinking during invincibility.
 [RequireComponent(typeof(PlayerHealth))]
 public class PlayerDamageVisuals : MonoBehaviour
 {
@@ -20,9 +21,7 @@ public class PlayerDamageVisuals : MonoBehaviour
     {
         sr = GetComponentInChildren<SpriteRenderer>();
         health = GetComponent<PlayerHealth>();
-        cameraController = Camera.main != null
-            ? Camera.main.GetComponent<CameraController2D>()
-            : FindFirstObjectByType<CameraController2D>();
+        cameraController = Camera.main != null ? Camera.main.GetComponent<CameraController2D>() : FindFirstObjectByType<CameraController2D>();
         GameObject canvasObject = new GameObject("Damage Overlay", typeof(Canvas));
         canvasObject.transform.SetParent(transform, false);
         Canvas canvas = canvasObject.GetComponent<Canvas>();
@@ -42,6 +41,7 @@ public class PlayerDamageVisuals : MonoBehaviour
         {
             for (int x = 0; x < 128; x++)
             {
+                // Distance from the center (0) to the edge (1), multiplying both axes leaves only the corners red
                 float edgeX = Mathf.Abs(x / 127f * 2f - 1f);
                 float edgeY = Mathf.Abs(y / 127f * 2f - 1f);
                 cornerTexture.SetPixel(x, y, new Color(1f, 0f, 0f, Mathf.Pow(edgeX * edgeY, 1.4f)));

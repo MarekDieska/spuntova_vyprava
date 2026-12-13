@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Crystal shard fired by the Weaver, flies straight and damages the player.
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class CrystalShardProjectile : MonoBehaviour
 {

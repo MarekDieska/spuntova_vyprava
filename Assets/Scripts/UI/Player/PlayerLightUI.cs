@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Bar with the remaining light energy, changes color on low energy and overheating.
 public class PlayerLightUI : MonoBehaviour
 {
     [Header("References")]

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Sets the player's animations and turns the sprite in the direction of movement or light.
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimator : MonoBehaviour
 {
@@ -40,6 +41,7 @@ public class PlayerAnimator : MonoBehaviour
         UpdateAnimationParameters();
     }
 
+    // Runs after the Animator, otherwise it would overwrite the wall slide sprite
     private void LateUpdate()
     {
         if (wallSlideSprite != null && playerMovement.IsWallSliding)
@@ -75,6 +77,7 @@ public class PlayerAnimator : MonoBehaviour
     private void HandleVisualFlipping()
     {
         float facingInput = playerMovement.IsFrozen ? 0f : playerMovement.MoveInput;
+        // When the light is on, the player faces the direction of the light
         if (coneLight != null && coneLight.IsShining)
         {
             facingInput = coneLight.AimDirection.normalized.x;

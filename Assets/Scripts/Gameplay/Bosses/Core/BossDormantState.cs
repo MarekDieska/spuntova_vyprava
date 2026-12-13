@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// State before the fight, the boss waits here until the encounter starts.
 public class BossDormantState : BossState
 {
     private BossState nextCombatState;

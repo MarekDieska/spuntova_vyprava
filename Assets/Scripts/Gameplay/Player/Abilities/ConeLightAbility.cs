@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Flashlight cone that points at the mouse or in the direction of the right gamepad stick.
 public class ConeLightAbility : BaseLightAbility
 {
     [Header("Cone Settings")]
@@ -41,6 +42,7 @@ public class ConeLightAbility : BaseLightAbility
             usingStick = true;
             AimDirection = stick;
         }
+        // The last used device controls the aim, the mouse takes over again after it moves
         else if (Mouse.current != null && Mouse.current.delta.ReadValue() != Vector2.zero)
         {
             usingStick = false;
@@ -51,6 +53,7 @@ public class ConeLightAbility : BaseLightAbility
 
         float angle = Mathf.Atan2(AimDirection.y, AimDirection.x) * Mathf.Rad2Deg;
         Transform lightTransform = abilityLight.transform;
+        // The player is flipped by a negative scale, this cancels it so the cone is not mirrored
         if (lightTransform.lossyScale.x < 0f)
         {
             Vector3 scale = lightTransform.localScale;

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
+// Object that is charged by light. After it is fully charged it stays active for a limited time.
 [RequireComponent(typeof(Collider2D))]
 public class TemporalLightCharger : MonoBehaviour, ILightReactable
 {
@@ -29,6 +30,7 @@ public class TemporalLightCharger : MonoBehaviour, ILightReactable
         {
             if (activeTimer < activeDuration)
             {
+                // Refilling the active time takes as long as the first charge
                 float rechargeRate = activeDuration / timeToCharge;
                 activeTimer = Mathf.Min(activeTimer + (deltaTime * rechargeRate), activeDuration);
 
@@ -51,7 +53,8 @@ public class TemporalLightCharger : MonoBehaviour, ILightReactable
             isFullyCharged = true;
             activeTimer = activeDuration;
 
-            OnChargeStateChangedAction?.Invoke(true); //t or f can be changed dependent on needs
+            OnChargeStateChangedAction?.Invoke(true);
+            // The level event is inverted, so it can directly turn off an object while charged
             OnChargeStateChangedLevelEvent?.Invoke(false);
         }
     }
@@ -69,7 +72,7 @@ public class TemporalLightCharger : MonoBehaviour, ILightReactable
                 currentCharge = 0f;
 
                 OnChargeProgressAction?.Invoke(0f);
-                OnChargeStateChangedAction?.Invoke(false); //t or f can be changed dependent on needs
+                OnChargeStateChangedAction?.Invoke(false);
                 OnChargeStateChangedLevelEvent?.Invoke(true);
             }
         }

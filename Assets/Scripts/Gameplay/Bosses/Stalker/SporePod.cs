@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Pod on the ground that swells and explodes shortly after the player pulls it.
 public class SporePod : StalkerHazard
 {
     [Header("Pod Settings")]

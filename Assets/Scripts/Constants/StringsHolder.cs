@@ -1,14 +1,17 @@
 using UnityEngine;
 
+// Names of the object tags.
 public static class Tags
 {
     public const string PLAYER = "Player";
 }
+// Names of the physics layers.
 public static class Layers
 {
     public const string GROUND = "Ground";
 }
 
+// Animator parameters stored as hashes, which is faster than using their names every frame.
 public static class Anims
 {
     public static readonly int LEAF_USED = Animator.StringToHash("LeafUsed");
@@ -17,11 +20,13 @@ public static class Anims
     public static readonly int DEATH = Animator.StringToHash("Death");
 }
 
+// Names of the scenes loaded from code.
 public static class Scenes
 {
     public const string MENU_SCENE = "MainMenu";
 }
 
+// Names of the abilities shown to the player.
 public static class AbilitiesNames
 {
     public const string DOUBLE_JUMP = "Double Jump";

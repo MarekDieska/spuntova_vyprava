@@ -1,3 +1,4 @@
+// Simple state machine that keeps one active boss state and switches between them.
 public class BossStateMachine
 {
     public BossState CurrentState { get; private set; }

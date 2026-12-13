@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// Screen shown after the player dies, with the option to respawn or return to the menu.
 public class DeathUI : MonoBehaviour
 {
     [Header("References")]

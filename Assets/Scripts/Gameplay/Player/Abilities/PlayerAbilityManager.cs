@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+// Singleton that keeps the unlocked abilities of the player.
+
+// Runs before other scripts, so the Instance exists when they need it.
 [DefaultExecutionOrder(-100)]
 public class PlayerAbilityManager : MonoBehaviour
 {
@@ -23,6 +26,7 @@ public class PlayerAbilityManager : MonoBehaviour
     }
     public void Unlock(AbilityType abilitiesToUnlock)
     {
+        // Keep only the abilities that are not unlocked yet, so the event is not sent for the old ones
         AbilityType newUnlocked = abilitiesToUnlock & ~unlockedAbilities;
         if (newUnlocked == AbilityType.None) return;
         unlockedAbilities |= newUnlocked;

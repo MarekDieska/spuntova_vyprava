@@ -3,10 +3,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
+// Arena object that damages the boss on contact. It has to be activated first, usually by charging it with light.
 [RequireComponent(typeof(Collider2D))]
 public class BossHazard : MonoBehaviour
 {
     public event Action OnBossHit;
+    // Used up, either by hitting the boss or by missing him
     public event Action OnHazardExpended;
     public event Action OnHazardReformed;
 
@@ -57,6 +59,7 @@ public class BossHazard : MonoBehaviour
         TryDamageBoss(other);
     }
 
+    // Needed when the hazard becomes active while the boss is already touching it
     private void OnTriggerStay2D(Collider2D other)
     {
         TryDamageBoss(other);
@@ -72,6 +75,7 @@ public class BossHazard : MonoBehaviour
         int hpBefore = boss.CurrentHp;
         boss.TakeDamage(damageAmount);
 
+        // The boss can ignore the damage (not agitated, hit stun), the hazard is used up only by a real hit
         if (boss.CurrentHp < hpBefore)
         {
             IsActive = false;
@@ -87,6 +91,7 @@ public class BossHazard : MonoBehaviour
             }
         }
     }
+    // Uses up the hazard when it missed the boss, e.g. a crystal that fell on the ground
     public void SpendWithoutHit()
     {
         if (IsSpent) return;

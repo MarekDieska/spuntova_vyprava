@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Melee attack, a series of swipes while lunging along the surface.
 public class WeaverSwipeState : BossState
 {
     private readonly WeaverBoss weaver;
@@ -44,6 +45,7 @@ public class WeaverSwipeState : BossState
 
         if (timer <= 0f)
         {
+            // The timer alternates between a swipe with the active hitbox and a pause before the next one
             if (hitboxActive)
             {
                 hitboxActive = false;
@@ -89,6 +91,7 @@ public class WeaverSwipeState : BossState
             weaver.SwipeHitbox.SetActive(true);
 
         Vector2 facingDir = weaver.transform.right * (weaver.IsFacingRight ? 1f : -1f);
+        // The lunge follows the perimeter, so turn around if it leads away from the player
         if (Vector2.Dot(weaver.Crawler.MoveDirection, facingDir) < 0f)
         {
             weaver.Crawler.ReverseDirection();

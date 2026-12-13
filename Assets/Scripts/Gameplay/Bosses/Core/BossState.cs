@@ -1,3 +1,4 @@
+// Base of all boss states. FixedTick is meant for physics movement, Tick for timers and decisions.
 public abstract class BossState
 {
     protected BossBase boss;

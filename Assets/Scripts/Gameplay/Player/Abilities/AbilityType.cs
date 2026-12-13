@@ -1,5 +1,6 @@
 using System;
 
+// Abilities the player can unlock. Each one is a separate bit, so more of them can be stored in one value.
 [Flags]
 public enum AbilityType
 {

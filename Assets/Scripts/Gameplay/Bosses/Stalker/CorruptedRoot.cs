@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Root that shows a warning, erupts from the ground and retracts.
 [RequireComponent(typeof(Collider2D))]
 public class CorruptedRoot : MonoBehaviour
 {
@@ -61,6 +62,7 @@ public class CorruptedRoot : MonoBehaviour
     private void SetGrowth(float growth)
     {
         if (rootVisual == null) return;
+        // The pivot is on the ground, so scaling only the height makes the root grow upwards
         rootVisual.localScale = new Vector3(fullScale.x, fullScale.y * growth, fullScale.z);
     }
 

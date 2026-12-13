@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Changes the sprite of a light trigger when it is turned on or off.
 [RequireComponent(typeof(SpriteRenderer), typeof(LightTrigger))]
 public class UpdateLightTriggerVisuals : MonoBehaviour
 {

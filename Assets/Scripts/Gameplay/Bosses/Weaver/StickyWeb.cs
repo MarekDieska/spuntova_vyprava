@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Web that slows the player down. It can be burned away with light.
 [RequireComponent(typeof(Collider2D), typeof(TemporalLightCharger))]
 public class StickyWeb : MonoBehaviour
 {
@@ -33,6 +34,7 @@ public class StickyWeb : MonoBehaviour
     private void OnDisable()
     {
         lightCharger.OnChargeStateChangedAction -= HandleChargeStateChanged;
+        // Without this the player would stay slowed after the web is destroyed
         ClearSlow();
     }
 
@@ -58,6 +60,7 @@ public class StickyWeb : MonoBehaviour
         {
             if (slowRoutine != null) StopCoroutine(slowRoutine);
 
+            // The slow lasts a bit longer after leaving the web
             if (exitSlowDuration > 0f && isActiveAndEnabled)
             {
                 slowRoutine = StartCoroutine(SlowRoutine());

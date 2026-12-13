@@ -3,8 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Splits the hazards of an arena into stages. The next stage is activated after all hazards of the current one have hit the boss.
 public class BossHazardGroup : MonoBehaviour
 {
+    // One stage of the fight and the hazards that belong to it.
     [Serializable]
     public class HazardStage
     {
@@ -33,6 +35,7 @@ public class BossHazardGroup : MonoBehaviour
             for (int h = 0; h < stageHazards.Length; h++)
             {
                 BossHazard hazard = stageHazards[h];
+                // The same hazard can be in more stages, the set makes sure to subscribe to it only once
                 if (hazard != null && uniqueHazards.Add(hazard))
                 {
                     hazard.OnBossHit += HandleHazardUsed;
@@ -95,11 +98,13 @@ public class BossHazardGroup : MonoBehaviour
         spentInCurrentStage = 0;
         activeHazardsInCurrentStage = 0;
 
+        // The Weaver stays agitated from the third stage until the end of the fight
         if (boss is WeaverBoss weaver)
         {
             weaver.SetPermanentAgitation(stageIndex >= 2);
         }
 
+        // Go back through the stages as long as they include the previous one
         int startStage = stageIndex;
         while (startStage > 0 && stages[startStage].includePreviousStage)
         {

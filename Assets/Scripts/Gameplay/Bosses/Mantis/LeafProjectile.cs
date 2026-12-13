@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Leaf thrown by the Mantis, flies straight and damages the first damageable object it hits.
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class LeafProjectile : MonoBehaviour
 {

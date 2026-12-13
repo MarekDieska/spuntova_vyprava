@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Reads the input actions and provides their values to other player scripts.
 public class PlayerInput : MonoBehaviour
 {
     [Header("Movement Input")]
@@ -47,6 +48,7 @@ public class PlayerInput : MonoBehaviour
 
     private void Update()
     {
+        // Ignore the input while the game is paused
         if (Time.timeScale == 0f)
         {
             return;

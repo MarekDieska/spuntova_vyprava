@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+// Starts the boss fight when the player enters the arena, closes the gates and resets everything when the player dies.
 [RequireComponent(typeof(Collider2D))]
 public class BossEncounterTrigger : MonoBehaviour
 {
@@ -28,6 +29,7 @@ public class BossEncounterTrigger : MonoBehaviour
         triggerCollider = GetComponent<Collider2D>();
         triggerCollider.isTrigger = true;
 
+        // The entrance is open until the fight starts, the exit stays closed until the boss is defeated
         if (entranceGate != null) entranceGate.SetActive(false);
         if (exitGate != null) exitGate.SetActive(true);
     }
@@ -46,6 +48,7 @@ public class BossEncounterTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Player's trigger colliders can't start the fight
         if (encounterRunning || other.isTrigger) return;
         if (boss == null || boss.IsDead) return;
 

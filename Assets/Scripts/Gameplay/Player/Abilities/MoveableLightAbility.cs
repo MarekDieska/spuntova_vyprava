@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Circle of light that follows the mouse.
 public class MovableLightAbility : BaseLightAbility
 {
     [Header("Circle Settings")]

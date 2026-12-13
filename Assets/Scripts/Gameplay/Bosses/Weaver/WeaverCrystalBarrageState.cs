@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Ranged attack, fires a fan of crystal shards at the player.
 public class WeaverCrystalBarrageState : BossState
 {
     private readonly WeaverBoss weaver;
@@ -44,6 +45,7 @@ public class WeaverCrystalBarrageState : BossState
 
         for (int i = 0; i < count; i++)
         {
+            // Spread the shots evenly across the fan, a single shot goes straight to the player
             float t = count == 1 ? 0.5f : (float)i / (count - 1);
             float angle = Mathf.Lerp(-totalSpread * 0.5f, totalSpread * 0.5f, t);
             Vector2 dir = Quaternion.Euler(0f, 0f, angle) * centerDir;

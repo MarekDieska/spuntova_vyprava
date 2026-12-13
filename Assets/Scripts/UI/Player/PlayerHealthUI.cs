@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Shows the player's health as hearts and animates the lost ones.
 public class PlayerHealthUI : MonoBehaviour
 {
     [SerializeField] private PlayerHealth targetHealth;
@@ -47,6 +48,7 @@ public class PlayerHealthUI : MonoBehaviour
         {
             spawnedHearts[i].sprite = i < currentHp ? fullHeart : emptyHeart;
         }
+        // Positive delta means damage, so these are the hearts that were just lost
         for (int i = currentHp; i < currentHp + delta && i < spawnedHearts.Count; i++)
         {
             StartCoroutine(LoseHeartRoutine(spawnedHearts[i]));

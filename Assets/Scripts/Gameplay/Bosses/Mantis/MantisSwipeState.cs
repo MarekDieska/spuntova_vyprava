@@ -1,5 +1,5 @@
-using System.ComponentModel;
 using UnityEngine;
+// Melee attack, a series of quick swipes with a short lunge towards the player.
 public class MantisSwipeState : BossState
 {
     private MantisBoss mantis;
@@ -39,6 +39,7 @@ public class MantisSwipeState : BossState
         }
         if (timer <= 0f)
         {
+            // The timer alternates between a swipe with the active hitbox and a pause before the next one
             if (hitboxActive)
             {
                 hitboxActive = false;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Second boss. Crawls around the arena, leaves sticky webs and shoots at the player. Holds the settings and states of the Weaver.
 [RequireComponent(typeof(ArenaPerimeterCrawler))]
 public class WeaverBoss : BossBase
 {
@@ -9,6 +10,7 @@ public class WeaverBoss : BossBase
     [Header("Movement")]
     [SerializeField] private float baseCrawlSpeed = 5.5f;
     [SerializeField] private float agitatedSpeedMultiplier = 1.55f;
+    [Tooltip("Min and max seconds between decisions whether to turn around.")]
     [SerializeField] private Vector2 crawlSegmentDurationRange = new Vector2(2.5f, 4.5f);
     [Range(0f, 1f)]
     [SerializeField] private float directionFlipChance = 0.4f;
@@ -27,6 +29,7 @@ public class WeaverBoss : BossBase
     [Header("Passive Web Drops")]
     [SerializeField] private StickyWeb stickyWebPrefab;
     [SerializeField] private Vector2 webDropIntervalRange = new Vector2(2.0f, 3.8f);
+    [Tooltip("Minimum distance between two webs.")]
     [SerializeField] private float minWebSpacing = 1.8f;
     [SerializeField] private int maxActiveWebs = 8;
 
@@ -63,6 +66,7 @@ public class WeaverBoss : BossBase
     public int SwipeCount => swipeCount;
     public GameObject SwipeHitbox => swipeHitbox;
     public bool CanSwipe => Time.time >= nextAllowedSwipeTime;
+    // Hides the base property, because the last stage of the fight keeps the Weaver agitated without light
     public new bool IsAgitated => isPermanentlyAgitated || base.IsAgitated;
 
     public int ActiveWebCount
@@ -99,6 +103,7 @@ public class WeaverBoss : BossBase
         Crawler = GetComponent<ArenaPerimeterCrawler>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+        // Unlike the Mantis, crystals can hurt the Weaver at any time
         SetVulnerable(true);
 
         CrawlState = new WeaverCrawlState(this, StateMachine);
@@ -143,6 +148,7 @@ public class WeaverBoss : BossBase
     {
         if (worldDirection.sqrMagnitude < 0.001f) return;
 
+        // The Weaver can be on a wall or ceiling, so left and right are relative to its rotation
         float dot = Vector2.Dot(transform.right, worldDirection.normalized);
         if (dot > 0.05f && !IsFacingRight) Flip();
         else if (dot < -0.05f && IsFacingRight) Flip();
@@ -209,6 +215,7 @@ public class WeaverBoss : BossBase
         if (aimDir.sqrMagnitude < 0.0001f) return;
 
         float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
+        // The boss is flipped by a negative scale, which also mirrors the pivot
         if (pivot.lossyScale.x < 0f)
         {
             angle += 180f;
@@ -262,6 +269,7 @@ public class WeaverBoss : BossBase
         isPermanentlyAgitated = false;
         base.ResetBoss();
         DisableBossCameraZoom();
+        // The base reset turns the vulnerability off
         SetVulnerable(true);
         nextAllowedSwipeTime = 0f;
 

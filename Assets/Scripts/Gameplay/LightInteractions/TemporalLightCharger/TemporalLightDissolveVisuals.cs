@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Dissolves an object while it is being charged by light and reforms it when the charge runs out.
 [RequireComponent(typeof(SpriteRenderer), typeof(TemporalLightCharger))]
 public class TemporalLightDissolveVisuals : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
     private static readonly int DissolveColorID = Shader.PropertyToID("_DissolveColor");
 
     private static AudioClip dissolveSound;
+    // Shared by all objects, so the sounds do not stack when more of them dissolve at once
     private static float lastDissolveSoundTime = float.NegativeInfinity;
 
     private SpriteRenderer sr;
@@ -110,6 +112,7 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
         if (isFullyCharged) return;
 
         float target = progressPercentage * dissolveAtFullCharge;
+        // Charging again during the reform must not make the object suddenly more solid
         if (isReforming && target < currentDissolve) return;
 
         isReforming = false;
@@ -119,6 +122,7 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
 
     private void ApplyProperties(float amount)
     {
+        // Property block changes the shader values per object without creating a new material instance
         sr.GetPropertyBlock(propBlock);
         propBlock.SetFloat(DissolveAmountID, amount);
         propBlock.SetColor(DissolveColorID, edgeColor);

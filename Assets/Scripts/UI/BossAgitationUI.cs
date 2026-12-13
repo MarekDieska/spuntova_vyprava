@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Bar that shows how agitated the boss is during the fight.
 public class BossAgitationUI : MonoBehaviour
 {
     [Header("Encounter Reference")]
@@ -18,6 +19,7 @@ public class BossAgitationUI : MonoBehaviour
     [SerializeField] private Color agitatedColor = Color.red;
     private void Awake()
     {
+        // The bar has two halves that fill from the center to the sides
         ConfigureFillImage(leftFillImage, Image.OriginHorizontal.Right);
         ConfigureFillImage(rightFillImage, Image.OriginHorizontal.Left);
 

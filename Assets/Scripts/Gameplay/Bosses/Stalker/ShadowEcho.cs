@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Shadow copy of the Stalker that shows its lane and then dashes across the arena.
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class ShadowEcho : MonoBehaviour
 {

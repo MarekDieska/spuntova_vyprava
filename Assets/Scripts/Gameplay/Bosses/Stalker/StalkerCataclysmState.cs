@@ -1,9 +1,11 @@
 using UnityEngine;
 
+// Strongest attack covering the whole arena: roots from the entire floor or waves of shadow echoes.
 public class StalkerCataclysmState : BossState
 {
     private enum Phase { Rise, Telegraph, Attack, Recover }
 
+    // Safety limit, the attack starts even if he cannot reach the top of the arena
     private const float MaxRiseTime = 1.5f;
     private const float RiseSpeed = 16f;
 

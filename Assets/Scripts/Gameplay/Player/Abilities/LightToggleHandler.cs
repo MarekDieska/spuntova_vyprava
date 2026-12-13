@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Switches between the cone light and the movable light. The movable light is available only in boss fights.
 public class LightToggleHandler : MonoBehaviour
 {
     [SerializeField] private bool isBossFight = false;

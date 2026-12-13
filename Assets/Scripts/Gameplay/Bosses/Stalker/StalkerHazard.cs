@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Shared base of nests and pods: reacts to the grapple pull, explodes, damages the boss in the radius and releases a fly swarm.
 [RequireComponent(typeof(Collider2D), typeof(GrapplePoint))]
 public abstract class StalkerHazard : MonoBehaviour
 {
@@ -71,6 +72,7 @@ public abstract class StalkerHazard : MonoBehaviour
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
         for (int i = 0; i < hits.Length; i++)
         {
+            // Only the body of the boss counts, not his attack hitboxes
             if (hits[i].isTrigger) continue;
 
             BossBase boss = hits[i].GetComponentInParent<BossBase>();
@@ -96,6 +98,7 @@ public abstract class StalkerHazard : MonoBehaviour
         blastRenderer.sortingLayerID = hazardRenderer.sortingLayerID;
         blastRenderer.sortingOrder = hazardRenderer.sortingOrder + 1;
 
+        // The blast is a child of the hazard, so the scale is calculated to match the real explosion radius
         float spriteSize = hazardRenderer.sprite.bounds.size.x * transform.lossyScale.x;
         float fullScale = explosionRadius * 2f / spriteSize;
 

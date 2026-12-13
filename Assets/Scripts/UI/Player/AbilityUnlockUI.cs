@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Popup with the description of newly unlocked abilities. The player cannot move until it is closed.
 public class AbilityUnlockUI : MonoBehaviour
 {
     [Header("UI References")]
@@ -43,6 +44,7 @@ public class AbilityUnlockUI : MonoBehaviour
         }
     }
 
+    // Called from both OnEnable and Start, because the ability manager may not exist yet in OnEnable
     private void TrySubscribe()
     {
         if (isSubscribed || PlayerAbilityManager.Instance == null) return;

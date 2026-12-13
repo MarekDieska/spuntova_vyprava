@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Ceiling crystal that falls after it is charged by light and can hit the Weaver under it. It returns to the ceiling when the hazard reforms.
 [RequireComponent(typeof(Rigidbody2D), typeof(BossHazard), typeof(TemporalLightCharger))]
 public class FallingCrystalHazard : MonoBehaviour
 {
@@ -15,7 +16,6 @@ public class FallingCrystalHazard : MonoBehaviour
     private Vector3 originPosition;
     private Quaternion originRotation;
     private bool hasDropped = false;
-    private bool isLodgedInGround = false;
     private int groundLayerIndex;
     private Coroutine groundLingerRoutine;
     private void Awake()
@@ -48,6 +48,7 @@ public class FallingCrystalHazard : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // The light charge can run out during the fall, but a falling crystal has to stay dangerous
         if (hasDropped && !hazard.IsSpent && !hazard.IsActive)
         {
             hazard.SetActive(true);
@@ -71,7 +72,6 @@ public class FallingCrystalHazard : MonoBehaviour
         // If it hits the cave floor/ground before hitting the boss, shatter and start auto-reform
         if (other.gameObject.layer == groundLayerIndex)
         {
-            isLodgedInGround = true;
             StopFallingMotion();
             groundLingerRoutine = StartCoroutine(GroundLingerRoutine());
         }
@@ -97,7 +97,6 @@ public class FallingCrystalHazard : MonoBehaviour
     {
         StopLingerRoutine();
         hasDropped = false;
-        isLodgedInGround = false;
         transform.SetPositionAndRotation(originPosition, originRotation);
         FreezeAtCeiling();
     }

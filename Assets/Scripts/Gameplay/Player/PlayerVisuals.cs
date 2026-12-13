@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Simple sprite change based on the direction of movement, used for testing before the animations.
 [RequireComponent(typeof(PlayerInput)), RequireComponent(typeof(SpriteRenderer))]
 public class PlayerVisuals : MonoBehaviour
 {

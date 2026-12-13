@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Flies released from a destroyed nest or pod. They chase the player until the light drives them away.
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class FlySwarm : MonoBehaviour, ILightReactable
 {
@@ -35,6 +36,7 @@ public class FlySwarm : MonoBehaviour, ILightReactable
         GetComponent<Collider2D>().isTrigger = true;
 
         renderers = GetComponentsInChildren<SpriteRenderer>();
+        // Random offset, so several swarms do not move in sync
         wobbleOffset = Random.Range(0f, 10f);
         graceTimer = spawnGraceTime;
     }
@@ -65,9 +67,11 @@ public class FlySwarm : MonoBehaviour, ILightReactable
         }
 
         Vector2 direction = ((Vector2)stalker.Target.position - rb.position).normalized;
+        // After a bite the swarm backs off for a moment, so it cannot hurt the player continuously
         if (retreatTimer > 0f) direction = -direction;
 
         float speed = chaseSpeed * (isLit ? litSpeedMultiplier : 1f);
+        // Movement to the sides makes the flight look less straight
         Vector2 sideways = new Vector2(-direction.y, direction.x);
         float wobble = Mathf.Sin((Time.time + wobbleOffset) * wobbleFrequency) * wobbleAmplitude;
         rb.linearVelocity = direction * speed + sideways * wobble;
