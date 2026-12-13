@@ -15,6 +15,9 @@ public class GrappleAbility : MonoBehaviour
     [SerializeField] float swingDamping = 2f;
     float normalDamping;
 
+    [Header("Pulling")]
+    [SerializeField] float pullLineDuration = 0.15f;
+
     public bool IsGrappled {get; private set; }
 
     PlayerInput input;
@@ -29,6 +32,8 @@ public class GrappleAbility : MonoBehaviour
     float cooldownTimer;
     float horizontalInput;
     bool grapplePressed, jumpPressed;
+    float pullLineTimer;
+    Vector2 pullLineEnd;
 
     private void Awake()
     {
@@ -56,6 +61,11 @@ public class GrappleAbility : MonoBehaviour
         jumpPressed |= input.JumpPressedThisFrame;
 
         cooldownTimer -= Time.deltaTime;
+
+        // The point we hang from can be destroyed or disabled while swinging
+        if (IsGrappled && (current == null || !current.isActiveAndEnabled))
+            Release();
+
         target = FindTarget();
 
         if (target != null) target.Renderer.color = Color.yellow;
@@ -66,13 +76,23 @@ public class GrappleAbility : MonoBehaviour
             line.SetPosition(0, transform.position);
             line.SetPosition(1, current.Position);
         }
+        else if (pullLineTimer > 0f)
+        {
+            pullLineTimer -= Time.deltaTime;
+            line.SetPosition(0, transform.position);
+            line.SetPosition(1, pullLineEnd);
+            line.enabled = pullLineTimer > 0f;
+        }
     }
 
     private void FixedUpdate()
     {
-        if (grapplePressed && target != null && cooldownTimer <= 0f)
+        if (grapplePressed && target != null && target.isActiveAndEnabled && cooldownTimer <= 0f)
         {
-            Attach(target);
+            if (target.Type == GrapplePoint.GrappleType.Pull)
+                PullPoint(target);
+            else
+                Attach(target);
         }
         else if (jumpPressed && IsGrappled)
         {
@@ -107,9 +127,27 @@ public class GrappleAbility : MonoBehaviour
         return best;
     }
 
+    private void PullPoint(GrapplePoint point)
+    {
+        cooldownTimer = regrabCooldown;
+
+        // While swinging the line already shows the rope we hang from
+        if (!IsGrappled)
+        {
+            pullLineEnd = point.Position;
+            pullLineTimer = pullLineDuration;
+            line.SetPosition(0, transform.position);
+            line.SetPosition(1, pullLineEnd);
+            line.enabled = true;
+        }
+
+        point.Pull();
+    }
+
     private void Attach(GrapplePoint point)
     {
         current = point;
+        pullLineTimer = 0f;
         current.Renderer.color = Color.red;
         joint.connectedAnchor = point.Position;
         joint.distance = point.RopeLength;

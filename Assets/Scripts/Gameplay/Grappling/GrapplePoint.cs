@@ -20,6 +20,10 @@ public class GrapplePoint : MonoBehaviour
 
     public SpriteRenderer Renderer => GetComponent<SpriteRenderer>();
 
+    public event Action OnPulled;
+
+    public void Pull() => OnPulled?.Invoke();
+
     void OnEnable()
     {
         All.Add(this);
