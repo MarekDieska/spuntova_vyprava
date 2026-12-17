@@ -46,7 +46,7 @@ public class PlayerHealthUI : MonoBehaviour
         if (compact)
         {
             ClearHearts();
-            compactCountText.text = $"{currentHp}x";
+            compactCountText.text = $"{currentHp}";
             if (delta > 0)
             {
                 StartCoroutine(LoseHeartRoutine(compactHeart));
