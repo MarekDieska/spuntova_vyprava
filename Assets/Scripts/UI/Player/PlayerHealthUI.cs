@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,13 @@ public class PlayerHealthUI : MonoBehaviour
     [SerializeField] private Transform heartContainer;
     [SerializeField] private Sprite fullHeart;
     [SerializeField] private Sprite emptyHeart;
+
+    [Header("Compact heart display")]
+    [SerializeField] private int compactThreshold = 10;  // above this, max HP will show the number of remaining hearts instead of drawing individual heart icons
+    [SerializeField] private GameObject compactGroup;
+    [SerializeField] private TMP_Text compactCountText;
+    [SerializeField] private Image compactHeart;
+
     private List<Image> spawnedHearts = new();
 
     private const float PunchScale = 0.4f;
@@ -26,10 +34,26 @@ public class PlayerHealthUI : MonoBehaviour
         {
             ResetHeart(spawnedHearts[i]);
         }
+        ResetHeart(compactHeart);
     }
 
     private void UpdateHearts(int currentHp, int maxHp, int delta)
     {
+        bool compact = compactGroup != null && maxHp > compactThreshold;
+        if (compactGroup != null) compactGroup.SetActive(compact);
+        heartContainer.gameObject.SetActive(!compact);
+
+        if (compact)
+        {
+            ClearHearts();
+            compactCountText.text = $"{currentHp}x";
+            if (delta > 0)
+            {
+                StartCoroutine(LoseHeartRoutine(compactHeart));
+            }
+            return;
+        }
+
         // Add hearts if maxHp increased
         while (spawnedHearts.Count < maxHp)
         {
@@ -53,6 +77,15 @@ public class PlayerHealthUI : MonoBehaviour
         {
             StartCoroutine(LoseHeartRoutine(spawnedHearts[i]));
         }
+    }
+
+    private void ClearHearts()
+    {
+        foreach (Image heart in spawnedHearts)
+        {
+            Destroy(heart.gameObject);
+        }
+        spawnedHearts.Clear();
     }
 
     private IEnumerator LoseHeartRoutine(Image heart)

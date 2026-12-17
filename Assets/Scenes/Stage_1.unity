@@ -243,6 +243,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8428046504255303886, guid: fe500c8a7219843448ec249547a45faf, type: 3}
   m_PrefabInstance: {fileID: 1832387634878392124}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &433834352 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4228921913769937227, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+  m_PrefabInstance: {fileID: 1832387634878392124}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &443165645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -882,6 +893,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8153919082822313603, guid: deb1dd99038b94f1d9e1545645359d36, type: 3}
   m_PrefabInstance: {fileID: 1275135360}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1288085433 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1995474930965329217, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+  m_PrefabInstance: {fileID: 1832387634878392124}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1334706201
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -960,6 +976,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8153919082822313603, guid: deb1dd99038b94f1d9e1545645359d36, type: 3}
   m_PrefabInstance: {fileID: 1334706201}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1416352535 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8895803686115205658, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+  m_PrefabInstance: {fileID: 1832387634878392124}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &1485305274
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36331,9 +36358,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3244015048108690029, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: compactGroup
+      value: 
+      objectReference: {fileID: 1288085433}
+    - target: {fileID: 3244015048108690029, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: compactHeart
+      value: 
+      objectReference: {fileID: 1416352535}
+    - target: {fileID: 3244015048108690029, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: targetHealth
       value: 
       objectReference: {fileID: 620240792}
+    - target: {fileID: 3244015048108690029, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: compactCountText
+      value: 
+      objectReference: {fileID: 433834352}
     - target: {fileID: 3628834258598022827, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_Name
       value: UI
@@ -36361,10 +36400,6 @@ PrefabInstance:
     - target: {fileID: 5249454667835039681, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5814424957765232419, guid: fe500c8a7219843448ec249547a45faf, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5948414880427858427, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_LocalPosition.x
