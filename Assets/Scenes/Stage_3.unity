@@ -595,6 +595,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 452072657}
   teleportToRespawn: 0
+  isSavePoint: 0
+  savePointId: 0
 --- !u!61 &195872001
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1288,6 +1290,22 @@ PrefabInstance:
       propertyPath: targetHealth
       value: 
       objectReference: {fileID: 996276695}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3628834258598022827, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_Name
       value: UI
@@ -1362,6 +1380,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6928721738377897904, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7997050527721181822, guid: fe500c8a7219843448ec249547a45faf, type: 3}
@@ -1518,6 +1552,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 0}
   teleportToRespawn: 0
+  isSavePoint: 0
+  savePointId: 0
 --- !u!61 &706920882
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3318,7 +3354,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b594d79e5d05641b4d5514b8546de2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damageAmount: 1
   damageSound: {fileID: 8300000, guid: 1b87164eb0c50d44197c7e5f575d5aa9, type: 3}
   shouldRespawn: 1
   alignForegroundThorns: 1
@@ -4064,7 +4099,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b594d79e5d05641b4d5514b8546de2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damageAmount: 1
   damageSound: {fileID: 8300000, guid: 1b87164eb0c50d44197c7e5f575d5aa9, type: 3}
   shouldRespawn: 1
   alignForegroundThorns: 1
@@ -4164,6 +4198,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 1159524098}
   teleportToRespawn: 0
+  isSavePoint: 0
+  savePointId: 0
 --- !u!61 &1983119648
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4255,7 +4291,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b594d79e5d05641b4d5514b8546de2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damageAmount: 1
   damageSound: {fileID: 8300000, guid: 1b87164eb0c50d44197c7e5f575d5aa9, type: 3}
   shouldRespawn: 1
   alignForegroundThorns: 1
@@ -23310,6 +23345,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9011773937722051651, guid: b54cbb8171b1b6945bb8b19eb5263f4f, type: 3}
   m_PrefabInstance: {fileID: 315543278}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2117306246
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2117306248}
+  - component: {fileID: 2117306247}
+  m_Layer: 0
+  m_Name: SaveLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2117306247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117306246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d630c3078980fab4ca41fe45f99f29b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoader
+  player: {fileID: 996276695}
+  cameraController: {fileID: 289474291}
+--- !u!4 &2117306248
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117306246}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 115.80848, y: 179.37885, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2128451635
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49177,7 +49258,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b594d79e5d05641b4d5514b8546de2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damageAmount: 1
   damageSound: {fileID: 8300000, guid: 1b87164eb0c50d44197c7e5f575d5aa9, type: 3}
   shouldRespawn: 1
   alignForegroundThorns: 1
@@ -49533,6 +49613,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 720232467}
   teleportToRespawn: 0
+  isSavePoint: 1
+  savePointId: 6
 --- !u!1 &8413000283400637630
 GameObject:
   m_ObjectHideFlags: 0
@@ -49581,3 +49663,4 @@ SceneRoots:
   - {fileID: 1429957320}
   - {fileID: 727834313}
   - {fileID: 4726106247267170460}
+  - {fileID: 2117306248}
