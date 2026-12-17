@@ -28,9 +28,9 @@ public class SaveIndicator : MonoBehaviour
 
     private IEnumerator FadeRoutine()
     {
-        yield return Fade(group.alpha, 1f, fadeInTime);
-        yield return new WaitForSecondsRealtime(holdTime);
-        yield return Fade(1f, 0f, fadeOutTime);
+        yield return Fade(group.alpha, 1f, fadeInTime);     // Fade in
+        yield return new WaitForSecondsRealtime(holdTime);  // Wait
+        yield return Fade(1f, 0f, fadeOutTime);             // Fade out
         running = null;
     }
 

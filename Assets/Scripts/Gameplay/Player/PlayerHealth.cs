@@ -123,13 +123,15 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             ability.RefillEnergy();
     }
 
-    [SerializeField] private int hpAdjust = 1;
-    //SIMULATE DIFFUCULTY CHANGE IF WORKS
-    [ContextMenu("Trigger Max Health Adjustment")]
-    public void ChangeHealth()
+    public void SetMaxHealth(int newHp)
     {
-        maxHp = hpAdjust;
+        maxHp = newHp;
         currentHp = maxHp;
         OnHealthChangedAction?.Invoke(currentHp, maxHp, 0);
     }
+
+    [SerializeField] private int hpAdjust = 1;
+    //SIMULATE DIFFUCULTY CHANGE IF WORKS
+    [ContextMenu("Trigger Max Health Adjustment")]
+    public void ChangeHealth() => SetMaxHealth(hpAdjust);
 }

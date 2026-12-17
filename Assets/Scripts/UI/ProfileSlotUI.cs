@@ -1,5 +1,5 @@
 using TMPro;
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -14,6 +14,11 @@ public class ProfileSlotUI : MonoBehaviour
     [SerializeField] private TMP_Text playButtonText;
     [SerializeField] private Button deleteButton;
 
+    public static event Action<int, string> NewGameRequested; // Slot number, scene name
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => NewGameRequested = null;
+
     private void Awake()
     {
         playButton.onClick.AddListener(OnPlayClicked);
@@ -26,6 +31,7 @@ public class ProfileSlotUI : MonoBehaviour
     {
         string title = $"Profile {slot + 1}";
 
+        // If there is no save slot for this profile yet, show new game
         if (!SaveSystem.SlotExists(slot))
         {
             infoText.text = $"{title}";
@@ -35,6 +41,7 @@ public class ProfileSlotUI : MonoBehaviour
             return;
         }
 
+        // If the save data cannot be read, show corrupted
         SaveData data = SaveSystem.ReadSlot(slot);
         if (data == null)
         {
@@ -52,20 +59,22 @@ public class ProfileSlotUI : MonoBehaviour
 
     private void OnPlayClicked()
     {
-        bool ready = SaveSystem.SlotExists(slot)
-            ? SaveSystem.LoadSlot(slot)
-            : SaveSystem.StartNewGame(slot, gameSceneName);
+        if (!SaveSystem.SlotExists(slot))
+        {
+            NewGameRequested?.Invoke(slot, gameSceneName);
+            return;
+        }
 
-        if (!ready)
+        if (!SaveSystem.LoadSlot(slot))
         {
             Refresh();
             return;
         }
 
-        string sceneToLoad = SaveSystem.Current.sceneName;
+        string sceneToLoad = SaveSystem.Current.sceneName;  // Set which scene to load
         if (string.IsNullOrEmpty(sceneToLoad) || !Application.CanStreamedLevelBeLoaded(sceneToLoad))
         {
-            Debug.LogWarning($"[ProfileSlotUI] Scene '{sceneToLoad}' can't be loaded.");
+            Debug.LogWarning($"[ProfileSlotUI] Scene '{sceneToLoad}' cannot be loaded.");
             sceneToLoad = gameSceneName;
         }
 

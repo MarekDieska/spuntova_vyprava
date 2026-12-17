@@ -1,3 +1,4 @@
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 
 [DefaultExecutionOrder(100)]
@@ -15,7 +16,14 @@ public class SaveLoader : MonoBehaviour
         }
 
         SaveData data = SaveSystem.Current;
-        if (data == null || data.savePointId < 0) return;  // No profile or nothing saved yet
+        if (data == null) return;  // No active profile
+
+        if (data.maxHp > 0)
+        {
+            player.SetMaxHealth(data.maxHp);
+        }
+
+        if (data.savePointId < 0) return;  // Start a new game
 
         SectionTransition point = FindSavePoint(data.savePointId);
         if (point == null)
@@ -26,7 +34,7 @@ public class SaveLoader : MonoBehaviour
 
         if (PlayerAbilityManager.Instance != null)
         {
-            PlayerAbilityManager.Instance.SetUnlockedAbilities((AbilityType)data.unlockedAbilities);
+            PlayerAbilityManager.Instance.SetUnlockedAbilities((AbilityType)data.unlockedAbilities); // Load unlocked abilities
         }
 
         player.SetRespawnPoint(point.RespawnPosition);
@@ -41,6 +49,7 @@ public class SaveLoader : MonoBehaviour
 
     private static SectionTransition FindSavePoint(int id)
     {
+        // Loop through the save points and return the one where its ID matches the saved ID
         foreach (SectionTransition t in SectionTransition.All)
         {
             if (t.IsSavePoint && t.SavePointId == id) return t;

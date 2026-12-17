@@ -16,7 +16,7 @@ public static class SaveSystem
     static string TempPath(int slot) => FilePath(slot) + ".tmp";
     public static event Action Saved;
 
-    // Static fields can survive between Play session with certain EnterPlayMode options so this function resets them manually
+    // Static fields can survive between Play session with certain EnterPlayMode options so this function resets them manually - AI suggestion
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {
@@ -36,11 +36,11 @@ public static class SaveSystem
         return TryRead(FilePath(slot)) ?? TryRead(BackupPath(slot));  // Try loading the save file, if it's null, try the backup
     }
 
-    public static bool StartNewGame(int slot, string sceneName)
+    public static bool StartNewGame(int slot, string sceneName, int maxHp = 0)
     {
         if (!IsValidSlot(slot)) return false;
 
-        SaveData data = new SaveData{ sceneName = sceneName };
+        SaveData data = new SaveData{ sceneName = sceneName, maxHp = maxHp };
         if (!Write(slot, data)) return false;
 
         ActiveSlot = slot;
