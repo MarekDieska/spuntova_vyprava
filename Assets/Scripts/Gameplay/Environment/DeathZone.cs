@@ -1,54 +1,58 @@
-
 using UnityEngine;
 
 public class DeathZone : MonoBehaviour
 {
+    [SerializeField] AudioClip damageSound;
+    [SerializeField] bool shouldRespawn = true;
+    public bool alignForegroundThorns = true;
 
-    [SerializeField] private int damageAmount = 1;
-    [SerializeField] private AudioClip damageSound;
-    [SerializeField] private bool shouldRespawn = true;
-    [SerializeField] private bool alignForegroundThorns = true;
+    AudioSource damageAudio;
 
-    public bool AlignForegroundThorns => alignForegroundThorns;
-
-    private AudioSource damageAudio;
-
-    private void Awake()
+    void Awake()
     {
+        if (damageSound == null && shouldRespawn == true)
+        {
+            damageSound = Resources.Load<AudioClip>("Audio/damage");
+        }
+
+        if (damageSound == null)
+        {
+            return;
+        }
+
+        damageSound.LoadAudioData();
         damageAudio = gameObject.AddComponent<AudioSource>();
         damageAudio.playOnAwake = false;
         damageAudio.spatialBlend = 0f;
         damageAudio.volume = 0.65f;
         damageAudio.priority = 0;
-        if (damageSound == null && shouldRespawn)
-        {
-            damageSound = Resources.Load<AudioClip>("Audio/damage");
-        }
         damageAudio.clip = damageSound;
-        if (damageSound != null)
-        {
-            damageSound.LoadAudioData();
-        }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if (!enabled)
+        if (enabled == false)
         {
             return;
         }
-        if (other.TryGetComponent(out IDamageable damageable))
+
+        IDamageable damageable = other.GetComponent<IDamageable>();
+
+        if (damageable != null)
         {
-            if (damageSound != null)
+            if (damageAudio != null)
             {
                 damageAudio.Play();
             }
-            damageable.TakeDamage(damageAmount);
+
+            damageable.TakeDamage(1);
         }
-        if (other.TryGetComponent(out PlayerHealth playerHealth) && shouldRespawn)
+
+        PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+        if (shouldRespawn == true && playerHealth != null)
         {
             playerHealth.Respawn();
         }
     }
 }
-

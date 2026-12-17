@@ -7,14 +7,15 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] GameObject mainPanel;
     [SerializeField] GameObject settingsPanel;
     [SerializeField] GameObject audioPanel;
-    [SerializeField] string menuScene = Scenes.MENU_SCENE;
     [SerializeField] GameObject background;
 
     bool paused = false;
 
     void Start()
     {
-        ShowPanel(null);
+        mainPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+        audioPanel.SetActive(false);
         background.SetActive(false);
     }
 
@@ -51,7 +52,9 @@ public class PauseMenu : MonoBehaviour
         paused = true;
         Time.timeScale = 0;
 
-        ShowPanel(mainPanel);
+        mainPanel.SetActive(true);
+        settingsPanel.SetActive(false);
+        audioPanel.SetActive(false);
         background.SetActive(true);
     }
 
@@ -60,41 +63,45 @@ public class PauseMenu : MonoBehaviour
         paused = false;
         Time.timeScale = 1;
 
-        ShowPanel(null);
+        mainPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+        audioPanel.SetActive(false);
         background.SetActive(false);
     }
 
     public void OpenSettings()
     {
-        ShowPanel(settingsPanel);
+        mainPanel.SetActive(false);
+        settingsPanel.SetActive(true);
+        audioPanel.SetActive(false);
     }
 
     public void Back()
     {
-        ShowPanel(mainPanel);
+        mainPanel.SetActive(true);
+        settingsPanel.SetActive(false);
+        audioPanel.SetActive(false);
     }
 
     public void OpenAudio()
     {
-        ShowPanel(audioPanel);
+        mainPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+        audioPanel.SetActive(true);
     }
 
     public void BackToSettings()
     {
         SoundSettings.Save();
-        ShowPanel(settingsPanel);
+
+        mainPanel.SetActive(false);
+        settingsPanel.SetActive(true);
+        audioPanel.SetActive(false);
     }
 
     public void BackToMenu()
     {
         Resume();
-        SceneManager.LoadScene(menuScene);
-    }
-
-    void ShowPanel(GameObject panel)
-    {
-        mainPanel.SetActive(panel == mainPanel);
-        settingsPanel.SetActive(panel == settingsPanel);
-        audioPanel.SetActive(panel == audioPanel);
+        SceneManager.LoadScene(Scenes.MENU_SCENE);
     }
 }

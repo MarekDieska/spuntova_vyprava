@@ -39,7 +39,6 @@ public class HintTrigger : MonoBehaviour
         yield return null;
         yield return new WaitForEndOfFrame();
 
-        group.alpha = 0;
         popup.SetActive(true);
 
         yield return null;
@@ -48,11 +47,13 @@ public class HintTrigger : MonoBehaviour
 
         while (time < 1)
         {
-            time = time + Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-            group.alpha = Mathf.Clamp01(time);
+            time = time + Time.unscaledDeltaTime;
+            group.alpha = time;
 
             yield return null;
         }
+
+        group.alpha = 1;
 
         yield return new WaitForSecondsRealtime(3);
 

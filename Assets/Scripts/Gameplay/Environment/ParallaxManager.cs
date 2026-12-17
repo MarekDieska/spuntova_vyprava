@@ -113,7 +113,7 @@ public class ParallaxManager : MonoBehaviour
         foreach (DeathZone zone in bounds.transform.parent.GetComponentsInChildren<DeathZone>())
         {
             Collider2D zoneCollider = zone.GetComponent<Collider2D>();
-            if (zone.AlignForegroundThorns && zoneCollider != null)
+            if (zone.alignForegroundThorns && zoneCollider != null)
             {
                 top = Mathf.Max(top, zoneCollider.bounds.max.y);
             }

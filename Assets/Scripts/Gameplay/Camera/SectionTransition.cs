@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class SectionTransition : MonoBehaviour
 {
-    [SerializeField] private CameraController2D cameraController;
-    [SerializeField] private BoxCollider2D nextSectionBounds;
-    [SerializeField] private float duration = 0.7f;
-    [SerializeField] private Transform nextRoomRespawnPoint;
-    [SerializeField] private bool teleportToRespawn = false;
-    private bool used;
+    [SerializeField] CameraController2D cameraController;
+    [SerializeField] BoxCollider2D nextSectionBounds;
+    [SerializeField] float duration = 0.7f;
+    [SerializeField] Transform nextRoomRespawnPoint;
+    [SerializeField] bool teleportToRespawn = false;
+
+    bool was_used = false;
 
     void Awake()
     {
@@ -19,22 +20,39 @@ public class SectionTransition : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!used && !other.isTrigger && other.TryGetComponent<PlayerMovement>(out _))
+        if (was_used == true || other.isTrigger == true)
         {
-            used = true;
-            SetNextDeathZonesEnabled(true);
-            if (nextRoomRespawnPoint != null && other.TryGetComponent<PlayerHealth>(out PlayerHealth playerHealth))
+            return;
+        }
+
+        PlayerMovement player = other.GetComponent<PlayerMovement>();
+
+        if (player == null)
+        {
+            return;
+        }
+
+        was_used = true;
+        SetNextDeathZonesEnabled(true);
+
+        if (nextRoomRespawnPoint != null)
+        {
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+            if (playerHealth != null)
             {
                 playerHealth.SetRespawnPoint(nextRoomRespawnPoint.position);
             }
-            if (teleportToRespawn && nextRoomRespawnPoint != null)
+
+            if (teleportToRespawn == true)
             {
                 other.transform.position = nextRoomRespawnPoint.position;
                 other.attachedRigidbody.linearVelocity = Vector2.zero;
             }
-            cameraController.ChangeSection(nextSectionBounds, duration);
-            gameObject.SetActive(false);
         }
+
+        cameraController.ChangeSection(nextSectionBounds, duration);
+        gameObject.SetActive(false);
     }
 
     void SetNextDeathZonesEnabled(bool state)
@@ -44,9 +62,11 @@ public class SectionTransition : MonoBehaviour
             return;
         }
 
-        foreach (DeathZone zone in nextSectionBounds.transform.parent.GetComponentsInChildren<DeathZone>(true))
+        DeathZone[] zones = nextSectionBounds.transform.parent.GetComponentsInChildren<DeathZone>(true);
+
+        for (int i = 0; i < zones.Length; i++)
         {
-            zone.enabled = state;
+            zones[i].enabled = state;
         }
     }
 }
