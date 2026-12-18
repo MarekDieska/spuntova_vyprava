@@ -73,9 +73,21 @@ PrefabInstance:
       value: crystal Variant
       objectReference: {fileID: 0}
     - target: {fileID: 9144994134649435361, guid: c6184d02219a328408fb2707ddf3d44f, type: 3}
+      propertyPath: m_Size.x
+      value: 9.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 9144994134649435361, guid: c6184d02219a328408fb2707ddf3d44f, type: 3}
+      propertyPath: m_Size.y
+      value: 6.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 9144994134649435361, guid: c6184d02219a328408fb2707ddf3d44f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 7479642271789056252, guid: bca1bf03d17a9214384cd13e3c728f4f, type: 3}
+      objectReference: {fileID: -4859843279439838965, guid: 90043d07a445f464b9ce7f9ce8c5e738, type: 3}
+    - target: {fileID: 9144994134649435361, guid: c6184d02219a328408fb2707ddf3d44f, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

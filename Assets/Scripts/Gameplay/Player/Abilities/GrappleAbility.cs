@@ -119,7 +119,8 @@ public class GrappleAbility : MonoBehaviour
             if (p == current) continue;
             float d = Vector2.Distance(pos, p.Position);
             if (d > p.MaxRange || d >= bestDist) { p.Renderer.color = Color.cyan; continue; }
-            if (Physics2D.Linecast(pos, p.Position, obstacleMask)) { p.Renderer.color = Color.cyan; continue; }
+            RaycastHit2D hit = Physics2D.Linecast(pos, p.Position, obstacleMask);
+            if (hit && !hit.collider.transform.IsChildOf(p.transform)) { p.Renderer.color = Color.cyan; continue; }
 
             best = p;
             bestDist = d;
@@ -141,7 +142,7 @@ public class GrappleAbility : MonoBehaviour
             line.enabled = true;
         }
 
-        point.Pull();
+        point.Pull(transform.position);
     }
 
     private void Attach(GrapplePoint point)
@@ -178,6 +179,14 @@ public class GrappleAbility : MonoBehaviour
                 rb.AddForce(side * swingForce * tangent);
             }
         }
+    }
+
+    public void Detach()
+    {
+        if (!IsGrappled) return;
+
+        Release();
+        movement.GrappleJump = false;
     }
 
     private void Release()

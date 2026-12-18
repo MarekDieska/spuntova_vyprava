@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bca1bf03d17a9214384cd13e3c728f4f
+guid: 90043d07a445f464b9ce7f9ce8c5e738
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7479642271789056252
-    second: crystal_0
+      213: -4859843279439838965
+    second: IMG_3609_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: crystal_0
+      name: IMG_3609_0
       rect:
         serializedVersion: 2
         x: 29
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cf08bf074070dc760800000000000000
-      internalID: 7479642271789056252
+      spriteID: b014be0394e5e8cb0800000000000000
+      internalID: -4859843279439838965
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      crystal_0: 7479642271789056252
+      IMG_3609_0: -4859843279439838965
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

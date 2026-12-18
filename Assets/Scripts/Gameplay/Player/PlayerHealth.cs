@@ -16,6 +16,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private Rigidbody2D rb;
     private AudioSource damageAudio;
     private BaseLightAbility[] lightAbilities;
+    private GrappleAbility grapple;
 
     private void Awake()
     {
@@ -32,6 +33,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         damageAudio.spatialBlend = 0f;
         damageAudio.clip = Resources.Load<AudioClip>("Audio/DoubleHit");
         lightAbilities = GetComponents<BaseLightAbility>();
+        grapple = GetComponent<GrappleAbility>();
     }
     private void Start()
     {
@@ -55,6 +57,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     }
     private void HandleDeath()
     {
+        if (grapple != null) grapple.Detach();
         SetPlayerControlEnabled(false);
         RefillLightEnergy();
         OnDeathAction?.Invoke();
@@ -77,6 +80,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     }
     public void Respawn()
     {
+        if (grapple != null) grapple.Detach();
         transform.position = currentRespawnPosition;
         ResetRespawnObjects();
         if (cameraController != null)
@@ -114,6 +118,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             platform.ResetPlatform();
+        }
+
+        foreach (var point in FindObjectsByType<GrapplePoint>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            point.ResetPosition();
         }
     }
 
