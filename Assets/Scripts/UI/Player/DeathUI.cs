@@ -56,6 +56,6 @@ public class DeathUI : MonoBehaviour
     private void OnQuitToMenuClicked()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        LoadingScreen.Load(mainMenuSceneName);
     }
 }

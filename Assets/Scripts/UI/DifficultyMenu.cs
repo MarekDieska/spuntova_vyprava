@@ -38,6 +38,6 @@ public class DifficultyMenu : MonoBehaviour
         int maxHp = Mathf.RoundToInt(hpSlider.value);
         if (!SaveSystem.StartNewGame(slot, sceneName, maxHp)) return;
 
-        SceneManager.LoadScene(sceneName);
+        LoadingScreen.Load(sceneName);
     }
 }

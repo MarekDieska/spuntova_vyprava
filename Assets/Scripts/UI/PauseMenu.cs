@@ -102,6 +102,6 @@ public class PauseMenu : MonoBehaviour
     public void BackToMenu()
     {
         Resume();
-        SceneManager.LoadScene(Scenes.MENU_SCENE);
+        LoadingScreen.Load(Scenes.MENU_SCENE);
     }
 }

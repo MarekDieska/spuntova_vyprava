@@ -65,6 +65,7 @@ public static class SaveSystem
 
         int oldId = Current.savePointId;
         int oldAbilities = Current.unlockedAbilities;
+        string oldScene = Current.sceneName;
 
         Current.sceneName = sceneName;
         Current.savePointId = savePointId;
@@ -79,6 +80,7 @@ public static class SaveSystem
         // Writing failed so return to the old save
         Current.savePointId = oldId;
         Current.unlockedAbilities = oldAbilities;
+        Current.sceneName = oldScene;
         return false;
     }
 

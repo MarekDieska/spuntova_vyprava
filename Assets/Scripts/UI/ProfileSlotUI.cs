@@ -78,7 +78,7 @@ public class ProfileSlotUI : MonoBehaviour
             sceneToLoad = gameSceneName;
         }
 
-        SceneManager.LoadScene(sceneToLoad);
+        LoadingScreen.Load(sceneToLoad);
     }
 
     private void OnDeleteClicked()
