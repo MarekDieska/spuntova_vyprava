@@ -8,6 +8,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] GameObject settingsPanel;
     [SerializeField] GameObject audioPanel;
     [SerializeField] GameObject background;
+    [SerializeField] DeathUI deathUI;
 
     bool paused = false;
 
@@ -25,6 +26,9 @@ public class PauseMenu : MonoBehaviour
         {
             return;
         }
+
+        if (deathUI != null && deathUI.IsOpen) return;  // Don't open the pause menu if the death panel is open
+        if (LoadingScreen.IsLoading) return;            // Don't open the pause menu while loading
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {

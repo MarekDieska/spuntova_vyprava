@@ -1,10 +1,16 @@
+using Unity.VisualScripting;
 using UnityEngine;
+
+public enum DeathRespawnMode { CurrentSection, LastSavePoint };
 
 [DefaultExecutionOrder(100)]
 public class SaveLoader : MonoBehaviour
 {
     [SerializeField] private PlayerHealth player;
     [SerializeField] private CameraController2D cameraController;
+
+    [Header("Respawn after death")]
+    [SerializeField] private DeathRespawnMode deathRespawnMode = DeathRespawnMode.CurrentSection;
 
     private void Start()
     {
@@ -50,6 +56,20 @@ public class SaveLoader : MonoBehaviour
         if (savePoint != null) savePoint.OnLoadedFrom();
         else transition.OnLoadedFrom();
     }
+
+    public bool RespawnAtSavePoint
+    {
+        get
+        {
+            // Only check saving mode if playing in the editor
+            #if UNITY_EDITOR
+                if (deathRespawnMode != DeathRespawnMode.LastSavePoint) return false;
+            #endif
+            return SaveSystem.Current != null;  // without an active profile there is no save to load
+        }
+    }
+
+    public void ReloadFromSave() => LoadingScreen.Load(gameObject.scene.name);
 
     private static SavePoint FindSavePoint(int id)
     {

@@ -27,6 +27,8 @@ public class LoadingScreen : MonoBehaviour {
         DontDestroyOnLoad(gameObject);  // Use the same LoadingScreen instance throughout every load
     }
 
+    public static bool IsLoading => instance != null && instance.isLoading;
+
     public static void Load(string sceneName)
     {
         if (instance == null)

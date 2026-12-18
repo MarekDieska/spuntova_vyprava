@@ -7648,8 +7648,8 @@ MonoBehaviour:
   mainPanel: {fileID: 6629672395909079789}
   settingsPanel: {fileID: 3010053839667769031}
   audioPanel: {fileID: 6383557408741204334}
-  menuScene: MainMenu
   background: {fileID: 522158806221171074}
+  deathUI: {fileID: 790989415936246102}
 --- !u!1 &7422978921826943094
 GameObject:
   m_ObjectHideFlags: 0

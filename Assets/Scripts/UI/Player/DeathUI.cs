@@ -14,8 +14,11 @@ public class DeathUI : MonoBehaviour
     [Header("Scene Settings")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
+    private SaveLoader saveLoader;
+
     private void Awake()
     {
+        saveLoader = FindFirstObjectByType<SaveLoader>();
         if (deathPanel != null)
             deathPanel.SetActive(false);
 
@@ -38,14 +41,24 @@ public class DeathUI : MonoBehaviour
             playerHealth.OnDeathAction -= ShowDeathUI;
     }
 
+    public bool IsOpen => deathPanel != null && deathPanel.activeSelf;
+
     private void ShowDeathUI()
     {
         if (deathPanel != null)
             deathPanel.SetActive(true);
+        Time.timeScale = 0f;  // freeze time while the death panel is open
     }
 
     private void OnRespawnClicked()
     {
+        if (saveLoader != null && saveLoader.RespawnAtSavePoint)
+        {
+            saveLoader.ReloadFromSave();  // reload the scene at last save point
+            return;
+        }
+
+        Time.timeScale = 1f;  // resume time scale before respawning
         if (deathPanel != null)
             deathPanel.SetActive(false);
 
