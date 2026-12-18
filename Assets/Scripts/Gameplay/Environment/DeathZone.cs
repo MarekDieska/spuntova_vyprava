@@ -29,6 +29,18 @@ public class DeathZone : MonoBehaviour
         damageAudio.clip = damageSound;
     }
 
+    // Enable death zones in the section (fixes a bug where the death zones of a newly loaded section were disabled)
+    public static void SetSectionEnabled(BoxCollider2D sectionBounds, bool state)
+    {
+        if (sectionBounds == null || sectionBounds.transform.parent == null) return;
+
+        DeathZone[] zones = sectionBounds.transform.parent.GetComponentsInChildren<DeathZone>(true);
+        for (int i = 0; i < zones.Length; i++)
+        {
+            zones[i].enabled = state;
+        }
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (enabled == false)

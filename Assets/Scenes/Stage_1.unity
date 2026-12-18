@@ -36373,6 +36373,22 @@ PrefabInstance:
       propertyPath: compactCountText
       value: 
       objectReference: {fileID: 433834352}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423606162160442918, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3628834258598022827, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_Name
       value: UI
@@ -36457,6 +36473,22 @@ PrefabInstance:
       propertyPath: encounterTrigger
       value: 
       objectReference: {fileID: 7971072185613063845}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538711178670929990, guid: fe500c8a7219843448ec249547a45faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7997050527721181822, guid: fe500c8a7219843448ec249547a45faf, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -77860,7 +77892,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.020929337, y: -1.0988922}
+  m_Offset: {x: 2.4, y: -3.24}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -77870,7 +77902,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 9.205059, y: 3.1977844}
+  m_Size: {x: 17.93, y: 3.1977844}
   m_EdgeRadius: 0
 --- !u!4 &4685816592345723040
 Transform:

@@ -24,8 +24,9 @@ public class SaveLoader : MonoBehaviour
 
         if (data.savePointId < 0) return;  // Start a new game
 
-        SectionTransition point = FindSavePoint(data.savePointId);
-        if (point == null)
+        SavePoint savePoint = FindSavePoint(data.savePointId);
+        SectionTransition transition = savePoint == null ? FindTransition(data.savePointId) : null;
+        if (savePoint == null && transition == null)
         {
             Debug.LogWarning($"[SaveLoader] No save point with ID {data.savePointId} in this scene.");
             return;
@@ -36,22 +37,38 @@ public class SaveLoader : MonoBehaviour
             PlayerAbilityManager.Instance.SetUnlockedAbilities((AbilityType)data.unlockedAbilities); // Load unlocked abilities
         }
 
-        player.SetRespawnPoint(point.RespawnPosition);
-        player.transform.position = point.RespawnPosition;
+        Vector2 position = savePoint != null ? savePoint.RespawnPosition : transition.RespawnPosition;
+        BoxCollider2D bounds = savePoint != null ? savePoint.SectionBounds : transition.NextSectionBounds;
+
+        player.SetRespawnPoint(position);
+        player.transform.position = position;
         Physics2D.SyncTransforms();
 
-        cameraController.ChangeSection(point.NextSectionBounds, 0f);
+        cameraController.ChangeSection(bounds, 0f);
         cameraController.Snap();
 
-        point.gameObject.SetActive(false);
+        if (savePoint != null) savePoint.OnLoadedFrom();
+        else transition.OnLoadedFrom();
     }
 
-    private static SectionTransition FindSavePoint(int id)
+    private static SavePoint FindSavePoint(int id)
     {
         // Loop through the save points and return the one where its ID matches the saved ID
+        foreach (SavePoint p in SavePoint.All)
+        {
+            if (p.SavePointId == id) return p;
+        }
+        return null;
+    }
+
+    private static SectionTransition FindTransition(int id)
+    {
         foreach (SectionTransition t in SectionTransition.All)
         {
-            if (t.IsSavePoint && t.SavePointId == id) return t;
+            if (t.IsSavePoint && t.SavePointId == id)
+            {
+                return t;
+            }
         }
         return null;
     }

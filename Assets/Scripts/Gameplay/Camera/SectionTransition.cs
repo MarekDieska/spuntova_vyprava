@@ -35,6 +35,13 @@ public class SectionTransition : MonoBehaviour
 
     private void OnDestroy() => All.Remove(this);
 
+    public void OnLoadedFrom()
+    {
+        // Enable section death zones (fixes a bug where the loaded section's death zones were not loaded)
+        SetNextDeathZonesEnabled(true);
+        gameObject.SetActive(false);
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (was_used == true || other.isTrigger == true)
@@ -72,20 +79,7 @@ public class SectionTransition : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    void SetNextDeathZonesEnabled(bool state)
-    {
-        if (nextSectionBounds == null || nextSectionBounds.transform.parent == null)
-        {
-            return;
-        }
-
-        DeathZone[] zones = nextSectionBounds.transform.parent.GetComponentsInChildren<DeathZone>(true);
-
-        for (int i = 0; i < zones.Length; i++)
-        {
-            zones[i].enabled = state;
-        }
-    }
+    void SetNextDeathZonesEnabled(bool state) => DeathZone.SetSectionEnabled(nextSectionBounds, state);
 
     private void TrySave()
     {
