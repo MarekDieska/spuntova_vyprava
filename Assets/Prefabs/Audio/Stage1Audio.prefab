@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2987c53d52454161aab0bcacd1cbb21e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EncounterMusic
-  battleClip: {fileID: 8300000, guid: 5fb0f9ab6c234b9b94559e88bc924859, type: 3}
+  bossMusic: {fileID: 8300000, guid: 5fb0f9ab6c234b9b94559e88bc924859, type: 3}
 --- !u!1 &3583530267584648018
 GameObject:
   m_ObjectHideFlags: 0
