@@ -1,87 +1,52 @@
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
 public class EncounterMusic : MonoBehaviour
 {
-    [SerializeField] private AudioClip battleClip;
-    private const float FadeSeconds = 2f;
-    // The battle recording measures 12.7 LU louder than the level track.
-    private const float BattleGain = 0.232f;
+    [SerializeField] AudioClip bossMusic;
 
-    private AudioSource level;
-    private AudioSource battle;
-    private BossEncounterTrigger[] encounters;
-    private float baseVolume;
-    private float mix;
-    private float targetMix;
+    const float BattleGain = 0.232f;
 
-    private void Awake()
+    AudioSource level;
+    AudioSource battle;
+    float baseVolume;
+
+    void Awake()
     {
         level = GetComponent<AudioSource>();
         baseVolume = level.volume;
+
         battle = gameObject.AddComponent<AudioSource>();
         battle.playOnAwake = false;
         battle.loop = true;
-        battle.clip = battleClip;
-        battle.outputAudioMixerGroup = level.outputAudioMixerGroup;
+        battle.clip = bossMusic;
     }
 
-    private void OnEnable()
+    void Start()
     {
-        encounters = FindObjectsByType<BossEncounterTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        foreach (var encounter in encounters)
+        BossEncounterTrigger[] encounters = FindObjectsByType<BossEncounterTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        for (int i = 0; i < encounters.Length; i++)
         {
-            encounter.OnEncounterStarted += BeginBattle;
-            encounter.OnEncounterEnded += EndBattle;
+            encounters[i].OnEncounterStarted += BeginBattle;
+            encounters[i].OnEncounterEnded += EndBattle;
         }
-        SoundSettings.Changed += ApplyVolumes;
-        ApplyVolumes();
     }
 
-    private void OnDisable()
+    void Update()
     {
-        foreach (var encounter in encounters)
-        {
-            if (encounter == null) continue;
-            encounter.OnEncounterStarted -= BeginBattle;
-            encounter.OnEncounterEnded -= EndBattle;
-        }
-        SoundSettings.Changed -= ApplyVolumes;
+        level.volume = baseVolume * SoundSettings.GetVolume(SoundChannel.Music);
+        battle.volume = level.volume * BattleGain;
+    }
+
+    void BeginBattle()
+    {
+        level.Pause();
+        battle.Play();
+    }
+
+    void EndBattle()
+    {
         battle.Stop();
         level.UnPause();
-        mix = targetMix = 0f;
-        ApplyVolumes();
-    }
-
-    private void BeginBattle()
-    {
-        if (battle.clip == null) return;
-        targetMix = 1f;
-        if (!battle.isPlaying) battle.Play();
-    }
-
-    private void EndBattle()
-    {
-        targetMix = 0f;
-        if (mix == 0f) battle.Stop();
-        level.UnPause();
-        if (!level.isPlaying) level.Play();
-    }
-
-    private void Update()
-    {
-        if (mix == targetMix) return;
-        mix = Mathf.MoveTowards(mix, targetMix, Time.unscaledDeltaTime / FadeSeconds);
-        ApplyVolumes();
-        if (mix == 1f) level.Pause();
-        if (mix == 0f) battle.Stop();
-    }
-
-    private void ApplyVolumes()
-    {
-        float volume = baseVolume * SoundSettings.GetVolume(SoundChannel.Music);
-        float angle = mix * Mathf.PI * 0.5f;
-        level.volume = volume * Mathf.Cos(angle);
-        battle.volume = volume * BattleGain * Mathf.Sin(angle);
     }
 }
