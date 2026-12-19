@@ -3586,7 +3586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3214991975168409114, guid: cbb03a2afaae01f489c370fcefacd5e4, type: 3}
       propertyPath: ropeLength
-      value: 2.2
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5391,7 +5391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3214991975168409114, guid: cbb03a2afaae01f489c370fcefacd5e4, type: 3}
       propertyPath: ropeLength
-      value: 2.2
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -72224,7 +72224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3214991975168409114, guid: cbb03a2afaae01f489c370fcefacd5e4, type: 3}
       propertyPath: ropeLength
-      value: 2.4
+      value: 2.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73373,6 +73373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrapplePoint
   type: 1
   ropeLength: 3
+  ropeOffset: {x: 0, y: 0}
   maxRange: 6
   pullForce: 50
   glow: {fileID: 0}
