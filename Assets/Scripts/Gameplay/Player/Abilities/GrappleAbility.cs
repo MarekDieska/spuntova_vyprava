@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GrappleAbility : MonoBehaviour
 {
@@ -68,13 +66,10 @@ public class GrappleAbility : MonoBehaviour
 
         target = FindTarget();
 
-        if (target != null) target.Renderer.color = Color.yellow;
-        if (current != null) current.Renderer.color = Color.red;
-
         if (IsGrappled)
         {
             line.SetPosition(0, transform.position);
-            line.SetPosition(1, current.Position);
+            line.SetPosition(1, current.RopeAnchor);
         }
         else if (pullLineTimer > 0f)
         {
@@ -118,14 +113,20 @@ public class GrappleAbility : MonoBehaviour
         {
             if (p == current) continue;
             float d = Vector2.Distance(pos, p.Position);
-            if (d > p.MaxRange || d >= bestDist) { p.Renderer.color = Color.cyan; continue; }
-            RaycastHit2D hit = Physics2D.Linecast(pos, p.Position, obstacleMask);
-            if (hit && !hit.collider.transform.IsChildOf(p.transform)) { p.Renderer.color = Color.cyan; continue; }
+            bool inRange = d <= p.MaxRange && HasLineOfSight(pos, p);
+            p.SetInRange(inRange);
+            if (!inRange || d >= bestDist) continue;
 
             best = p;
             bestDist = d;
         }
         return best;
+    }
+
+    private bool HasLineOfSight(Vector2 from, GrapplePoint point)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(from, point.Position, obstacleMask);
+        return !hit || hit.collider.transform.IsChildOf(point.transform);
     }
 
     private void PullPoint(GrapplePoint point)
@@ -135,7 +136,7 @@ public class GrappleAbility : MonoBehaviour
         // While swinging the line already shows the rope we hang from
         if (!IsGrappled)
         {
-            pullLineEnd = point.Position;
+            pullLineEnd = point.RopeAnchor;
             pullLineTimer = pullLineDuration;
             line.SetPosition(0, transform.position);
             line.SetPosition(1, pullLineEnd);
@@ -149,8 +150,7 @@ public class GrappleAbility : MonoBehaviour
     {
         current = point;
         pullLineTimer = 0f;
-        current.Renderer.color = Color.red;
-        joint.connectedAnchor = point.Position;
+        joint.connectedAnchor = point.RopeAnchor;
         joint.distance = point.RopeLength;
         joint.enabled = true;
 
@@ -168,7 +168,7 @@ public class GrappleAbility : MonoBehaviour
         rb.linearDamping = movement.IsGrounded ? normalDamping : swingDamping;
         if (movement.IsGrounded) return;
 
-        Vector2 toPlayer = rb.position - current.Position;
+        Vector2 toPlayer = rb.position - current.RopeAnchor;
         Vector2 tangent = new Vector2(-toPlayer.y, toPlayer.x).normalized;
 
         if (Mathf.Abs(horizontalInput) > 0.01f)
