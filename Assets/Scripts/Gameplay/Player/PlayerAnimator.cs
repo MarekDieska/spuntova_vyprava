@@ -6,6 +6,7 @@ public class PlayerAnimator : MonoBehaviour
 {
     [SerializeField] Sprite wallSlideSprite;
     [SerializeField] Sprite jumpSprite;
+    [SerializeField] Sprite gliderSprite;
     SpriteRenderer spriteRenderer;
     private Animator animator;
     private PlayerMovement playerMovement;
@@ -49,6 +50,10 @@ public class PlayerAnimator : MonoBehaviour
     {
         if (glider != null && glider.IsGliding)
         {
+            if (gliderSprite != null)
+            {
+                spriteRenderer.sprite = gliderSprite;
+            }
             SetFacingDirection(glider.AimDirection.x < 0f ? -1f : 1f);
             return;
         }

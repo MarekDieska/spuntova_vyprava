@@ -35,6 +35,13 @@ public class PlayerFootsteps : MonoBehaviour
 
     void OnDisable() => movement.Landed -= PlayLanding;
 
+    public void SetSounds(AudioClip footstep, AudioClip landing)
+    {
+        footstepSound = footstep;
+        landingSound = landing;
+        stepSource.clip = footstep;
+    }
+
     void LateUpdate()
     {
         if (footstepSound == null || Time.timeScale <= 0f || !movement.IsWalking)

@@ -7,30 +7,43 @@ public class ConeLightAbility : BaseLightAbility
     [Header("Cone Settings")]
     [SerializeField] private float rotationOffset = -90f;
     [SerializeField] private float stickDeadzone = 0.25f;
-    [SerializeField] AudioClip turnOnSound;
+    [SerializeField] AudioClip fireSound;
 
     private bool usingStick;
-    AudioSource turnOnSource;
+    AudioSource fireSource;
 
     protected override void Awake()
     {
         base.Awake();
 
-        if (turnOnSound == null)
+        if (fireSound == null)
         {
             return;
         }
 
-        turnOnSource = gameObject.AddComponent<AudioSource>();
+        fireSource = gameObject.AddComponent<AudioSource>();
+        fireSource.playOnAwake = false;
+        fireSource.loop = true;
+        fireSource.clip = fireSound;
     }
 
     protected override void ToggleLightVisuals(bool isActive)
     {
         base.ToggleLightVisuals(isActive);
 
-        if (isActive == true && IsShining == true && turnOnSource != null)
+        if (fireSource == null)
         {
-            turnOnSource.PlayOneShot(turnOnSound, SoundSettings.GetVolume(SoundChannel.Player));
+            return;
+        }
+
+        if (isActive == true && IsShining == true)
+        {
+            fireSource.volume = SoundSettings.GetVolume(SoundChannel.Player);
+            fireSource.Play();
+        }
+        else
+        {
+            fireSource.Stop();
         }
     }
 

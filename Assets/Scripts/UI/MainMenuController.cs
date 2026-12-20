@@ -1,5 +1,5 @@
-using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -9,27 +9,26 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private GameObject profilePanel;
     [SerializeField] private DifficultyMenu difficultyPanel;
     [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameObject audioPanel;
 
     [SerializeField] private Button startButton;
+    [SerializeField] private Button optionsButton;
+    [SerializeField] private Button quitButton;
     [SerializeField] private Button backButton;
     [SerializeField] private Button difficultyBackButton;
-    [SerializeField] private Button quitButton;
-    [SerializeField] private Button optionsButton;
-    [SerializeField] private Button settingsAudioButton;
     [SerializeField] private Button settingsBackButton;
-    [SerializeField] private Button audioBackButton;
+
+    [SerializeField] private Button firstProfileButton;
+    [SerializeField] private Button difficultyConfirmButton;
+    [SerializeField] private Button firstSettingsTab;
 
     private void Awake()
     {
         startButton.onClick.AddListener(ShowProfiles);
+        optionsButton.onClick.AddListener(ShowSettings);
+        quitButton.onClick.AddListener(QuitGame);
         backButton.onClick.AddListener(ShowMain);
         difficultyBackButton.onClick.AddListener(ShowProfiles);
-        quitButton.onClick.AddListener(QuitGame);
-        optionsButton.onClick.AddListener(ShowSettings);
-        settingsAudioButton.onClick.AddListener(ShowAudio);
-        settingsBackButton.onClick.AddListener(ShowMain);
-        audioBackButton.onClick.AddListener(BackFromAudio);
+        settingsBackButton.onClick.AddListener(BackFromSettings);
     }
 
     private void OnEnable() => ProfileSlotUI.NewGameRequested += ShowDifficulty;
@@ -41,36 +40,34 @@ public class MainMenuController : MonoBehaviour
     {
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
-        if (audioPanel.activeSelf) BackFromAudio();
-        else if (settingsPanel.activeSelf) ShowMain();
+        if (settingsPanel.activeSelf) BackFromSettings();
         else if (difficultyPanel.gameObject.activeSelf) ShowProfiles();
         else if (profilePanel.activeSelf) ShowMain();
     }
 
-    private void ShowMain() => ShowPanel(mainPanel);
-    private void ShowProfiles() => ShowPanel(profilePanel);
-    private void ShowSettings() => ShowPanel(settingsPanel);
-    private void ShowAudio() => ShowPanel(audioPanel);
+    private void ShowMain() => ShowPanel(mainPanel, startButton);
+    private void ShowProfiles() => ShowPanel(profilePanel, firstProfileButton);
+    private void ShowSettings() => ShowPanel(settingsPanel, firstSettingsTab);
 
-    private void BackFromAudio()
+    private void BackFromSettings()
     {
         SoundSettings.Save();
-        ShowSettings();
+        ShowMain();
     }
 
     private void ShowDifficulty(int slot, string sceneName)
     {
         difficultyPanel.Open(slot, sceneName);
-        ShowPanel(difficultyPanel.gameObject);
+        ShowPanel(difficultyPanel.gameObject, difficultyConfirmButton);
     }
 
-    private void ShowPanel(GameObject panel)
+    private void ShowPanel(GameObject panel, Button selected)
     {
         mainPanel.SetActive(panel == mainPanel);
         profilePanel.SetActive(panel == profilePanel);
         difficultyPanel.gameObject.SetActive(panel == difficultyPanel.gameObject);
         settingsPanel.SetActive(panel == settingsPanel);
-        audioPanel.SetActive(panel == audioPanel);
+        EventSystem.current.SetSelectedGameObject(selected.gameObject);
     }
 
     private void QuitGame()

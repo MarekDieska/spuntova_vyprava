@@ -3125,7 +3125,7 @@ GameObject:
   - component: {fileID: 526517945446280664}
   - component: {fileID: 4671453272585718583}
   m_Layer: 5
-  m_Name: text_birds
+  m_Name: text_ambient
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3178,7 +3178,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BIRDS
+  m_text: AMBIENT SOUNDS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d3ad791a90e6a6e438c10c7404696fdb, type: 2}
   m_sharedMaterial: {fileID: -4700562412076103733, guid: d3ad791a90e6a6e438c10c7404696fdb, type: 2}
@@ -4139,7 +4139,7 @@ GameObject:
   - component: {fileID: 3791611233159255207}
   - component: {fileID: 7441223069401557603}
   m_Layer: 5
-  m_Name: slider_birds
+  m_Name: slider_ambient
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

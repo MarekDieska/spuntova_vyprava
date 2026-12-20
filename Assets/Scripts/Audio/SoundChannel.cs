@@ -2,6 +2,6 @@ public enum SoundChannel
 {
     Master,
     Player,
-    Birds,
+    Ambient,
     Music
 }

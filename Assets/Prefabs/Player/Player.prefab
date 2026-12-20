@@ -49,9 +49,9 @@ MonoBehaviour:
   m_ComponentVersion: 3
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.4
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 5
+  m_FalloffIntensity: 0.83
+  m_Color: {r: 1, g: 0.39880952, b: 0, a: 1}
+  m_Intensity: 6
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -72,9 +72,9 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
-  m_PointLightInnerAngle: 30
+  m_PointLightInnerAngle: 46.363636
   m_PointLightOuterAngle: 60
-  m_PointLightInnerRadius: 0.5
+  m_PointLightInnerRadius: 0.47
   m_PointLightOuterRadius: 5
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
@@ -349,7 +349,7 @@ MonoBehaviour:
   flickerSpeed: 20
   rotationOffset: -90
   stickDeadzone: 0.25
-  turnOnSound: {fileID: 8300000, guid: 2ef270f58ae040c9897e73840ad78872, type: 3}
+  fireSound: {fileID: 8300000, guid: 806ff80a1da58ce488140acfcb47df07, type: 3}
 --- !u!114 &128626697567198180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -610,7 +610,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GliderAbility
   turnSpeed: 180
   glideSpeed: 10
-  gliderVisual: {fileID: 0}
 --- !u!1 &5628656703077058150
 GameObject:
   m_ObjectHideFlags: 0
@@ -742,6 +741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   wallSlideSprite: {fileID: -9188889809458214858, guid: bc1992e69b71edb4eaa3958336080589, type: 3}
   jumpSprite: {fileID: 21300000, guid: 474bce5affa646548c694c04d5788da7, type: 3}
+  gliderSprite: {fileID: 21300000, guid: 61d254958ba36b34a9d0bc1338b410fe, type: 3}
 --- !u!1 &7385085162287916157
 GameObject:
   m_ObjectHideFlags: 0
