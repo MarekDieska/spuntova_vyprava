@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerAnimator : MonoBehaviour
 {
     [SerializeField] Sprite wallSlideSprite;
+    [SerializeField] Sprite jumpSprite;
     SpriteRenderer spriteRenderer;
     private Animator animator;
     private PlayerMovement playerMovement;
@@ -43,7 +44,7 @@ public class PlayerAnimator : MonoBehaviour
         UpdateAnimationParameters();
     }
 
-    // Runs after the Animator, otherwise it would overwrite the wall slide sprite
+    // Apply pose overrides after the Animator has set its sprite.
     void LateUpdate()
     {
         if (glider != null && glider.IsGliding)
@@ -57,6 +58,12 @@ public class PlayerAnimator : MonoBehaviour
             spriteRenderer.sprite = wallSlideSprite;
             SetFacingDirection(-playerMovement.SlideWall);
             return;
+        }
+
+        if (jumpSprite != null && playerMovement.isActiveAndEnabled &&
+            !playerMovement.IsGrounded && playerMovement.State == PlayerMovement.PlayerState.Normal)
+        {
+            spriteRenderer.sprite = jumpSprite;
         }
 
         HandleVisualFlipping();
