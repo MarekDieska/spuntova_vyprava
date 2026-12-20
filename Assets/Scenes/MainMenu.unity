@@ -2246,7 +2246,7 @@ MonoBehaviour:
   m_MinValue: 1
   m_MaxValue: 100
   m_WholeNumbers: 1
-  m_Value: 3
+  m_Value: 10
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -8891,7 +8891,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Recommended for a normal journey: 5 - 10'
+  m_text: 'Recommended for a normal journey: 10'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a3a5181d0979624f917b8c81bcd74f9, type: 2}
   m_sharedMaterial: {fileID: 301252001596893053, guid: 7a3a5181d0979624f917b8c81bcd74f9, type: 2}
