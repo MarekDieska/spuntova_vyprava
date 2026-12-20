@@ -340,6 +340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bcf38ad89033a64e89136a337aacdb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageExit
+  triggers: []
   boss: {fileID: 965422810}
   nextSceneName: Stage_2
   nextSavePointId: 3
@@ -348,6 +349,7 @@ MonoBehaviour:
     body: The wanderer set out on this journey to save his village and the forest
       from the darkness corrupting it. To aid him in this venture, he uses his magical
       lantern.
+  saveProgress: 1
 --- !u!61 &373879841
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -115124,7 +115126,7 @@ MonoBehaviour:
   - name: Medium
     sprite: {fileID: 21300000, guid: 37ed9a96a71c71f4f9c656fefd2bf212, type: 3}
     follow: 0.5
-    followY: 0.7
+    followY: 0.85
     y: -1.7
     z: 0
     scale: 0.75
@@ -115138,7 +115140,7 @@ MonoBehaviour:
   - name: Medium2
     sprite: {fileID: 21300000, guid: 79ef8ebaa109ed544916653862bf1a38, type: 3}
     follow: 0.5
-    followY: 0.7
+    followY: 0.9
     y: -1
     z: 0
     scale: 0.6
