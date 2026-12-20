@@ -311,6 +311,11 @@ MonoBehaviour:
   boss: {fileID: 965422810}
   nextSceneName: Stage_2
   nextSavePointId: 3
+  loadingScreenContent:
+    title: The Quest
+    body: The wanderer set out on this journey to save his village and the forest
+      from the darkness corrupting it. To aid him in this venture, he uses his magical
+      lantern.
 --- !u!61 &373879841
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3141,9 +3146,7 @@ MonoBehaviour:
   horizontalDistance: -13
   verticalSpeed: 0
   verticalDistance: 0
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 9
+  Velocity: {x: 0, y: 0}
 --- !u!61 &216613122160170156
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61696,9 +61699,7 @@ MonoBehaviour:
   horizontalDistance: 0
   verticalSpeed: 3.5
   verticalDistance: 4.5
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 9
+  Velocity: {x: 0, y: 0}
 --- !u!19719996 &4034453830033825887
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -114539,9 +114540,7 @@ MonoBehaviour:
   horizontalDistance: 0
   verticalSpeed: 5
   verticalDistance: 8.4
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 9
+  Velocity: {x: 0, y: 0}
 --- !u!114 &7217667702971563990
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -270431,6 +270431,15 @@ PrefabInstance:
       propertyPath: nextSavePointId
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: loadingScreenContent.body
+      value: The enemies blocking the wanderer's path are former forest dwellers
+        corrupted by the darkness. What could be the cause?
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: loadingScreenContent.title
+      value: Enemies
+      objectReference: {fileID: 0}
     - target: {fileID: 6901417566908390385, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
       propertyPath: m_Name
       value: StageExit
