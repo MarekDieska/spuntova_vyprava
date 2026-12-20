@@ -4997,7 +4997,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3214991975168409114, guid: cbb03a2afaae01f489c370fcefacd5e4, type: 3}
       propertyPath: ropeLength
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

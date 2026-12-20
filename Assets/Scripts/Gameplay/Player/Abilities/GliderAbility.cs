@@ -4,6 +4,7 @@ using UnityEngine;
 public class GliderAbility : MonoBehaviour
 {
     const float DownInputThreshold = 0.5f;
+    const float LyingAngle = -90f;
 
     [SerializeField] float turnSpeed = 180f;
     [SerializeField] float glideSpeed = 10f;
@@ -34,7 +35,7 @@ public class GliderAbility : MonoBehaviour
         bool stopPressed = input.GlidePressedThisFrame || input.JumpPressedThisFrame || input.VerticalInput < -DownInputThreshold;
         if (IsGliding && stopPressed)
         {
-            IsGliding = false;
+            StopGlide();
         }
         else if (input.GlidePressedThisFrame && CanGlide())
         {
@@ -46,13 +47,20 @@ public class GliderAbility : MonoBehaviour
     private void FixedUpdate()
     {
         if (IsGliding && !CanGlide())
-            IsGliding = false;
+            StopGlide();
         if (!IsGliding)
             return;
 
         float targetAngle = Mathf.Atan2(AimDirection.y, AimDirection.x) * Mathf.Rad2Deg;
         angle = Mathf.MoveTowardsAngle(angle, targetAngle, turnSpeed * Time.fixedDeltaTime);
         rb.linearVelocity = Quaternion.Euler(0f, 0f, angle) * Vector2.right * glideSpeed;
+        rb.rotation = targetAngle + LyingAngle;
+    }
+
+    private void StopGlide()
+    {
+        IsGliding = false;
+        rb.rotation = 0f;
     }
 
     private bool CanGlide()

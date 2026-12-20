@@ -4,8 +4,6 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimator : MonoBehaviour
 {
-    private const float GlideLyingAngle = -90f;
-
     [SerializeField] private Sprite wallSlideSprite;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -50,11 +48,9 @@ public class PlayerAnimator : MonoBehaviour
     {
         if (glider != null && glider.IsGliding)
         {
-            FaceGlideAim();
+            SetFacingDirection(glider.AimDirection.x < 0f ? -1f : 1f);
             return;
         }
-
-        transform.localRotation = Quaternion.identity;
 
         if (wallSlideSprite != null && playerMovement.IsWallSliding)
         {
@@ -108,13 +104,6 @@ public class PlayerAnimator : MonoBehaviour
             SetFacingDirection(-1f);
         }
     }
-    private void FaceGlideAim()
-    {
-        Vector2 aim = glider.AimDirection;
-        SetFacingDirection(aim.x < 0f ? -1f : 1f);
-        transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg + GlideLyingAngle);
-    }
-
     private void SetFacingDirection(float direction)
     {
         currentFacingDirection = direction;

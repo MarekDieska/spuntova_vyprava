@@ -4462,6 +4462,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3890171900496228231}
     m_Modifications:
+    - target: {fileID: 554228621038846675, guid: 7e9c0e9638a0a3d4ab41296891ad5422, type: 3}
+      propertyPath: horizontalDistance
+      value: -4
+      objectReference: {fileID: 0}
     - target: {fileID: 1490863693364799339, guid: 7e9c0e9638a0a3d4ab41296891ad5422, type: 3}
       propertyPath: m_Name
       value: MovingPlatform_02
@@ -21358,6 +21362,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3890171900496228231}
     m_Modifications:
+    - target: {fileID: 554228621038846675, guid: 7e9c0e9638a0a3d4ab41296891ad5422, type: 3}
+      propertyPath: horizontalDistance
+      value: -2
+      objectReference: {fileID: 0}
     - target: {fileID: 1490863693364799339, guid: 7e9c0e9638a0a3d4ab41296891ad5422, type: 3}
       propertyPath: m_Name
       value: MovingPlatform_01
