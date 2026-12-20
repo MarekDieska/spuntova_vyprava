@@ -8271,6 +8271,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca08c44fb2dd14ef0a3ff00fd60d0fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Gameplay.Player.PlayerMovement
+--- !u!20 &1000618647 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 6501384876212349735, guid: bfb78c8f0d380f949b0aacd3bfea1603, type: 3}
+  m_PrefabInstance: {fileID: 1429957320}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1005021866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12043,6 +12048,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6489697200805415876, guid: bfb78c8f0d380f949b0aacd3bfea1603, type: 3}
       propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7279561669195547424, guid: bfb78c8f0d380f949b0aacd3bfea1603, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7685884422861271021, guid: bfb78c8f0d380f949b0aacd3bfea1603, type: 3}
@@ -200771,16 +200780,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab68c5478a014734ca74f5cd74d36492, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  gameCamera: {fileID: 0}
+  gameCamera: {fileID: 1000618647}
   mat: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   layers:
   - name: VeryFar
     sprite: {fileID: 21300000, guid: 68295ddcdf2268742aec82b909a53bb5, type: 3}
     follow: 0.95
     followY: 1
-    y: -1.2
+    y: 143
     z: 0
-    scale: 1.1
+    scale: 1.3
     mirror: 0
     sortingLayer: Default
     sortingOrder: -90
@@ -200792,9 +200801,9 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: cdbc91db3c49caf4591caf0bc5d7c261, type: 3}
     follow: 0.8
     followY: 0.95
-    y: 0
+    y: 141.5
     z: 0
-    scale: 0.75
+    scale: 1.3
     mirror: 0
     sortingLayer: Default
     sortingOrder: -80
@@ -200806,9 +200815,9 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 6947c07a6345a4347b4e2964dbbba052, type: 3}
     follow: 0.65
     followY: 0.9
-    y: 0
+    y: 141.5
     z: 0
-    scale: 0.6
+    scale: 1.3
     mirror: 0
     sortingLayer: Default
     sortingOrder: -75
@@ -200820,9 +200829,9 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: c2d807631ea876f428b89c07c27597f8, type: 3}
     follow: 0.45
     followY: 0.85
-    y: 0
+    y: 141.5
     z: 0
-    scale: 0.75
+    scale: 1.3
     mirror: 0
     sortingLayer: Default
     sortingOrder: -65
