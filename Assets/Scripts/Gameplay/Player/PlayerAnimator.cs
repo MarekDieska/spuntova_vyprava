@@ -4,6 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimator : MonoBehaviour
 {
+    private const float GlideLyingAngle = -90f;
+
     [SerializeField] private Sprite wallSlideSprite;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -12,6 +14,7 @@ public class PlayerAnimator : MonoBehaviour
     private PlayerHealth playerHealth;
     private ConeLightAbility coneLight;
     private MovableLightAbility movableLight;
+    private GliderAbility glider;
     private float currentFacingDirection = 1f;
     private void Awake()
     {
@@ -22,6 +25,7 @@ public class PlayerAnimator : MonoBehaviour
         coneLight = GetComponentInParent<ConeLightAbility>();
         movableLight = GetComponentInParent<MovableLightAbility>();
         playerHealth = GetComponentInParent<PlayerHealth>();
+        glider = GetComponentInParent<GliderAbility>();
     }
     private void OnEnable()
     {
@@ -44,6 +48,14 @@ public class PlayerAnimator : MonoBehaviour
     // Runs after the Animator, otherwise it would overwrite the wall slide sprite
     private void LateUpdate()
     {
+        if (glider != null && glider.IsGliding)
+        {
+            FaceGlideAim();
+            return;
+        }
+
+        transform.localRotation = Quaternion.identity;
+
         if (wallSlideSprite != null && playerMovement.IsWallSliding)
         {
             spriteRenderer.sprite = wallSlideSprite;
@@ -96,6 +108,13 @@ public class PlayerAnimator : MonoBehaviour
             SetFacingDirection(-1f);
         }
     }
+    private void FaceGlideAim()
+    {
+        Vector2 aim = glider.AimDirection;
+        SetFacingDirection(aim.x < 0f ? -1f : 1f);
+        transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg + GlideLyingAngle);
+    }
+
     private void SetFacingDirection(float direction)
     {
         currentFacingDirection = direction;

@@ -98,19 +98,19 @@ public class AbilityUnlockUI : MonoBehaviour
         if ((abilities & AbilityType.Dash) == AbilityType.Dash)
         {
             names.Add(AbilitiesNames.DASH);
-            descriptions.Add("• <b>Dash:</b> Press Dash to burst horizontally across gaps or away from walls.");
+            descriptions.Add("• <b>Dash:</b> Press [SHIFT] to burst horizontally across gaps or away from walls.");
         }
 
         if ((abilities & AbilityType.GrapplingHook) == AbilityType.GrapplingHook)
         {
             names.Add(AbilitiesNames.GRAPPLING_HOOK);
-            descriptions.Add("• <b>Grappling Hook:</b> Latch onto anchor points to swing across chasms.");
+            descriptions.Add("• <b>Grappling Hook:</b> Latch onto anchor points using [RBUTTON] to swing across chasms.");
         }
 
         if ((abilities & AbilityType.Glide) == AbilityType.Glide)
         {
             names.Add(AbilitiesNames.GLIDE);
-            descriptions.Add("• <b>Glide:</b> Hold Jump in mid-air to slow your descent and ride updrafts.");
+            descriptions.Add("• <b>Glide:</b> Press [SPACE] in mid-air to fly toward the cursor. Press [SPACE], [JUMP] or [DOWN] to stop.");
         }
 
         description = string.Join("\n", descriptions);

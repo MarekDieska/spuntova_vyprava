@@ -13,6 +13,7 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private InputActionReference aimPositionAction;
     [SerializeField] private InputActionReference lightToggleAction;
     [SerializeField] private InputActionReference grappleAction;
+    [SerializeField] private InputActionReference glideAction;
 
     public float MoveInput { get; private set; }
     public float VerticalInput { get; private set; }
@@ -23,6 +24,7 @@ public class PlayerInput : MonoBehaviour
     public bool LightTogglePressedThisFrame { get; private set; }
     public Vector2 MouseScreenPosition { get; private set; }
     public bool GrapplePressedThisFrame { get; private set; }
+    public bool GlidePressedThisFrame { get; private set; }
 
     private void OnEnable()
     {
@@ -33,6 +35,7 @@ public class PlayerInput : MonoBehaviour
         if (aimPositionAction != null) aimPositionAction.action.Enable();
         if (lightToggleAction != null) lightToggleAction.action.Enable();
         if (grappleAction != null) grappleAction.action.Enable();
+        if (glideAction != null) glideAction.action.Enable();
     }
 
     private void OnDisable()
@@ -44,6 +47,7 @@ public class PlayerInput : MonoBehaviour
         if (aimPositionAction != null) aimPositionAction.action.Disable();
         if (lightToggleAction != null) lightToggleAction.action.Disable();
         if (grappleAction != null) grappleAction.action.Disable();
+        if (glideAction != null) glideAction.action.Disable();
     }
 
     private void Update()
@@ -64,5 +68,6 @@ public class PlayerInput : MonoBehaviour
         LightTogglePressedThisFrame = lightToggleAction.action.WasPressedThisFrame();
         MouseScreenPosition = aimPositionAction.action.ReadValue<Vector2>();
         GrapplePressedThisFrame = grappleAction.action.WasPerformedThisFrame();
+        GlidePressedThisFrame = glideAction != null && glideAction.action.WasPressedThisFrame();
     }
 }

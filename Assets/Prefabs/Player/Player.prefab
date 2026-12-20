@@ -171,6 +171,7 @@ GameObject:
   - component: {fileID: 6663173445588478787}
   - component: {fileID: 6582419003672511297}
   - component: {fileID: 8218851541499151135}
+  - component: {fileID: 4486189771793889042}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -323,6 +324,7 @@ MonoBehaviour:
   aimPositionAction: {fileID: 5443390769958738457, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   lightToggleAction: {fileID: -6312406963403879206, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   grappleAction: {fileID: -3638851820221904379, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  glideAction: {fileID: 6155991619436083729, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &6703987008649328812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,6 +370,7 @@ MonoBehaviour:
   maxSwingSpeed: 12
   releaseBoost: 0
   swingDamping: 2
+  pullLineDuration: 0.15
 --- !u!114 &2841430561966528460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -593,6 +596,21 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &4486189771793889042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4729375600981333781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d106fa948872b26449d58a1d18255ff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GliderAbility
+  turnSpeed: 180
+  glideSpeed: 10
+  gliderVisual: {fileID: 0}
 --- !u!1 &5628656703077058150
 GameObject:
   m_ObjectHideFlags: 0
