@@ -1444,8 +1444,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 1501621225}
   teleportToRespawn: 0
-  isSavePoint: 0
-  savePointId: 0
+  isSavePoint: 1
+  savePointId: 10
 --- !u!61 &134953644
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6168,8 +6168,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 1220115337}
   teleportToRespawn: 0
-  isSavePoint: 0
-  savePointId: 0
+  isSavePoint: 1
+  savePointId: 8
 --- !u!61 &706920882
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9096,7 +9096,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8618837167270241498, guid: 95dfe3ea764b9d148ab0884d95180c67, type: 3}
       propertyPath: savePointId
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8618837167270241498, guid: 95dfe3ea764b9d148ab0884d95180c67, type: 3}
       propertyPath: sectionBounds
@@ -74046,8 +74046,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 854394488}
   teleportToRespawn: 0
-  isSavePoint: 0
-  savePointId: 0
+  isSavePoint: 1
+  savePointId: 9
 --- !u!61 &1503771680
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -74496,8 +74496,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 404190241}
   teleportToRespawn: 0
-  isSavePoint: 0
-  savePointId: 0
+  isSavePoint: 1
+  savePointId: 11
 --- !u!61 &1566654488
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -282397,8 +282397,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 720232467}
   teleportToRespawn: 0
-  isSavePoint: 1
-  savePointId: 6
+  isSavePoint: 0
+  savePointId: 0
 --- !u!1 &8413000283400637630
 GameObject:
   m_ObjectHideFlags: 0

@@ -34743,7 +34743,7 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 4692686104555249855}
   teleportToRespawn: 0
-  isSavePoint: 1
+  isSavePoint: 0
   savePointId: 0
 --- !u!1 &1242438035362160349
 GameObject:
@@ -38038,8 +38038,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 2602959306927407816}
   teleportToRespawn: 0
-  isSavePoint: 0
-  savePointId: 0
+  isSavePoint: 1
+  savePointId: 1
 --- !u!114 &2085523325272781784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43609,8 +43609,8 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 5434648266164570620}
   teleportToRespawn: 0
-  isSavePoint: 1
-  savePointId: 1
+  isSavePoint: 0
+  savePointId: 0
 --- !u!1 &2356113291864698837
 GameObject:
   m_ObjectHideFlags: 0
@@ -78904,7 +78904,7 @@ MonoBehaviour:
   duration: 1
   nextRoomRespawnPoint: {fileID: 5775001348586120660}
   teleportToRespawn: 0
-  isSavePoint: 0
+  isSavePoint: 1
   savePointId: 0
 --- !u!1 &4761870021774411665
 GameObject:
