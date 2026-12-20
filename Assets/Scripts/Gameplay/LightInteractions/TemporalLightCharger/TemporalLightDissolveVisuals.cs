@@ -57,8 +57,6 @@ public class TemporalLightDissolveVisuals : MonoBehaviour
                 dissolveSound = Resources.Load<AudioClip>(DissolveSoundPath);
             }
             dissolveAudio = gameObject.AddComponent<AudioSource>();
-            dissolveAudio.playOnAwake = false;
-            dissolveAudio.spatialBlend = 0f;
         }
     }
 

@@ -14,7 +14,7 @@ public class BreakablePlatform : MonoBehaviour
     private BoxCollider2D boxCollider;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
-    private AudioSource slipAudio;
+    AudioSource slipAudio;
 
     private void Awake()
     {

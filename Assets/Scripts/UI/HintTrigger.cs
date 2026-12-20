@@ -63,8 +63,6 @@ public class HintTrigger : MonoBehaviour
 
             yield return null;
         }
-
-        group.alpha = 0;
         popup.SetActive(false);
     }
 }

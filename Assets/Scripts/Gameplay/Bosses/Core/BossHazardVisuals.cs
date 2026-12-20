@@ -74,23 +74,33 @@ public class BossHazardVisuals : MonoBehaviour
         ApplyProperties(currentDissolve, currentEdgeColor);
     }
 
-    private void HandleCharged(bool charged)
+    void HandleCharged(bool charged)
     {
-        if (!charged || isDissolvedState) return;
+        if (charged == false || isDissolvedState == true)
+        {
+            return;
+        }
 
         AudioSource readyAudio = GetComponent<AudioSource>();
         readyAudio.PlayOneShot(readyAudio.clip, SoundSettings.GetVolume(SoundChannel.Player));
 
-        if (transitionRoutine != null) StopCoroutine(transitionRoutine);
+        if (transitionRoutine != null)
+        {
+            StopCoroutine(transitionRoutine);
+        }
+
         transitionRoutine = StartCoroutine(FlashRoutine());
     }
 
-    private IEnumerator FlashRoutine()
+    IEnumerator FlashRoutine()
     {
-        for (float t = 0f; t < 1f; t += Time.deltaTime)
+        float t = 0f;
+
+        while (t < 1f)
         {
             ApplyProperties(currentDissolve, activeEdgeColor * Mathf.Lerp(4f, 1f, t));
             yield return null;
+            t = t + Time.deltaTime;
         }
 
         transitionRoutine = null;

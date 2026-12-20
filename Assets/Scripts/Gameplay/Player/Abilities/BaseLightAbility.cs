@@ -30,7 +30,13 @@ public abstract class BaseLightAbility : MonoBehaviour
     private float baseLightIntensity = 1f;
     private float flickerRandomValue;
 
-    public bool IsShining => isActiveAndEnabled && abilityLight != null && abilityLight.isActiveAndEnabled;
+    public bool IsShining
+    {
+        get
+        {
+            return isActiveAndEnabled && abilityLight != null && abilityLight.isActiveAndEnabled;
+        }
+    }
     public Vector2 AimDirection { get; protected set; }
 
     protected virtual void Awake()
@@ -83,7 +89,7 @@ public abstract class BaseLightAbility : MonoBehaviour
             currentEnergy = maxEnergy;
             isOverheated = false;
         }
-        bool wantsToUseLight = input.isActiveAndEnabled && input.LightHeld && !isOverheated;
+        bool wantsToUseLight = input.isActiveAndEnabled && input.LightHeld && isOverheated == false;
 
         if (wantsToUseLight && currentEnergy > 0f)
         {
@@ -112,7 +118,13 @@ public abstract class BaseLightAbility : MonoBehaviour
 
             if (!useUnlimitedEnergy && currentEnergy < maxEnergy)
             {
-                float rate = isOverheated ? rechargeRate * 1.125f : rechargeRate;
+                float rate = rechargeRate;
+
+                if (isOverheated == true)
+                {
+                    rate = rechargeRate * 1.125f;
+                }
+
                 currentEnergy = Mathf.Min(currentEnergy + rate * Time.deltaTime, maxEnergy);
 
                 if (isOverheated && currentEnergy >= minimumEnergyToRestart)
@@ -121,7 +133,6 @@ public abstract class BaseLightAbility : MonoBehaviour
                 }
             }
         }
-
 
         if (!Mathf.Approximately(currentEnergy, previousEnergy) || isOverheated != previousOverheated)
         {
@@ -186,8 +197,10 @@ public abstract class BaseLightAbility : MonoBehaviour
     {
         currentEnergy = maxEnergy;
         isOverheated = false;
-        if (isActiveAndEnabled)
-            OnEnergyChangedAction?.Invoke(currentEnergy, maxEnergy, lowEnergyThreshold, isOverheated);
+        if (isActiveAndEnabled == true && OnEnergyChangedAction != null)
+        {
+            OnEnergyChangedAction.Invoke(currentEnergy, maxEnergy, lowEnergyThreshold, isOverheated);
+        }
     }
 
     public float GetCurrentEnergy() => currentEnergy;

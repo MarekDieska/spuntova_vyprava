@@ -19,7 +19,7 @@ public class RemovableWall : MonoBehaviour
     private PlayerHealth player;
     private BoxCollider2D playerCollider;
     private bool waitingForPlayer;
-    private bool dissolved;
+    bool dissolved;
 
     private void Awake()
     {
@@ -35,10 +35,13 @@ public class RemovableWall : MonoBehaviour
 
     public void SetBlocking(bool blocking)
     {
-        if (dissolved == !blocking) return;
+        if (dissolved == (blocking == false))
+        {
+            return;
+        }
 
-        dissolved = !blocking;
-        if (blocking)
+        dissolved = blocking == false;
+        if (blocking == true)
         {
             SetSolid(true);
             RestoreCollision();

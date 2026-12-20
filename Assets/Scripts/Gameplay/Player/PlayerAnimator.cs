@@ -4,14 +4,14 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimator : MonoBehaviour
 {
-    [SerializeField] private Sprite wallSlideSprite;
-    private SpriteRenderer spriteRenderer;
+    [SerializeField] Sprite wallSlideSprite;
+    SpriteRenderer spriteRenderer;
     private Animator animator;
     private PlayerMovement playerMovement;
     private PlayerInput playerInput;
     private PlayerHealth playerHealth;
-    private ConeLightAbility coneLight;
-    private MovableLightAbility movableLight;
+    ConeLightAbility coneLight;
+    MovableLightAbility movableLight;
     private GliderAbility glider;
     private float currentFacingDirection = 1f;
     private void Awake()
@@ -44,7 +44,7 @@ public class PlayerAnimator : MonoBehaviour
     }
 
     // Runs after the Animator, otherwise it would overwrite the wall slide sprite
-    private void LateUpdate()
+    void LateUpdate()
     {
         if (glider != null && glider.IsGliding)
         {
@@ -76,7 +76,6 @@ public class PlayerAnimator : MonoBehaviour
         if (playerInput != null)
         {
             isLightActive = playerInput.LightHeld;
-
         }
 
         animator.SetBool(Anims.IS_MOVING, isMoving);

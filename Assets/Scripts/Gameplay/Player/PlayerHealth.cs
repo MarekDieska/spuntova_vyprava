@@ -30,7 +30,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
         damageAudio = gameObject.AddComponent<AudioSource>();
         damageAudio.playOnAwake = false;
-        damageAudio.spatialBlend = 0f;
         damageAudio.clip = Resources.Load<AudioClip>("Audio/DoubleHit");
         lightAbilities = GetComponents<BaseLightAbility>();
         grapple = GetComponent<GrappleAbility>();

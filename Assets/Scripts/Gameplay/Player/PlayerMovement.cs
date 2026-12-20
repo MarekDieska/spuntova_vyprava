@@ -235,7 +235,19 @@ public class PlayerMovement : MonoBehaviour
         if (!grounded && !onWall)
             canAirDash = false;
 
-        dashDirection = onWall ? -wall : (moveInput != 0f ? moveInput : Mathf.Sign(GetComponentInChildren<PlayerAnimator>().transform.localScale.x));
+        if (onWall)
+        {
+            dashDirection = -wall;
+        }
+        else if (moveInput != 0f)
+        {
+            dashDirection = moveInput;
+        }
+        else
+        {
+            dashDirection = Mathf.Sign(GetComponentInChildren<PlayerAnimator>().transform.localScale.x);
+        }
+
         isWallSliding = false;
         lastDashTime = Time.time;
         dashEndTime = Time.time + dashDuration;
@@ -271,15 +283,25 @@ public class PlayerMovement : MonoBehaviour
     void ApplyLeftBoundary()
     {
         if (float.IsNegativeInfinity(leftBoundary))
+        {
             return;
+        }
 
         float minX = leftBoundary + col.bounds.extents.x - transform.TransformVector(col.offset).x;
         Vector2 position = rb.position;
-        position.x = Mathf.Max(position.x, minX);
+        if (position.x < minX)
+        {
+            position.x = minX;
+        }
         rb.position = position;
 
         Vector2 currentVelocity = rb.linearVelocity;
-        currentVelocity.x = Mathf.Max(currentVelocity.x, (minX - position.x) / Time.fixedDeltaTime);
+        float minSpeed = (minX - position.x) / Time.fixedDeltaTime;
+
+        if (currentVelocity.x < minSpeed)
+        {
+            currentVelocity.x = minSpeed;
+        }
         rb.linearVelocity = currentVelocity;
     }
 
@@ -546,10 +568,14 @@ public class PlayerMovement : MonoBehaviour
     {
         Physics2D.BoxCast(center, size, 0f, direction, solidFilter, castHits, distance);
         RaycastHit2D nearest = default;
-        foreach (RaycastHit2D hit in castHits)
+        for (int i = 0; i < castHits.Count; i++)
         {
-            if (BlocksCast(hit, includeOneWay) && (!nearest || hit.distance < nearest.distance))
+            RaycastHit2D hit = castHits[i];
+
+            if (BlocksCast(hit, includeOneWay) == true && (nearest.collider == null || hit.distance < nearest.distance))
+            {
                 nearest = hit;
+            }
         }
         return nearest;
     }
@@ -568,10 +594,12 @@ public class PlayerMovement : MonoBehaviour
     bool Overlaps(Vector2 center, Vector2 size)
     {
         Physics2D.OverlapBox(center, size, 0f, solidFilter, overlapHits);
-        foreach (Collider2D hit in overlapHits)
+        for (int i = 0; i < overlapHits.Count; i++)
         {
-            if (IsGroundCollider(hit) && !IsOneWay(hit))
+            if (IsGroundCollider(overlapHits[i]) == true && IsOneWay(overlapHits[i]) == false)
+            {
                 return true;
+            }
         }
         return false;
     }

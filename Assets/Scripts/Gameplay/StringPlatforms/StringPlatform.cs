@@ -5,9 +5,9 @@ public class StringPlatform : MonoBehaviour
     [SerializeField] private float bounceHeight = 6f;
     [SerializeField] private float minTopNormal = 0.5f;
 
-    private AudioSource bounceAudio;
+    AudioSource bounceAudio;
 
-    private void Awake()
+    void Awake()
     {
         bounceAudio = gameObject.AddComponent<AudioSource>();
         bounceAudio.playOnAwake = false;
@@ -27,7 +27,10 @@ public class StringPlatform : MonoBehaviour
             {
                 player.Bounce(bounceHeight);
                 if (player.State == PlayerMovement.PlayerState.Normal)
+                {
                     bounceAudio.PlayOneShot(bounceAudio.clip, SoundSettings.GetVolume(SoundChannel.Player));
+                }
+
                 return;
             }
         }
