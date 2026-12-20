@@ -5,8 +5,9 @@ using UnityEngine;
 public class PlayerAnimator : MonoBehaviour
 {
     [SerializeField] Sprite wallSlideSprite;
-    [SerializeField] Sprite jumpSprite;
+    //[SerializeField] Sprite jumpSprite;
     [SerializeField] Sprite gliderSprite;
+    [SerializeField] float minLandingSpeed = 4f;
     SpriteRenderer spriteRenderer;
     private Animator animator;
     private PlayerMovement playerMovement;
@@ -30,14 +31,22 @@ public class PlayerAnimator : MonoBehaviour
     private void OnEnable()
     {
         playerHealth.OnDeathAction += TriggerDeath;
+        playerMovement.Landed += HandleLanded;
     }
     private void OnDisable()
     {
         playerHealth.OnDeathAction -= TriggerDeath;
+        playerMovement.Landed -= HandleLanded;
     }
     private void TriggerDeath()
     {
         animator.SetTrigger(Anims.DEATH);
+    }
+
+    private void HandleLanded(float fallSpeed)
+    {
+        if (fallSpeed < minLandingSpeed) return;
+        animator.SetTrigger(Anims.LAND);
     }
 
     private void Update()
@@ -65,11 +74,12 @@ public class PlayerAnimator : MonoBehaviour
             return;
         }
 
-        if (jumpSprite != null && playerMovement.isActiveAndEnabled &&
-            !playerMovement.IsGrounded && playerMovement.State == PlayerMovement.PlayerState.Normal)
-        {
-            spriteRenderer.sprite = jumpSprite;
-        }
+        // Old code using an AI generated sprite
+        // if (jumpSprite != null && playerMovement.isActiveAndEnabled &&
+        //     !playerMovement.IsGrounded && playerMovement.State == PlayerMovement.PlayerState.Normal)
+        // {
+        //     spriteRenderer.sprite = jumpSprite;
+        // }
 
         HandleVisualFlipping();
     }
@@ -92,6 +102,8 @@ public class PlayerAnimator : MonoBehaviour
 
         animator.SetBool(Anims.IS_MOVING, isMoving);
         animator.SetBool(Anims.IS_LIGHT, isLightActive);
+        animator.SetBool(Anims.IS_GROUNDED, playerMovement.IsGrounded);
+        animator.SetFloat(Anims.VELOCITY_Y, playerMovement.Velocity.y);
     }
     private void HandleVisualFlipping()
     {

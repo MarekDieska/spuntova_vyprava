@@ -18,6 +18,9 @@ public static class Anims
     public static readonly int IS_MOVING = Animator.StringToHash("IsMoving");
     public static readonly int IS_LIGHT = Animator.StringToHash("IsLight");
     public static readonly int DEATH = Animator.StringToHash("Death");
+    public static readonly int IS_GROUNDED = Animator.StringToHash("IsGrounded");
+    public static readonly int VELOCITY_Y = Animator.StringToHash("VelocityY");
+    public static readonly int LAND = Animator.StringToHash("Land");
 }
 
 // Names of the scenes loaded from code.
