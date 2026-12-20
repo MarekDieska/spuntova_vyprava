@@ -372,6 +372,7 @@ public class CameraController2D : MonoBehaviour
         background.transform.SetParent(transform, false);
         background.transform.localPosition = new Vector3(0f, 0f, 10f);
         caveBackground = background.AddComponent<SpriteRenderer>();
+        caveBackground.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Lit-Default"));
         caveBackground.sprite = Sprite.Create(texture, new Rect(0f, 0f, 1f, 2f), new Vector2(0.5f, 0.5f), 2f);
         caveBackground.sortingOrder = -50;
         caveBackground.color = Color.clear;
@@ -385,6 +386,11 @@ public class CameraController2D : MonoBehaviour
         }
 
         if (caveTrigger != null && caveTrigger.OverlapPoint(player))
+        {
+            inCave = true;
+        }
+
+        if (levelBounds != null && levelBounds.bounds.Intersects(fallZone.bounds) == false)
         {
             inCave = true;
         }

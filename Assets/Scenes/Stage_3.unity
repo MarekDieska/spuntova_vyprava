@@ -78617,8 +78617,16 @@ PrefabInstance:
         little lantern.
       objectReference: {fileID: 0}
     - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: loadingScreenContent.sound
+      value: 
+      objectReference: {fileID: 8300000, guid: e7c075ad1f5c1c346959fd70974ae810, type: 3}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
       propertyPath: loadingScreenContent.title
       value: Light Again!
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: loadingScreenContent.soundVolume
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6901417566908390385, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
       propertyPath: m_Name

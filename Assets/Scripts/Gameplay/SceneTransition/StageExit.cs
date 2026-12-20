@@ -5,6 +5,8 @@ public class LoadingScreenContent  // Optionally add specific content to the loa
 {
     public string title;
     [TextArea(3, 8)] public string body;
+    public AudioClip sound;
+    [Range(0f, 1f)] public float soundVolume = 1f;
 }
 
 public class StageExit : MonoBehaviour

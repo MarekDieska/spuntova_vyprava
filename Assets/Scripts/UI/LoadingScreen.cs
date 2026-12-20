@@ -28,6 +28,7 @@ public class LoadingScreen : MonoBehaviour {
     };
 
     private bool isLoading;
+    private AudioSource audioSource;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]  // AI suggestion
     private static void ResetStatics() => instance = null;
@@ -41,6 +42,7 @@ public class LoadingScreen : MonoBehaviour {
         }
         instance = this;
         DontDestroyOnLoad(gameObject);  // Use the same LoadingScreen instance throughout every load
+        audioSource = gameObject.AddComponent<AudioSource>();
     }
 
     public static bool IsLoading => instance != null && instance.isLoading;
@@ -75,6 +77,8 @@ public class LoadingScreen : MonoBehaviour {
         {
             titleText.text = content.title;
             bodyText.text = content.body;
+            if (content.sound != null)
+                audioSource.PlayOneShot(content.sound, content.soundVolume * SoundSettings.GetVolume(SoundChannel.Music));
         }
         yield return Fade(1f);
         Time.timeScale = 0f;  // Freeze the scene so nothing can happen when loading
