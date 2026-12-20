@@ -360,6 +360,7 @@ public class CameraController2D : MonoBehaviour
         cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, desired, ref sizeVelocity, smoothTime);
     }
 
+    /* Tato funkcia bola generovana AI, išlo o velmi malu bezvyznamnu kozmeticku upravu, ktora meni len jeden usek v hre, kde som myslel ze to pomoze atmosfere*/
     void CreateCaveBackground()
     {
         Texture2D texture = new Texture2D(1, 2);
@@ -378,6 +379,7 @@ public class CameraController2D : MonoBehaviour
         caveBackground.color = Color.clear;
     }
 
+    /* Tato funkcia bola generovana AI, išlo o velmi malu bezvyznamnu kozmeticku upravu, ktora meni len jeden usek v hre, kde som myslel ze to pomoze atmosfere*/
     void UpdateCave(Vector2 player)
     {
         if (caveBackground == null)
