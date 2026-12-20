@@ -5,20 +5,20 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     public event Action<int, int, int> OnHealthChangedAction; //<current, max, deltaChange>
     public event Action OnDeathAction;
-    [SerializeField] private int maxHp = 3;
+    [SerializeField] int maxHp = 3;
 
-    private int currentHp;
-    private bool isInvincible = false;
-    private Vector2 currentRespawnPosition;
-    private CameraController2D cameraController;
-    private PlayerInput playerInput;
-    private PlayerMovement playerMovement;
-    private Rigidbody2D rb;
-    private AudioSource damageAudio;
-    private BaseLightAbility[] lightAbilities;
-    private GrappleAbility grapple;
+    int currentHp;
+    bool isInvincible = false;
+    Vector2 currentRespawnPosition;
+    CameraController2D cameraController;
+    PlayerInput playerInput;
+    PlayerMovement playerMovement;
+    Rigidbody2D rb;
+    AudioSource damageAudio;
+    BaseLightAbility[] lightAbilities;
+    GrappleAbility grapple;
 
-    private void Awake()
+    void Awake()
     {
         currentHp = maxHp;
         if (Camera.main != null)
@@ -35,52 +35,85 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         lightAbilities = GetComponents<BaseLightAbility>();
         grapple = GetComponent<GrappleAbility>();
     }
-    private void Start()
+
+    void Start()
     {
-        OnHealthChangedAction?.Invoke(currentHp, maxHp, 0);
+        if (OnHealthChangedAction != null)
+        {
+            OnHealthChangedAction.Invoke(currentHp, maxHp, 0);
+        }
         currentRespawnPosition = transform.position;
     }
+
     public void TakeDamage(int amount)
     {
-        if (isInvincible || currentHp <= 0) return;
+        if (isInvincible == true || currentHp <= 0)
+        {
+            return;
+        }
 
-        currentHp = Mathf.Max(0, currentHp - amount);
+        currentHp = currentHp - amount;
+        if (currentHp < 0)
+        {
+            currentHp = 0;
+        }
+
         if (amount > 0 && damageAudio.clip != null)
+        {
             damageAudio.PlayOneShot(damageAudio.clip, 1.2f * SoundSettings.GetVolume(SoundChannel.Player));
+        }
 
-        OnHealthChangedAction?.Invoke(currentHp, maxHp, amount);
+        if (OnHealthChangedAction != null)
+        {
+            OnHealthChangedAction.Invoke(currentHp, maxHp, amount);
+        }
+
         if (currentHp == 0)
         {
-            OnDeathAction?.Invoke();
             HandleDeath();
         }
     }
-    private void HandleDeath()
+
+    void HandleDeath()
     {
-        if (grapple != null) grapple.Detach();
+        if (grapple != null)
+        {
+            grapple.Detach();
+        }
         SetPlayerControlEnabled(false);
         RefillLightEnergy();
-        OnDeathAction?.Invoke();
+
+        if (OnDeathAction != null)
+        {
+            OnDeathAction.Invoke();
+        }
     }
-    private void SetPlayerControlEnabled(bool enabled)
+
+    void SetPlayerControlEnabled(bool state)
     {
-        playerInput.enabled = enabled;
-        playerMovement.enabled = enabled;
+        playerInput.enabled = state;
+        playerMovement.enabled = state;
 
         rb.linearVelocity = Vector2.zero;
-        rb.simulated = enabled;
+        rb.simulated = state;
     }
+
     public void SetInvincible(bool state)
     {
         isInvincible = state;
     }
+
     public void SetRespawnPoint(Vector2 newPosition)
     {
         currentRespawnPosition = newPosition;
     }
+
     public void Respawn()
     {
-        if (grapple != null) grapple.Detach();
+        if (grapple != null)
+        {
+            grapple.Detach();
+        }
         transform.position = currentRespawnPosition;
         ResetRespawnObjects();
         if (cameraController != null)
@@ -88,11 +121,15 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             cameraController.RespawnTransition();
         }
     }
+
     public void RespawnAfterDeath()
     {
         currentHp = maxHp;
         isInvincible = false;
-        OnHealthChangedAction?.Invoke(currentHp, maxHp, 0);
+        if (OnHealthChangedAction != null)
+        {
+            OnHealthChangedAction.Invoke(currentHp, maxHp, 0);
+        }
 
         transform.position = currentRespawnPosition;
         ResetRespawnObjects();
@@ -104,43 +141,54 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         }
     }
 
-    private void ResetRespawnObjects()
+    void ResetRespawnObjects()
     {
         RefillLightEnergy();
 
-        foreach (var charger in FindObjectsByType<TemporalLightCharger>(
-            FindObjectsInactive.Include, FindObjectsSortMode.None))
+        TemporalLightCharger[] chargers = FindObjectsByType<TemporalLightCharger>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        for (int i = 0; i < chargers.Length; i++)
         {
-            charger.ResetCharger();
+            chargers[i].ResetCharger();
         }
 
-        foreach (var platform in FindObjectsByType<BreakablePlatform>(
-            FindObjectsInactive.Include, FindObjectsSortMode.None))
+        BreakablePlatform[] platforms = FindObjectsByType<BreakablePlatform>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        for (int i = 0; i < platforms.Length; i++)
         {
-            platform.ResetPlatform();
+            platforms[i].ResetPlatform();
         }
 
-        foreach (var point in FindObjectsByType<GrapplePoint>(
-            FindObjectsInactive.Include, FindObjectsSortMode.None))
+        GrapplePoint[] points = FindObjectsByType<GrapplePoint>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        for (int i = 0; i < points.Length; i++)
         {
-            point.ResetPosition();
+            points[i].ResetPosition();
         }
     }
 
-    private void RefillLightEnergy()
+    void RefillLightEnergy()
     {
-        foreach (var ability in lightAbilities)
-            ability.RefillEnergy();
+        for (int i = 0; i < lightAbilities.Length; i++)
+        {
+            lightAbilities[i].RefillEnergy();
+        }
     }
 
     public void SetMaxHealth(int newHp)
     {
         maxHp = newHp;
         currentHp = maxHp;
-        OnHealthChangedAction?.Invoke(currentHp, maxHp, 0);
+        if (OnHealthChangedAction != null)
+        {
+            OnHealthChangedAction.Invoke(currentHp, maxHp, 0);
+        }
     }
 
-    [SerializeField] private int hpAdjust = 1;
+    [SerializeField] int hpAdjust = 1;
     //SIMULATE DIFFUCULTY CHANGE IF WORKS
     [ContextMenu("Trigger Max Health Adjustment")]
     public void ChangeHealth() => SetMaxHealth(hpAdjust);

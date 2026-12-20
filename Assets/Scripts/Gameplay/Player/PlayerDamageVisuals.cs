@@ -2,26 +2,34 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Effects after the player takes damage: red corners, camera shake and blinking during invincibility.
 [RequireComponent(typeof(PlayerHealth))]
 public class PlayerDamageVisuals : MonoBehaviour
 {
     [Header("Invincibility Settings")]
-    [SerializeField] private float iFrameDuration = 1.5f;
-    [SerializeField] private float blinkInterval = 0.1f;
+    [SerializeField] float iFrameDuration = 1.5f;
+    [SerializeField] float blinkInterval = 0.1f;
 
-    private SpriteRenderer sr;
-    private PlayerHealth health;
-    private CameraController2D cameraController;
-    private RawImage damageOverlay;
-    private Texture2D cornerTexture;
-    private float damageFlash;
+    SpriteRenderer sr;
+    PlayerHealth health;
+    CameraController2D cameraController;
+    RawImage damageOverlay;
+    Texture2D cornerTexture;
+    float damageFlash;
 
-    private void Awake()
+    void Awake()
     {
         sr = GetComponentInChildren<SpriteRenderer>();
         health = GetComponent<PlayerHealth>();
-        cameraController = Camera.main != null ? Camera.main.GetComponent<CameraController2D>() : FindFirstObjectByType<CameraController2D>();
+
+        if (Camera.main != null)
+        {
+            cameraController = Camera.main.GetComponent<CameraController2D>();
+        }
+        else
+        {
+            cameraController = FindFirstObjectByType<CameraController2D>();
+        }
+
         GameObject canvasObject = new GameObject("Damage Overlay", typeof(Canvas));
         canvasObject.transform.SetParent(transform, false);
         Canvas canvas = canvasObject.GetComponent<Canvas>();
@@ -41,7 +49,6 @@ public class PlayerDamageVisuals : MonoBehaviour
         {
             for (int x = 0; x < 128; x++)
             {
-                // Distance from the center (0) to the edge (1), multiplying both axes leaves only the corners red
                 float edgeX = Mathf.Abs(x / 127f * 2f - 1f);
                 float edgeY = Mathf.Abs(y / 127f * 2f - 1f);
                 cornerTexture.SetPixel(x, y, new Color(1f, 0f, 0f, Mathf.Pow(edgeX * edgeY, 1.4f)));
@@ -52,26 +59,35 @@ public class PlayerDamageVisuals : MonoBehaviour
         damageOverlay.color = Color.clear;
     }
 
-    private void OnEnable() => health.OnHealthChangedAction += HandleHealthChanged;
-    private void OnDisable()
+    void OnEnable()
+    {
+        health.OnHealthChangedAction += HandleHealthChanged;
+    }
+
+    void OnDisable()
     {
         health.OnHealthChangedAction -= HandleHealthChanged;
         damageFlash = 0f;
         damageOverlay.color = Color.clear;
     }
 
-    private void Update()
+    void Update()
     {
         damageOverlay.color = new Color(1f, 1f, 1f, damageFlash * 0.95f);
-        damageFlash = Mathf.MoveTowards(damageFlash, 0f, Time.deltaTime / 0.15f);
+        damageFlash = damageFlash - Time.deltaTime / 0.15f;
+
+        if (damageFlash < 0f)
+        {
+            damageFlash = 0f;
+        }
     }
 
-    private void OnDestroy()
+    void OnDestroy()
     {
         Destroy(cornerTexture);
     }
 
-    private void HandleHealthChanged(int currentHp, int maxHp, int amount)
+    void HandleHealthChanged(int currentHp, int maxHp, int amount)
     {
         if (amount > 0)
         {
@@ -88,14 +104,22 @@ public class PlayerDamageVisuals : MonoBehaviour
         }
     }
 
-    private IEnumerator InvincibilityRoutine()
+    IEnumerator InvincibilityRoutine()
     {
         health.SetInvincible(true);
 
         float elapsed = 0f;
         while (elapsed < iFrameDuration)
         {
-            sr.enabled = !sr.enabled;
+            if (sr.enabled == true)
+            {
+                sr.enabled = false;
+            }
+            else
+            {
+                sr.enabled = true;
+            }
+
             yield return new WaitForSeconds(blinkInterval);
             elapsed += blinkInterval;
         }

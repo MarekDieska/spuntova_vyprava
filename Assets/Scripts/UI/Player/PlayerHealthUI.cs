@@ -4,30 +4,33 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Shows the player's health as hearts and animates the lost ones.
 public class PlayerHealthUI : MonoBehaviour
 {
-    [SerializeField] private PlayerHealth targetHealth;
-    [SerializeField] private GameObject heartPrefab;
-    [SerializeField] private Transform heartContainer;
-    [SerializeField] private Sprite fullHeart;
-    [SerializeField] private Sprite emptyHeart;
+    [SerializeField] PlayerHealth targetHealth;
+    [SerializeField] GameObject heartPrefab;
+    [SerializeField] Transform heartContainer;
+    [SerializeField] Sprite fullHeart;
+    [SerializeField] Sprite emptyHeart;
 
     [Header("Compact heart display")]
-    [SerializeField] private int compactThreshold = 10;  // above this, max HP will show the number of remaining hearts instead of drawing individual heart icons
-    [SerializeField] private GameObject compactGroup;
-    [SerializeField] private TMP_Text compactCountText;
-    [SerializeField] private Image compactHeart;
+    [SerializeField] int compactThreshold = 10;
+    [SerializeField] GameObject compactGroup;
+    [SerializeField] TMP_Text compactCountText;
+    [SerializeField] Image compactHeart;
 
-    private List<Image> spawnedHearts = new();
+    List<Image> spawnedHearts = new List<Image>();
 
-    private const float PunchScale = 0.4f;
-    private const float ShakeAngle = 15f;
-    private const float ShakeSpeed = 50f;
-    private const float LoseAnimDuration = 0.35f;
+    const float PunchScale = 0.4f;
+    const float ShakeAngle = 15f;
+    const float ShakeSpeed = 50f;
+    const float LoseAnimDuration = 0.35f;
 
-    private void OnEnable() => targetHealth.OnHealthChangedAction += UpdateHearts;
-    private void OnDisable()
+    void OnEnable()
+    {
+        targetHealth.OnHealthChangedAction += UpdateHearts;
+    }
+
+    void OnDisable()
     {
         targetHealth.OnHealthChangedAction -= UpdateHearts;
         for (int i = 0; i < spawnedHearts.Count; i++)
@@ -37,7 +40,7 @@ public class PlayerHealthUI : MonoBehaviour
         ResetHeart(compactHeart);
     }
 
-    private void UpdateHearts(int currentHp, int maxHp, int delta)
+    void UpdateHearts(int currentHp, int maxHp, int delta)
     {
         bool compact = compactGroup != null && maxHp > compactThreshold;
         if (compactGroup != null) compactGroup.SetActive(compact);
@@ -46,7 +49,7 @@ public class PlayerHealthUI : MonoBehaviour
         if (compact)
         {
             ClearHearts();
-            compactCountText.text = $"{currentHp}";
+            compactCountText.text = currentHp.ToString();
             if (delta > 0)
             {
                 StartCoroutine(LoseHeartRoutine(compactHeart));
@@ -54,14 +57,12 @@ public class PlayerHealthUI : MonoBehaviour
             return;
         }
 
-        // Add hearts if maxHp increased
         while (spawnedHearts.Count < maxHp)
         {
             GameObject newHeart = Instantiate(heartPrefab, heartContainer);
             spawnedHearts.Add(newHeart.GetComponent<Image>());
         }
 
-        // Remove hearts if maxHp decreased
         while (spawnedHearts.Count > maxHp)
         {
             int lastIndex = spawnedHearts.Count - 1;
@@ -70,43 +71,51 @@ public class PlayerHealthUI : MonoBehaviour
         }
         for (int i = 0; i < spawnedHearts.Count; i++)
         {
-            spawnedHearts[i].sprite = i < currentHp ? fullHeart : emptyHeart;
+            if (i < currentHp)
+            {
+                spawnedHearts[i].sprite = fullHeart;
+            }
+            else
+            {
+                spawnedHearts[i].sprite = emptyHeart;
+            }
         }
-        // Positive delta means damage, so these are the hearts that were just lost
         for (int i = currentHp; i < currentHp + delta && i < spawnedHearts.Count; i++)
         {
             StartCoroutine(LoseHeartRoutine(spawnedHearts[i]));
         }
     }
 
-    private void ClearHearts()
+    void ClearHearts()
     {
-        foreach (Image heart in spawnedHearts)
+        for (int i = 0; i < spawnedHearts.Count; i++)
         {
-            Destroy(heart.gameObject);
+            Destroy(spawnedHearts[i].gameObject);
         }
         spawnedHearts.Clear();
     }
 
-    private IEnumerator LoseHeartRoutine(Image heart)
+    IEnumerator LoseHeartRoutine(Image heart)
     {
-        for (float time = 0f; time < LoseAnimDuration; time += Time.unscaledDeltaTime)
-        {
-            if (heart == null)
-            {
-                yield break;
-            }
+        float time = 0f;
 
+        while (time < LoseAnimDuration && heart != null)
+        {
             float wave = Mathf.Sin(time / LoseAnimDuration * Mathf.PI);
-            heart.transform.localScale = Vector3.one * (1f + PunchScale * wave);
-            heart.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(time * ShakeSpeed) * ShakeAngle * wave);
+            float scale = 1f + PunchScale * wave;
+            float angle = Mathf.Sin(time * ShakeSpeed) * ShakeAngle * wave;
+
+            heart.transform.localScale = new Vector3(scale, scale, scale);
+            heart.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+
+            time = time + Time.unscaledDeltaTime;
             yield return null;
         }
 
         ResetHeart(heart);
     }
 
-    private void ResetHeart(Image heart)
+    void ResetHeart(Image heart)
     {
         if (heart == null)
         {

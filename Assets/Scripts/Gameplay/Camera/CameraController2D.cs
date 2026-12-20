@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Camera))]
 public class CameraController2D : MonoBehaviour
@@ -33,6 +32,7 @@ public class CameraController2D : MonoBehaviour
     [SerializeField] BoxCollider2D caveTrigger;
     [SerializeField] Sprite caveImage;
 
+    const float ShakeDuration = 0.2f;
     const float MoveThreshold = 1f;
     const float TurnDelay = 0.15f;
     const float FallSmoothTime = 0.2f;
@@ -64,18 +64,39 @@ public class CameraController2D : MonoBehaviour
     SpriteRenderer caveBackground;
     bool inCave;
 
-    public BoxCollider2D LevelBounds => levelBounds;
-    public float SectionChangeProgress => transitionDuration > 0f
-        ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(transitionTime / transitionDuration))
-        : 1f;
+    public BoxCollider2D LevelBounds
+    {
+        get
+        {
+            return levelBounds;
+        }
+    }
 
-    void Reset() => target = FindAnyObjectByType<PlayerMovement>();
+    public float SectionChangeProgress
+    {
+        get
+        {
+            if (transitionDuration > 0f)
+            {
+                return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(transitionTime / transitionDuration));
+            }
+
+            return 1f;
+        }
+    }
+
+    void Reset()
+    {
+        target = FindAnyObjectByType<PlayerMovement>();
+    }
 
     void Awake()
     {
         cam = GetComponent<Camera>();
         if (levelBounds != null)
+        {
             levelBounds.isTrigger = true;
+        }
         swooshAudio = gameObject.AddComponent<AudioSource>();
         swooshAudio.playOnAwake = false;
         swooshAudio.clip = Resources.Load<AudioClip>(SwooshSoundPath);
@@ -89,7 +110,9 @@ public class CameraController2D : MonoBehaviour
     void Start()
     {
         if (target == null)
+        {
             target = FindAnyObjectByType<PlayerMovement>();
+        }
         if (target == null)
         {
             Debug.LogError("CameraController2D has no PlayerController2D to follow.", this);
@@ -106,22 +129,30 @@ public class CameraController2D : MonoBehaviour
         shakeOffset = Vector3.zero;
         UnlockHorizontalMovement();
         if (target == null || cam == null)
+        {
             return;
+        }
 
         Vector2 player = target.transform.position;
-        anchorY = peakY = player.y;
+        anchorY = player.y;
+        peakY = player.y;
         lookAheadX = facing * lookAhead;
-        lookAheadVelocity = sizeVelocity = fallWeight = turnTimer = 0f;
+        lookAheadVelocity = 0f;
+        sizeVelocity = 0f;
+        fallWeight = 0f;
+        turnTimer = 0f;
         followVelocity = Vector2.zero;
-        transitionTime = transitionDuration = 0f;
+        transitionTime = 0f;
+        transitionDuration = 0f;
 
-        cam.orthographicSize = Mathf.Min(BaseSize(player), MaxSizeInBounds());
+        cam.orthographicSize = Mathf.Min(size, MaxSizeInBounds());
         transform.position = ClampToBounds(DesiredPosition(player));
     }
 
     public void RespawnTransition()
     {
-        anchorY = peakY = target.transform.position.y;
+        anchorY = target.transform.position.y;
+        peakY = target.transform.position.y;
         fallWeight = 0f;
         ChangeSection(levelBounds, 0.5f);
     }
@@ -144,7 +175,7 @@ public class CameraController2D : MonoBehaviour
             target.SetLeftBoundary(levelBounds.bounds.min.x);
         }
 
-        if (duration > 0f && body != null && !horizontalLocked)
+        if (duration > 0f && body != null && horizontalLocked == false)
         {
             wasHorizontalFrozen = (body.constraints & RigidbodyConstraints2D.FreezePositionX) != 0;
             body.constraints |= RigidbodyConstraints2D.FreezePositionX;
@@ -163,16 +194,23 @@ public class CameraController2D : MonoBehaviour
 
     public void Shake()
     {
-        shakeTime = 0.2f;
+        shakeTime = ShakeDuration;
     }
 
     void ApplyShake()
     {
-        float strength = shakeTime / 0.2f;
+        float strength = shakeTime / ShakeDuration;
         float phase = (1f - strength) * Mathf.PI;
-        shakeOffset = new Vector3(Mathf.Cos(phase * 6f), Mathf.Sin(phase * 8f) * 0.6f, 0f)
-            * (cam.orthographicSize * 0.03f * strength);
-        shakeTime = Mathf.Max(0f, shakeTime - Time.deltaTime);
+        float shakeSize = cam.orthographicSize * 0.03f * strength;
+
+        shakeOffset = new Vector3(Mathf.Cos(phase * 6f) * shakeSize, Mathf.Sin(phase * 8f) * 0.6f * shakeSize, 0f);
+        shakeTime = shakeTime - Time.deltaTime;
+
+        if (shakeTime < 0f)
+        {
+            shakeTime = 0f;
+        }
+
         transform.position += shakeOffset;
     }
 
@@ -180,7 +218,7 @@ public class CameraController2D : MonoBehaviour
     {
         if (horizontalLocked && body != null)
         {
-            if (!wasHorizontalFrozen)
+            if (wasHorizontalFrozen == false)
             {
                 body.constraints &= ~RigidbodyConstraints2D.FreezePositionX;
             }
@@ -194,7 +232,9 @@ public class CameraController2D : MonoBehaviour
         shakeOffset = Vector3.zero;
         float dt = Time.deltaTime;
         if (target == null || dt <= 0f)
+        {
             return;
+        }
 
         Vector2 player = target.transform.position;
         Vector2 velocity = body.linearVelocity;
@@ -207,8 +247,8 @@ public class CameraController2D : MonoBehaviour
 
         if (transitionTime < transitionDuration)
         {
-            transitionTime += dt;
-            float progress = Mathf.Clamp01(transitionTime / transitionDuration);
+            transitionTime = transitionTime + dt;
+            float progress = transitionTime / transitionDuration;
             float smoothProgress = Mathf.SmoothStep(0f, 1f, progress);
             Vector3 destination = ClampToBounds(DesiredPosition(player));
 
@@ -250,15 +290,35 @@ public class CameraController2D : MonoBehaviour
 
     void UpdateLookAhead(float velocityX, float dt)
     {
-        float direction = Mathf.Abs(velocityX) > MoveThreshold ? Mathf.Sign(velocityX) : facing;
-        turnTimer = direction != facing ? turnTimer + dt : 0f;
+        float direction = facing;
+
+        if (Mathf.Abs(velocityX) > MoveThreshold)
+        {
+            direction = Mathf.Sign(velocityX);
+        }
+
+        if (direction != facing)
+        {
+            turnTimer = turnTimer + dt;
+        }
+        else
+        {
+            turnTimer = 0f;
+        }
+
         if (turnTimer >= TurnDelay)
         {
             facing = direction;
             turnTimer = 0f;
         }
 
-        float desired = target.IsWallSliding ? 0f : facing * lookAhead;
+        float desired = facing * lookAhead;
+
+        if (target.IsWallSliding)
+        {
+            desired = 0f;
+        }
+
         lookAheadX = Mathf.SmoothDamp(lookAheadX, desired, ref lookAheadVelocity, lookAheadSmoothTime);
     }
 
@@ -268,7 +328,16 @@ public class CameraController2D : MonoBehaviour
         float desired = Mathf.InverseLerp(longFallDistance * 0.3f, longFallDistance, fallen);
         float speed = Mathf.InverseLerp(4f, 14f, -velocityY);
         float screen = Mathf.InverseLerp(0.1f, safeArea, (transform.position.y - player.y) / cam.orthographicSize);
-        desired = velocityY < 0f && !target.IsGrounded ? Mathf.Max(desired, Mathf.Max(speed * 0.7f, screen)) : 0f;
+
+        if (velocityY < 0f && target.IsGrounded == false)
+        {
+            desired = Mathf.Max(desired, Mathf.Max(speed * 0.7f, screen));
+        }
+        else
+        {
+            desired = 0f;
+        }
+
         fallWeight = Mathf.MoveTowards(fallWeight, desired, dt / FallBlendTime);
     }
 
@@ -280,8 +349,14 @@ public class CameraController2D : MonoBehaviour
         {
             zoomOut = Mathf.Max(zoomOut, 0.45f);
         }
-        float desired = Mathf.Min(BaseSize(player) * (1f + zoomOut), MaxSizeInBounds());
-        float smoothTime = desired > cam.orthographicSize ? zoomOutTime : zoomInTime;
+        float desired = Mathf.Min(size * (1f + zoomOut), MaxSizeInBounds());
+        float smoothTime = zoomInTime;
+
+        if (desired > cam.orthographicSize)
+        {
+            smoothTime = zoomOutTime;
+        }
+
         cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, desired, ref sizeVelocity, smoothTime);
     }
 
@@ -314,15 +389,13 @@ public class CameraController2D : MonoBehaviour
             inCave = true;
         }
 
-        float alpha;
-        if (inCave)
-        {
-            alpha = 1f;
-        }
-        else
+        float alpha = 1f;
+
+        if (inCave == false)
         {
             alpha = Mathf.InverseLerp(fallZone.bounds.max.y, fallZone.bounds.center.y, player.y);
         }
+
         caveBackground.color = new Color(1f, 1f, 1f, alpha);
 
         float height = cam.orthographicSize * 2f + 1f;
@@ -375,15 +448,12 @@ public class CameraController2D : MonoBehaviour
         return new Vector3(x, y, transform.position.z);
     }
 
-    float BaseSize(Vector2 player)
-    {
-        return size;
-    }
-
     float MaxSizeInBounds()
     {
         if (levelBounds == null)
+        {
             return float.PositiveInfinity;
+        }
 
         Bounds b = levelBounds.bounds;
         return Mathf.Min(b.extents.y, b.extents.x / cam.aspect);
@@ -392,7 +462,9 @@ public class CameraController2D : MonoBehaviour
     Vector3 ClampToBounds(Vector3 position)
     {
         if (levelBounds == null)
+        {
             return position;
+        }
 
         Bounds b = levelBounds.bounds;
         float halfHeight = cam.orthographicSize;
@@ -402,8 +474,16 @@ public class CameraController2D : MonoBehaviour
         return position;
     }
 
-    static float ClampAxis(float value, float min, float max) =>
-        min > max ? (min + max) * 0.5f : Mathf.Clamp(value, min, max);
+    static float ClampAxis(float value, float min, float max)
+    {
+        if (min > max)
+        {
+            return (min + max) * 0.5f;
+        }
+
+        return Mathf.Clamp(value, min, max);
+    }
+
     public void SetBaseSize(float newSize)
     {
         size = Mathf.Max(0.1f, newSize);
