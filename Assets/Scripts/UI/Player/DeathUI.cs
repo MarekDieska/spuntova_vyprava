@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -47,6 +48,8 @@ public class DeathUI : MonoBehaviour
     {
         if (deathPanel != null)
             deathPanel.SetActive(true);
+        if (respawnButton != null)
+            EventSystem.current.SetSelectedGameObject(respawnButton.gameObject);
         Time.timeScale = 0f;  // freeze time while the death panel is open
     }
 

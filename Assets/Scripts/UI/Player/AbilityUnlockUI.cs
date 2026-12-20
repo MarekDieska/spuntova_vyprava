@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Popup with the description of newly unlocked abilities. The player cannot move until it is closed.
@@ -70,6 +71,9 @@ public class AbilityUnlockUI : MonoBehaviour
 
         if (unlockPanel != null)
             unlockPanel.SetActive(true);
+
+        if (continueButton != null)
+            EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
     }
 
     private void ClosePopup()
