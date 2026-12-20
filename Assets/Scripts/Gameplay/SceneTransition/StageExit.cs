@@ -1,11 +1,19 @@
 using UnityEngine;
 
+[System.Serializable]
+public class LoadingScreenContent  // Optionally add specific content to the loading screen after defeating a boss
+{
+    public string title;
+    [TextArea(3, 8)] public string body;
+}
+
 [RequireComponent(typeof(Collider2D))]
 public class StageExit : MonoBehaviour
 {
     [SerializeField] private BossBase boss;
     [SerializeField] private string nextSceneName;
     [SerializeField, Min(0)] private int nextSavePointId;  // ID of the save point at the start of the next stage
+    [SerializeField] private LoadingScreenContent loadingScreenContent;
 
     private Collider2D exitTrigger;
     private bool was_used;
@@ -49,6 +57,6 @@ public class StageExit : MonoBehaviour
             Debug.LogWarning("[StageExit] Nothing was saved (no active save profile or wrong save point id). Loading anyway.");
         }
 
-        LoadingScreen.Load(nextSceneName);
+        LoadingScreen.Load(nextSceneName, loadingScreenContent);
     }
 }
