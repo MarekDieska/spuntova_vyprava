@@ -2793,7 +2793,7 @@ Material:
     - _GlowInner: 0
     - _GlowOffset: 0.04
     - _GlowOuter: 0.599
-    - _GlowPower: 0.544
+    - _GlowPower: 0.16
     - _GradientScale: 8
     - _LightAngle: 3.1416
     - _MaskSoftnessX: 0

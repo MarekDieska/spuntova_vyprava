@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -6,9 +7,10 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] GameObject mainPanel;
     [SerializeField] GameObject settingsPanel;
-    [SerializeField] GameObject audioPanel;
     [SerializeField] GameObject background;
     [SerializeField] DeathUI deathUI;
+    [SerializeField] GameObject resumeButton;
+    [SerializeField] GameObject firstSettingsTab;
 
     bool paused = false;
 
@@ -16,7 +18,6 @@ public class PauseMenu : MonoBehaviour
     {
         mainPanel.SetActive(false);
         settingsPanel.SetActive(false);
-        audioPanel.SetActive(false);
         background.SetActive(false);
     }
 
@@ -36,10 +37,6 @@ public class PauseMenu : MonoBehaviour
             {
                 Pause();
             }
-            else if (audioPanel.activeSelf)
-            {
-                BackToSettings();
-            }
             else if (settingsPanel.activeSelf)
             {
                 Back();
@@ -58,8 +55,8 @@ public class PauseMenu : MonoBehaviour
 
         mainPanel.SetActive(true);
         settingsPanel.SetActive(false);
-        audioPanel.SetActive(false);
         background.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(resumeButton);
     }
 
     public void Resume()
@@ -69,38 +66,24 @@ public class PauseMenu : MonoBehaviour
 
         mainPanel.SetActive(false);
         settingsPanel.SetActive(false);
-        audioPanel.SetActive(false);
         background.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void OpenSettings()
     {
         mainPanel.SetActive(false);
         settingsPanel.SetActive(true);
-        audioPanel.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(firstSettingsTab);
     }
 
     public void Back()
     {
-        mainPanel.SetActive(true);
-        settingsPanel.SetActive(false);
-        audioPanel.SetActive(false);
-    }
-
-    public void OpenAudio()
-    {
-        mainPanel.SetActive(false);
-        settingsPanel.SetActive(false);
-        audioPanel.SetActive(true);
-    }
-
-    public void BackToSettings()
-    {
         SoundSettings.Save();
 
-        mainPanel.SetActive(false);
-        settingsPanel.SetActive(true);
-        audioPanel.SetActive(false);
+        mainPanel.SetActive(true);
+        settingsPanel.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(resumeButton);
     }
 
     public void BackToMenu()

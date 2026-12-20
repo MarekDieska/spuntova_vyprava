@@ -20,6 +20,12 @@ public class LoadingScreen : MonoBehaviour {
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text bodyText;
     [SerializeField] private GameObject pressKeyHint;
+    [SerializeField] private string firstStageScene = "Stage_1";
+    [SerializeField] private LoadingScreenContent firstStageContent = new LoadingScreenContent
+    {
+        title = "Prologue",
+        body = "Darkness has crept into the forest around a small village. Trees wither, animals hide and the old paths are swallowed by shadow. One little wanderer decides not to wait until it reaches his home."
+    };
 
     private bool isLoading;
 
@@ -47,6 +53,8 @@ public class LoadingScreen : MonoBehaviour {
             SceneManager.LoadScene(sceneName);
             return;
         }
+        if (content == null && sceneName == instance.firstStageScene && SceneManager.GetActiveScene().name == Scenes.MENU_SCENE)
+            content = instance.firstStageContent;
         instance.StartLoad(sceneName, content);
     }
 
