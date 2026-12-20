@@ -74204,6 +74204,17 @@ BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 7681376613241968239, guid: 8aeb903702f8641478785948c5bc756b, type: 3}
   m_PrefabInstance: {fileID: 1501621223}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1501621227 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6622957113783610648, guid: 8aeb903702f8641478785948c5bc756b, type: 3}
+  m_PrefabInstance: {fileID: 1501621223}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e635f6d091e40a5a1159598f20f402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StalkerBoss
 --- !u!1 &1503771677
 GameObject:
   m_ObjectHideFlags: 0
@@ -78364,6 +78375,109 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 9.205059, y: 3.1977844}
   m_EdgeRadius: 0
+--- !u!1001 &1990270271
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7008493579393824636}
+    m_Modifications:
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 64.68448
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.4913588
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: boss
+      value: 
+      objectReference: {fileID: 1501621227}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: saveProgress
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: nextSceneName
+      value: MainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: triggers.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: 'triggers.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1185595115}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: 'triggers.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1683510778}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: 'triggers.Array.data[2]'
+      value: 
+      objectReference: {fileID: 689974234}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: loadingScreenContent.body
+      value: The wanderer managed to drive away the corrupting darkness and save
+        his forest.
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615766714714361982, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: loadingScreenContent.title
+      value: The End
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901417566908390385, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_Name
+      value: StageExit
+      objectReference: {fileID: 0}
+    - target: {fileID: 8657815182070569327, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+--- !u!4 &1990270272 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1466291980347379454, guid: dc2b27b3e2f4a0145b6c7d17566f7d7d, type: 3}
+  m_PrefabInstance: {fileID: 1990270271}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2010208050 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9011773937722051651, guid: b54cbb8171b1b6945bb8b19eb5263f4f, type: 3}
@@ -282495,6 +282609,7 @@ Transform:
   - {fileID: 1185595113}
   - {fileID: 1683510776}
   - {fileID: 689974232}
+  - {fileID: 1990270272}
   m_Father: {fileID: 1411779994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7120799211251321309
